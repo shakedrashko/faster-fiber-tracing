@@ -1,0 +1,52 @@
+{
+ "bounded": {
+  "cpu": 95.59710849999999,
+  "equal": true,
+  "opened": 624,
+  "points": 19827,
+  "process": 83.25706221650034,
+  "records": 110,
+  "same_page": true,
+  "wall": 83.08484733099999
+ },
+ "lazy24": {
+  "cpu": 88.150271,
+  "equal": false,
+  "opened": 448,
+  "points": 19436,
+  "process": 79.59064195150131,
+  "records": 111,
+  "same_page": false,
+  "wall": 79.440725447
+ },
+ "lazy32": {
+  "cpu": 102.8854945,
+  "equal": false,
+  "opened": 608,
+  "points": 19436,
+  "process": 89.7793963865006,
+  "records": 111,
+  "same_page": false,
+  "wall": 89.576345773
+ },
+ "narrow": {
+  "cpu": 89.2365245,
+  "equal": true,
+  "opened": 474,
+  "points": 19827,
+  "process": 80.42791370949999,
+  "records": 110,
+  "same_page": true,
+  "wall": 80.26220820200001
+ },
+ "uncapped": {
+  "cpu": 471.46722550000004,
+  "equal": true,
+  "opened": 625,
+  "points": 19827,
+  "process": 436.23394459649717,
+  "records": 110,
+  "same_page": true,
+  "wall": 436.034441928
+ }
+}

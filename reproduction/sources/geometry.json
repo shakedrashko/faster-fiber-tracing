@@ -1,0 +1,2408 @@
+{
+ "algorithm": "02c2c0a4c3736dada1c54b23db58d034851d8c83f990b1cf1e917bc5dbf0741c",
+ "analysis": {
+  "cosine": 0.8,
+  "sites": {
+   "PHerc0139-low": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 587
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 587
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 587
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      4544.001296096745,
+      231.0020377429082,
+      81.44651810396242,
+      72.000468165929
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4543.999790260003,
+      231.44508987468708,
+      79.99996352442344,
+      51.999985286798186
+     ],
+     "vertices": 588
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 587
+    }
+   },
+   "PHerc0139-middle": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 12,
+     "ref_to_output": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 718
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 12,
+     "ref_to_output": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 718
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 12,
+     "ref_to_output": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 718
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      5551.9853780709545,
+      71.66745807812352,
+      3.8888819558323315,
+      0.0
+     ],
+     "records": 12,
+     "ref_to_output": [
+      5551.986019332895,
+      70.44589905812614,
+      4.777774499807347,
+      0.0
+     ],
+     "vertices": 718
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 12,
+     "ref_to_output": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 718
+    }
+   },
+   "PHerc0332-low": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 8,
+     "ref_to_output": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 461
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 8,
+     "ref_to_output": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 461
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 8,
+     "ref_to_output": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 461
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      3583.995759683196,
+      209.88877759426532,
+      0.0,
+      0.0
+     ],
+     "records": 8,
+     "ref_to_output": [
+      3583.9930012202003,
+      209.22194811453875,
+      0.0,
+      0.0
+     ],
+     "vertices": 462
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 8,
+     "ref_to_output": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 461
+    }
+   },
+   "PHerc0332-middle": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 6,
+     "ref_to_output": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 372
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 6,
+     "ref_to_output": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 372
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 6,
+     "ref_to_output": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 372
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      2880.001049440818,
+      90.44740709270533,
+      32.99988876152666,
+      5.777728852297068
+     ],
+     "records": 6,
+     "ref_to_output": [
+      2879.9999528632543,
+      90.22412841809951,
+      32.999817897597985,
+      5.666637976335689
+     ],
+     "vertices": 372
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 6,
+     "ref_to_output": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 372
+    }
+   },
+   "PHerc0814-low": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 882
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 882
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 882
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      6863.978927890148,
+      685.8932340926299,
+      18.668018666445644,
+      6.223617748072048
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6863.971200557497,
+      686.998276117281,
+      15.331554870923409,
+      4.998899150054203
+     ],
+     "vertices": 883
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 882
+    }
+   },
+   "PHerc0814-middle": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 597
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 597
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 597
+    },
+    "limited": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 597
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 597
+    }
+   },
+   "PHerc1451-low": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 881
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 881
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 881
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      6799.995434414311,
+      107.66657606345923,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6799.995577653966,
+      108.4442165530448,
+      0.0,
+      0.0
+     ],
+     "vertices": 881
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 881
+    }
+   },
+   "PHerc1451-middle": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 14,
+     "ref_to_output": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 867
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 14,
+     "ref_to_output": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 867
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 14,
+     "ref_to_output": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 867
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      6719.991913718745,
+      288.77834446064264,
+      47.00052033948878,
+      40.00054504084959
+     ],
+     "records": 14,
+     "ref_to_output": [
+      6703.991759521637,
+      272.8887148840459,
+      29.00129120384692,
+      21.001358860491536
+     ],
+     "vertices": 870
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 14,
+     "ref_to_output": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 867
+    }
+   },
+   "PHerc1667-low": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 9,
+     "ref_to_output": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 550
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 9,
+     "ref_to_output": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 550
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 9,
+     "ref_to_output": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 550
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      4639.992241251428,
+      668.44384984781,
+      443.0011844348089,
+      439.11229645302734
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4271.994538433044,
+      299.6683518972041,
+      77.00099888630602,
+      72.00103110150157
+     ],
+     "vertices": 597
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 9,
+     "ref_to_output": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 550
+    }
+   },
+   "PHerc1667-middle": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 4,
+     "ref_to_output": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 220
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 4,
+     "ref_to_output": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 220
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 4,
+     "ref_to_output": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 220
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      2095.9905387989015,
+      383.99652649297127,
+      304.99605888299635,
+      300.9960593077106
+     ],
+     "records": 5,
+     "ref_to_output": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 270
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 4,
+     "ref_to_output": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 220
+    }
+   },
+   "PHercMANB-low": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 7,
+     "ref_to_output": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 423
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 7,
+     "ref_to_output": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 423
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 7,
+     "ref_to_output": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 423
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      3263.9938636186434,
+      824.3331152886028,
+      658.9974602405031,
+      648.9974641047372
+     ],
+     "records": 7,
+     "ref_to_output": [
+      3279.9944866391425,
+      838.8892962221862,
+      674.1134364022407,
+      663.002332738079
+     ],
+     "vertices": 421
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 7,
+     "ref_to_output": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 423
+    }
+   },
+   "PHercMANB-middle": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 0,
+     "ref_to_output": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 0
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 0,
+     "ref_to_output": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 0
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 0,
+     "ref_to_output": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 0
+    },
+    "limited": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 0,
+     "ref_to_output": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 0
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 0,
+     "ref_to_output": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 0
+    }
+   }
+  },
+  "step": 1.0,
+  "thresholds": [
+   1,
+   4,
+   8
+  ],
+  "totals": {
+   "base": {
+    "exact_sequences": 12,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    }
+   },
+   "bounded": {
+    "exact_sequences": 12,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    }
+   },
+   "deferred": {
+    "exact_sequences": 12,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    }
+   },
+   "limited": {
+    "exact_sequences": 2,
+    "output_to_ref": {
+     "fraction": [
+      0.06909765668147248,
+      0.030862057652261892,
+      0.029351147065168965
+     ],
+     "gap_by_threshold": [
+      3562.117326754119,
+      1590.998531385564,
+      1513.1081796726228
+     ],
+     "length_base": 51551.92661850786
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.055280124269817786,
+      0.01797689498960521,
+      0.016115581209187088
+     ],
+     "gap_by_threshold": [
+      2808.225921139213,
+      913.2248372851459,
+      818.6702451132601
+     ],
+     "length_base": 50799.920554311546
+    }
+   },
+   "uncapped": {
+    "exact_sequences": 12,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    }
+   }
+  }
+ },
+ "measure": "a5cd4fe307c6afe736c5ec9ecc5c2d3365dbc48fc965e42ad3a13e4b466ee3a9",
+ "sensitivity": {
+  "cosine": 0.8,
+  "sites": {
+   "PHerc0139-low": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 587
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 587
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 587
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      4544.001296096745,
+      232.00203688051457,
+      81.237367777165,
+      72.00046816592902
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4543.999790260003,
+      232.2065135828417,
+      80.47055175971761,
+      51.99998514779895
+     ],
+     "vertices": 588
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4543.999790260003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 587
+    }
+   },
+   "PHerc0139-middle": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 12,
+     "ref_to_output": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 718
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 12,
+     "ref_to_output": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 718
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 12,
+     "ref_to_output": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 718
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      5551.9853780709545,
+      71.3243208232218,
+      4.4117577728258475,
+      0.0
+     ],
+     "records": 12,
+     "ref_to_output": [
+      5551.986019332897,
+      71.20733696662265,
+      4.411761427911889,
+      0.0
+     ],
+     "vertices": 718
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 12,
+     "ref_to_output": [
+      5551.986019332896,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 718
+    }
+   },
+   "PHerc0332-low": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 8,
+     "ref_to_output": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 461
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 8,
+     "ref_to_output": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 461
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 8,
+     "ref_to_output": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 461
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      3583.9957596831964,
+      209.91165347339822,
+      0.0,
+      0.0
+     ],
+     "records": 8,
+     "ref_to_output": [
+      3583.9930012202003,
+      207.5585978590544,
+      0.0,
+      0.0
+     ],
+     "vertices": 462
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 8,
+     "ref_to_output": [
+      3583.9930012202003,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 461
+    }
+   },
+   "PHerc0332-middle": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 6,
+     "ref_to_output": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 372
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 6,
+     "ref_to_output": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 372
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 6,
+     "ref_to_output": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 372
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      2880.0010494408184,
+      90.70884500120214,
+      32.99988733423621,
+      6.352892250989989
+     ],
+     "records": 6,
+     "ref_to_output": [
+      2879.9999528632543,
+      90.59014148999498,
+      32.999817897597985,
+      5.852907704417689
+     ],
+     "vertices": 372
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 6,
+     "ref_to_output": [
+      2879.9999528632543,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 372
+    }
+   },
+   "PHerc0814-low": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 882
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 882
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 882
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      6863.978927890148,
+      686.3571282301439,
+      18.32488536992967,
+      6.589630819967658
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6863.971200557497,
+      684.9984543878993,
+      15.645280361119529,
+      4.998899150054203
+     ],
+     "vertices": 883
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6863.9712005574975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 882
+    }
+   },
+   "PHerc0814-middle": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 597
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 597
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 597
+    },
+    "limited": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 597
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4608.000215523975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 597
+    }
+   },
+   "PHerc1451-low": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 881
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 881
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 881
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      6799.995434414311,
+      107.82343880855726,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6799.995577653966,
+      108.23506681356483,
+      0.0,
+      0.0
+     ],
+     "vertices": 881
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 15,
+     "ref_to_output": [
+      6799.995577653966,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 881
+    }
+   },
+   "PHerc1451-middle": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 14,
+     "ref_to_output": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 867
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 14,
+     "ref_to_output": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 867
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 14,
+     "ref_to_output": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 867
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      6719.991913718746,
+      288.941742221455,
+      47.50051857510586,
+      40.00054504084959
+     ],
+     "records": 14,
+     "ref_to_output": [
+      6703.9917595216375,
+      273.4410018555962,
+      29.001291203846918,
+      21.501358860491507
+     ],
+     "vertices": 870
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 14,
+     "ref_to_output": [
+      6703.9917595216375,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 867
+    }
+   },
+   "PHerc1667-low": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 9,
+     "ref_to_output": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 550
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 9,
+     "ref_to_output": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 550
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 9,
+     "ref_to_output": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 550
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      4639.992241251427,
+      667.734699502437,
+      443.5011842836243,
+      439.0600088713279
+     ],
+     "records": 10,
+     "ref_to_output": [
+      4271.994538433043,
+      299.85462640700797,
+      77.00099888630601,
+      72.00103110150155
+     ],
+     "vertices": 597
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 9,
+     "ref_to_output": [
+      4271.994538433042,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 550
+    }
+   },
+   "PHerc1667-middle": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 4,
+     "ref_to_output": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 220
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 4,
+     "ref_to_output": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 220
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 4,
+     "ref_to_output": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 220
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      2095.990538798901,
+      383.99652649297127,
+      304.9960588829964,
+      300.4960593784962
+     ],
+     "records": 5,
+     "ref_to_output": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 270
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 4,
+     "ref_to_output": [
+      1711.99401230593,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 220
+    }
+   },
+   "PHercMANB-low": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 7,
+     "ref_to_output": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 423
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 7,
+     "ref_to_output": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 423
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 7,
+     "ref_to_output": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 423
+    },
+    "limited": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      3263.993863618644,
+      822.7644869716083,
+      658.4974604498893,
+      648.9974641047372
+     ],
+     "records": 7,
+     "ref_to_output": [
+      3279.9944866391425,
+      839.412172512854,
+      674.0611488205413,
+      663.502332704925
+     ],
+     "vertices": 421
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 7,
+     "ref_to_output": [
+      3279.994486639142,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 423
+    }
+   },
+   "PHercMANB-middle": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 0,
+     "ref_to_output": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 0
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 0,
+     "ref_to_output": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 0
+    },
+    "deferred": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 0,
+     "ref_to_output": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 0
+    },
+    "limited": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 0,
+     "ref_to_output": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 0
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 0,
+     "ref_to_output": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 0
+    }
+   }
+  },
+  "step": 0.5,
+  "thresholds": [
+   1,
+   4,
+   8
+  ],
+  "totals": {
+   "base": {
+    "exact_sequences": 12,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    }
+   },
+   "bounded": {
+    "exact_sequences": 12,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    }
+   },
+   "deferred": {
+    "exact_sequences": 12,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    }
+   },
+   "limited": {
+    "exact_sequences": 2,
+    "output_to_ref": {
+     "fraction": [
+      0.06908694033419226,
+      0.03087118609985011,
+      0.02935869070097821
+     ],
+     "gap_by_threshold": [
+      3561.5648784055097,
+      1591.4691204457727,
+      1513.4970686322977
+     ],
+     "length_base": 51551.92661850786
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.055265911466807496,
+      0.01798409998260326,
+      0.016138933008618756
+     ],
+     "gap_by_threshold": [
+      2807.503911875436,
+      913.5908503570413,
+      819.856514669189
+     ],
+     "length_base": 50799.920554311546
+    }
+   },
+   "uncapped": {
+    "exact_sequences": 12,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 50799.920554311546
+    }
+   }
+  }
+ }
+}

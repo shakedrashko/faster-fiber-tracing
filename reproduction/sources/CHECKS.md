@@ -1,0 +1,5 @@
+# Access check for all five approaches
+
+The first survey logged all reads by bounded search alone. After supplementing its 12 missing keys, the run using five approaches uncovered at least one different request from the capped lazy configuration on PHerc0814-low. Freeze a correction using only the recorded missing addresses. Audit every probe. Retrieve only observed omissions and repeat each probe with a previously missing block on the extended inputs, iterating if necessary. Keep provisional rows as a record of the input problem. Do not alter the selected sites, methods, order or outputs.
+
+Use a separate work directory. After the probes have no missing data, launch a fresh run of all cases with a new input manifest. This avoids mixing cached timing records and partially observed inputs. Require the unchanged transfer code and the exact same binaries. Compare the earlier records with the new ones as an additional check, including explicit reporting of the originally affected cases. Original timing results are excluded from the final summary.

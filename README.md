@@ -1,0 +1,45 @@
+# Faster CPU fiber tracing for Volume Cartographer
+
+On a **64-tile region of PHercParis4**, the published full search took **72m 50s upstream and 8m 21s with the patch** on average. The two runs of each build used the same search settings, four tracing workers and 78,680 candidate seeds. The patch also supports an already faster, capped search. Its results were more variable.
+
+[Apply the C++ patch](reproduction/capped/with-tests.patch) · [Try a 25 MB example](get-started.md) · [How it works](METHOD.md) · [All measurements](reproduction/README.md) · [Reproduce the large test](reproduction/region/REPLAY.md)
+
+The [winding pipeline](https://github.com/ScrollPrize/villa/blob/521da2e0150349d3cbff46c549b5cec9ed479a37/vesuvius/docs/wgraph-unwrap-pipeline.md#measured-phercparis4) traces paths through a predicted fiber field before estimating which turn of the scroll each fiber belongs to. The team reports 81.8 hours for tracing a full PHercParis4 scan with 112 workers. The local experiment below measures that stage on a bounded region. It gives no reliable whole-scroll time or estimate of how much additional text will be readable.
+
+## What changes for a tracing run?
+
+The patch lets a researcher rerun the full search on this region in about 8 minutes, compared with 8m 52s for the existing capped search on this machine. The full search can consider continuations that the cap excludes. This gives researchers a choice of searches at a similar observed cost. The experiment does not establish that either one produces better paths. Both builds read local CT data and precomputed fiber predictions through the same Python launcher and write the same compressed tile format.
+
+The tracer tests many possible continuations of each fiber. On its last lookahead step, a cheap bound on the best possible score lets it skip expensive direction and normal calculations. The subtle part is that one new point can displace two existing winners. The patch keeps deferred candidates available until the final ordering is settled. [See the five-point example](METHOD.md).
+
+## Comparing like with like
+
+| Search used by both builds | Upstream mean | Patched mean | Time saved | Ratio of means |
+|:--|--:|--:|--:|--:|
+| [Full, published settings](https://github.com/ScrollPrize/villa/blob/521da2e0150349d3cbff46c549b5cec9ed479a37/vesuvius/docs/examples/wgraph_unwrap_pipeline/trace.json) | 72m 50s | 8m 21s | 88.5% | 8.73x |
+| Fast, lazy lookahead with a 32-parent cap | 8m 52s | 7m 02s | 20.5% | 1.26x |
+
+**Full search** ran faster with the patch in both orders (8.39x and 9.08x). **Fast search** saved 42.8% in one pair and took 5.8% longer in the other. These are complete command times on a shared machine with local inputs. The Linux monotonic clock excluded a host sleep interval during the first full upstream run. See [individual times and CPU use](reproduction/README.md#elapsed-and-cpu-time).
+
+![Fiber traces in the same slab of PHercParis4, means for both configurations and timing changes by pair](reproduction/region/comparison.png)
+
+## Does it change the traces?
+
+With one tracing worker, **all 96 output pages matched byte for byte** in the capped tests across 12 smaller sites in PHerc0139, PHerc0332, PHerc0814, PHerc1451, PHerc1667 and PHercMANB. The sum of mean native tracing times fell by 37.4%. One site had no retained fibers. A separate single-worker test in Paris 4 produced the same page in all four runs.
+
+With four workers, even repeated upstream commands can produce different paths. In the full search, **0.592%** of traced length lacked an aligned match within four voxels across builds, compared with **0.490%** between upstream repeats. At one voxel those figures were 10.364% and 7.304%. The [path comparisons](reproduction/README.md#comparing-the-paths) measure repeatability without ground-truth labels. The upstream wgraph importer read all 15,915 pieces across the eight timed commands, after a temporary update to the local CT locator.
+
+## Use and verify
+
+Use [one patch with tests](reproduction/capped/with-tests.patch) on [villa at 521da2e0](https://github.com/ScrollPrize/villa/tree/521da2e0150349d3cbff46c549b5cec9ed479a37). The [25 MB example](get-started.md) fetches both CT and prediction inputs and compares two existing builds. For your own configuration see the [integration guide](reproduction/INTEGRATION.md). The four affected source files, launcher and example recipe also have [identical Git blobs](upstream.json) at [9ee16ebe](https://github.com/ScrollPrize/villa/tree/9ee16ebed686ee367225fb700c64758f603a9459). Measurements use the first revision.
+
+With Python 3.11 or newer, check the standalone selection rule and the archived records offline from the root of this repository.
+
+```bash
+python -B selection.py
+python -B reproduction/verify_bundle.py
+```
+
+The second command checks the file inventory, recomputes summaries and exercises negative controls. Fresh traces require native builds and data. See the [64-tile replay](reproduction/region/REPLAY.md) for the exact inputs, commands and checks.
+
+**Credits.** Shaked Rashkovits used OpenAI Codex extensively for design, implementation, experiments, analysis and writing. The original contributions are [MIT licensed](LICENSE). Volume Cartographer remains under GPL v3 or later. The scans and predictions come from the Vesuvius Challenge. See [data attribution and licenses](NOTICE.md).

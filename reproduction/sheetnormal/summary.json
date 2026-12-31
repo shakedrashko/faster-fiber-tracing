@@ -1,0 +1,1094 @@
+{
+ "run-long-1798632912996960530.json": {
+  "import_verified": true,
+  "profile": "long",
+  "sites": {
+   "east": {
+    "groups": {
+     "candidate": {
+      "cpu": [
+       221.819548
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       191.578871104
+      ],
+      "whole_process": [
+       191.97778265399393
+      ]
+     },
+     "reference": {
+      "cpu": [
+       1492.835791
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       1326.917469309
+      ],
+      "whole_process": [
+       1327.1923635939966
+      ]
+     }
+    },
+    "mean_seconds": {
+     "candidate": {
+      "cpu": 221.819548,
+      "wall": 191.578871104,
+      "whole_process": 191.97778265399393
+     },
+     "reference": {
+      "cpu": 1492.835791,
+      "wall": 1326.917469309,
+      "whole_process": 1327.1923635939966
+     }
+    },
+    "pages": {
+     "41_32_39.msgpack.zst": "5c1fd6d36240b9432b8f57d5060ea458b2efbd15f856aa6200d31c8b600eceef"
+    },
+    "pairs": 470,
+    "pieces": 110,
+    "probe_keys": [
+     624,
+     624
+    ],
+    "probes_same_set": true,
+    "reverse": 723,
+    "tile": [
+     41,
+     32,
+     39
+    ],
+    "vertices": 19827
+   }
+  },
+  "totals": {
+   "candidate": {
+    "cpu": 221.819548,
+    "cpu_ratio": 6.729955968533486,
+    "same_counts_and_page": 1,
+    "same_page": 1,
+    "wall": 191.578871104,
+    "wall_ratio": 6.926220316794084,
+    "whole_process": 191.97778265399393,
+    "whole_process_ratio": 6.913260197332452
+   },
+   "reference": {
+    "cpu": 1492.835791,
+    "cpu_ratio": 1.0,
+    "same_counts_and_page": 1,
+    "same_page": 1,
+    "wall": 1326.917469309,
+    "wall_ratio": 1.0,
+    "whole_process": 1327.1923635939966,
+    "whole_process_ratio": 1.0
+   }
+  },
+  "trials": 4
+ },
+ "run-short-1798629482895390186.json": {
+  "import_verified": true,
+  "profile": "short",
+  "sites": {
+   "east": {
+    "groups": {
+     "candidate": {
+      "cpu": [
+       61.601518,
+       47.143585
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       53.649343498,
+       41.99974867
+      ],
+      "whole_process": [
+       53.790705626001,
+       42.12261351500638
+      ]
+     },
+     "ordered2": {
+      "cpu": [
+       52.670228,
+       44.336647
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       27.702794118,
+       23.537115104
+      ],
+      "whole_process": [
+       27.80472954599827,
+       23.640211633006402
+      ]
+     },
+     "reference": {
+      "cpu": [
+       598.526718,
+       550.652808
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       540.309444161,
+       500.803333478
+      ],
+      "whole_process": [
+       540.4454934280002,
+       500.9116432330047
+      ]
+     }
+    },
+    "mean_seconds": {
+     "candidate": {
+      "cpu": 54.3725515,
+      "wall": 47.824546084000005,
+      "whole_process": 47.95665957050369
+     },
+     "ordered2": {
+      "cpu": 48.503437500000004,
+      "wall": 25.619954611,
+      "whole_process": 25.722470589502336
+     },
+     "reference": {
+      "cpu": 574.589763,
+      "wall": 520.5563888195,
+      "whole_process": 520.6785683305025
+     }
+    },
+    "pages": {
+     "41_32_39.msgpack.zst": "4d3d8996af5ad78cdc0805bb6302b1c561cdf6c128c617ecc6060f71f2338cd9"
+    },
+    "pairs": 469,
+    "pieces": 123,
+    "probe_keys": [
+     181,
+     181
+    ],
+    "probes_same_set": true,
+    "reverse": 517,
+    "tile": [
+     41,
+     32,
+     39
+    ],
+    "vertices": 9573
+   },
+   "north": {
+    "groups": {
+     "candidate": {
+      "cpu": [
+       70.201661,
+       74.367096
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       60.808224669,
+       65.306618026
+      ],
+      "whole_process": [
+       60.994560784994974,
+       65.54690784500417
+      ]
+     },
+     "ordered2": {
+      "cpu": [
+       80.994719,
+       86.738056
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       42.925807553,
+       46.433465262
+      ],
+      "whole_process": [
+       43.32759173600061,
+       46.694490633002715
+      ]
+     },
+     "reference": {
+      "cpu": [
+       348.171615,
+       652.007196
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       322.572960362,
+       589.696341599
+      ],
+      "whole_process": [
+       322.7679827460015,
+       589.8662875599985
+      ]
+     }
+    },
+    "mean_seconds": {
+     "candidate": {
+      "cpu": 72.2843785,
+      "wall": 63.0574213475,
+      "whole_process": 63.27073431499957
+     },
+     "ordered2": {
+      "cpu": 83.8663875,
+      "wall": 44.6796364075,
+      "whole_process": 45.011041184501664
+     },
+     "reference": {
+      "cpu": 500.0894055,
+      "wall": 456.1346509805,
+      "whole_process": 456.317135153
+     }
+    },
+    "pages": {
+     "32_24_80.msgpack.zst": "c3d069077e2940e48269da97c6f88bc5221b284655c0b5eab8f91a27aadf36f3"
+    },
+    "pairs": 548,
+    "pieces": 100,
+    "probe_keys": [
+     156,
+     156
+    ],
+    "probes_same_set": true,
+    "reverse": 618,
+    "tile": [
+     32,
+     24,
+     80
+    ],
+    "vertices": 7823
+   }
+  },
+  "totals": {
+   "candidate": {
+    "cpu": 126.65693,
+    "cpu_ratio": 8.484961450589397,
+    "same_counts_and_page": 2,
+    "same_page": 2,
+    "wall": 110.8819674315,
+    "wall_ratio": 8.80838482960157,
+    "whole_process": 111.22739388550326,
+    "whole_process_ratio": 8.783768722381604
+   },
+   "ordered2": {
+    "cpu": 132.369825,
+    "cpu_ratio": 8.118762478533155,
+    "same_counts_and_page": 2,
+    "same_page": 2,
+    "wall": 70.2995910185,
+    "wall_ratio": 13.893267736692446,
+    "whole_process": 70.733511774004,
+    "whole_process_ratio": 13.812345506116497
+   },
+   "reference": {
+    "cpu": 1074.6791684999998,
+    "cpu_ratio": 1.0,
+    "same_counts_and_page": 2,
+    "same_page": 2,
+    "wall": 976.6910398,
+    "wall_ratio": 1.0,
+    "whole_process": 976.9957034835024,
+    "whole_process_ratio": 1.0
+   }
+  },
+  "trials": 16
+ },
+ "run-small-1798629054697440837.json": {
+  "import_verified": true,
+  "profile": "small",
+  "sites": {
+   "east": {
+    "groups": {
+     "candidate": {
+      "cpu": [
+       3.778954,
+       3.593783
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       2.792343544,
+       2.618085176
+      ],
+      "whole_process": [
+       2.862512459003483,
+       2.69611759899999
+      ]
+     },
+     "cap64": {
+      "cpu": [
+       6.456842
+      ],
+      "same_counts_and_page": false,
+      "same_page": false,
+      "wall": [
+       5.115998297
+      ],
+      "whole_process": [
+       5.192123314998753
+      ]
+     },
+     "lazy": {
+      "cpu": [
+       5.982596
+      ],
+      "same_counts_and_page": false,
+      "same_page": false,
+      "wall": [
+       4.510266614
+      ],
+      "whole_process": [
+       4.661360598998726
+      ]
+     },
+     "mini": {
+      "cpu": [
+       5.52652
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       4.608949315
+      ],
+      "whole_process": [
+       4.676292985997861
+      ]
+     },
+     "mini-lazy": {
+      "cpu": [
+       3.779109
+      ],
+      "same_counts_and_page": false,
+      "same_page": false,
+      "wall": [
+       3.129548484
+      ],
+      "whole_process": [
+       3.199489424005151
+      ]
+     },
+     "ordered2": {
+      "cpu": [
+       3.997384,
+       5.902879
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       2.20725032,
+       3.196956775
+      ],
+      "whole_process": [
+       2.2787394209954073,
+       3.2686122579980292
+      ]
+     },
+     "reference": {
+      "cpu": [
+       32.548965,
+       29.69272
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       28.356475189,
+       25.75027648
+      ],
+      "whole_process": [
+       28.441771070996765,
+       25.800005302997306
+      ]
+     },
+     "uncapped": {
+      "cpu": [
+       21.011645
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       18.041137966
+      ],
+      "whole_process": [
+       18.124835274997167
+      ]
+     }
+    },
+    "mean_seconds": {
+     "candidate": {
+      "cpu": 3.6863685000000004,
+      "wall": 2.7052143600000003,
+      "whole_process": 2.7793150290017365
+     },
+     "cap64": {
+      "cpu": 6.456842,
+      "wall": 5.115998297,
+      "whole_process": 5.192123314998753
+     },
+     "lazy": {
+      "cpu": 5.982596,
+      "wall": 4.510266614,
+      "whole_process": 4.661360598998726
+     },
+     "mini": {
+      "cpu": 5.52652,
+      "wall": 4.608949315,
+      "whole_process": 4.676292985997861
+     },
+     "mini-lazy": {
+      "cpu": 3.779109,
+      "wall": 3.129548484,
+      "whole_process": 3.199489424005151
+     },
+     "ordered2": {
+      "cpu": 4.9501315,
+      "wall": 2.7021035475,
+      "whole_process": 2.7736758394967183
+     },
+     "reference": {
+      "cpu": 31.120842500000002,
+      "wall": 27.053375834500002,
+      "whole_process": 27.120888186997036
+     },
+     "uncapped": {
+      "cpu": 21.011645,
+      "wall": 18.041137966,
+      "whole_process": 18.124835274997167
+     }
+    },
+    "pages": {
+     "167_128_156.msgpack.zst": "c1443bf1d15ea5cbdb981e22dba94ccd0b345cb4c57bcb77f384ccad14d286a2"
+    },
+    "pairs": 14,
+    "pieces": 8,
+    "probe_keys": [
+     46,
+     46
+    ],
+    "probes_same_set": true,
+    "reverse": 27,
+    "tile": [
+     167,
+     128,
+     156
+    ],
+    "vertices": 483
+   },
+   "north": {
+    "groups": {
+     "candidate": {
+      "cpu": [
+       1.566363,
+       1.982087
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       1.071388183,
+       1.304024658
+      ],
+      "whole_process": [
+       1.1098632259963779,
+       1.3798354330065195
+      ]
+     },
+     "cap64": {
+      "cpu": [
+       4.133005
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       3.305667926
+      ],
+      "whole_process": [
+       3.3852961609954946
+      ]
+     },
+     "lazy": {
+      "cpu": [
+       1.91475
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       1.24993112
+      ],
+      "whole_process": [
+       1.3455494399968302
+      ]
+     },
+     "mini": {
+      "cpu": [
+       1.57954
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       1.262960274
+      ],
+      "whole_process": [
+       1.3718026999995345
+      ]
+     },
+     "mini-lazy": {
+      "cpu": [
+       2.264079
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       1.8148911
+      ],
+      "whole_process": [
+       1.8724125130029279
+      ]
+     },
+     "ordered2": {
+      "cpu": [
+       1.690546,
+       1.912208
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       1.01816809,
+       1.084309043
+      ],
+      "whole_process": [
+       1.087419310999394,
+       1.1629318949999288
+      ]
+     },
+     "reference": {
+      "cpu": [
+       13.216607,
+       10.743713
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       11.424359203,
+       9.236154119
+      ],
+      "whole_process": [
+       11.48110390000511,
+       9.285742978994676
+      ]
+     },
+     "uncapped": {
+      "cpu": [
+       4.59782
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       3.715284654
+      ],
+      "whole_process": [
+       3.8078254590000142
+      ]
+     }
+    },
+    "mean_seconds": {
+     "candidate": {
+      "cpu": 1.774225,
+      "wall": 1.1877064205,
+      "whole_process": 1.2448493295014487
+     },
+     "cap64": {
+      "cpu": 4.133005,
+      "wall": 3.305667926,
+      "whole_process": 3.3852961609954946
+     },
+     "lazy": {
+      "cpu": 1.91475,
+      "wall": 1.24993112,
+      "whole_process": 1.3455494399968302
+     },
+     "mini": {
+      "cpu": 1.57954,
+      "wall": 1.262960274,
+      "whole_process": 1.3718026999995345
+     },
+     "mini-lazy": {
+      "cpu": 2.264079,
+      "wall": 1.8148911,
+      "whole_process": 1.8724125130029279
+     },
+     "ordered2": {
+      "cpu": 1.801377,
+      "wall": 1.0512385665,
+      "whole_process": 1.1251756029996614
+     },
+     "reference": {
+      "cpu": 11.98016,
+      "wall": 10.330256661,
+      "whole_process": 10.383423439499893
+     },
+     "uncapped": {
+      "cpu": 4.59782,
+      "wall": 3.715284654,
+      "whole_process": 3.8078254590000142
+     }
+    },
+    "pages": {
+     "127_96_319.msgpack.zst": "e25b25a638f320061787b4ee1cd4ad179c0dd910a71cc7b0392a200a1d17d05d"
+    },
+    "pairs": 3,
+    "pieces": 2,
+    "probe_keys": [
+     24,
+     24
+    ],
+    "probes_same_set": true,
+    "reverse": 5,
+    "tile": [
+     127,
+     96,
+     319
+    ],
+    "vertices": 124
+   },
+   "south": {
+    "groups": {
+     "candidate": {
+      "cpu": [
+       3.19387,
+       3.238471
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       2.32368459,
+       2.517008346
+      ],
+      "whole_process": [
+       2.4093135709990747,
+       2.5953540629998315
+      ]
+     },
+     "cap64": {
+      "cpu": [
+       4.521668
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       3.407822783
+      ],
+      "whole_process": [
+       3.4814039259945275
+      ]
+     },
+     "lazy": {
+      "cpu": [
+       2.300124
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       1.604516519
+      ],
+      "whole_process": [
+       1.644317531005072
+      ]
+     },
+     "mini": {
+      "cpu": [
+       2.373651
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       1.975023843
+      ],
+      "whole_process": [
+       2.0596777829996427
+      ]
+     },
+     "mini-lazy": {
+      "cpu": [
+       1.923724
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       1.504043745
+      ],
+      "whole_process": [
+       1.5272319869982312
+      ]
+     },
+     "ordered2": {
+      "cpu": [
+       2.320151,
+       3.004301
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       1.305549566,
+       1.679548005
+      ],
+      "whole_process": [
+       1.361455300997477,
+       1.7354855359953945
+      ]
+     },
+     "reference": {
+      "cpu": [
+       17.629113,
+       22.850158
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       15.042843781,
+       19.948352329
+      ],
+      "whole_process": [
+       15.115863555001852,
+       20.047140319999016
+      ]
+     },
+     "uncapped": {
+      "cpu": [
+       7.275609
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       6.112057141
+      ],
+      "whole_process": [
+       6.191361470002448
+      ]
+     }
+    },
+    "mean_seconds": {
+     "candidate": {
+      "cpu": 3.2161705,
+      "wall": 2.420346468,
+      "whole_process": 2.502333816999453
+     },
+     "cap64": {
+      "cpu": 4.521668,
+      "wall": 3.407822783,
+      "whole_process": 3.4814039259945275
+     },
+     "lazy": {
+      "cpu": 2.300124,
+      "wall": 1.604516519,
+      "whole_process": 1.644317531005072
+     },
+     "mini": {
+      "cpu": 2.373651,
+      "wall": 1.975023843,
+      "whole_process": 2.0596777829996427
+     },
+     "mini-lazy": {
+      "cpu": 1.923724,
+      "wall": 1.504043745,
+      "whole_process": 1.5272319869982312
+     },
+     "ordered2": {
+      "cpu": 2.662226,
+      "wall": 1.4925487855,
+      "whole_process": 1.5484704184964357
+     },
+     "reference": {
+      "cpu": 20.2396355,
+      "wall": 17.495598055,
+      "whole_process": 17.581501937500434
+     },
+     "uncapped": {
+      "cpu": 7.275609,
+      "wall": 6.112057141,
+      "whole_process": 6.191361470002448
+     }
+    },
+    "pages": {
+     "128_159_215.msgpack.zst": "1fa1f2cbe76609e9a4f319f90fae9add1ea512edc835fb8a08f0916b8c01c767"
+    },
+    "pairs": 13,
+    "pieces": 4,
+    "probe_keys": [
+     35,
+     35
+    ],
+    "probes_same_set": true,
+    "reverse": 13,
+    "tile": [
+     128,
+     159,
+     215
+    ],
+    "vertices": 248
+   },
+   "west": {
+    "groups": {
+     "candidate": {
+      "cpu": [
+       2.730427,
+       2.986465
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       1.910733691,
+       2.115959193
+      ],
+      "whole_process": [
+       2.0062121390001266,
+       2.1783767789966078
+      ]
+     },
+     "cap64": {
+      "cpu": [
+       3.733207
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       2.886683377
+      ],
+      "whole_process": [
+       2.9651594899987685
+      ]
+     },
+     "lazy": {
+      "cpu": [
+       2.751554
+      ],
+      "same_counts_and_page": false,
+      "same_page": true,
+      "wall": [
+       1.943478197
+      ],
+      "whole_process": [
+       2.0363498059959966
+      ]
+     },
+     "mini": {
+      "cpu": [
+       1.739907
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       1.408302024
+      ],
+      "whole_process": [
+       1.4711112209988642
+      ]
+     },
+     "mini-lazy": {
+      "cpu": [
+       2.105672
+      ],
+      "same_counts_and_page": false,
+      "same_page": true,
+      "wall": [
+       1.707855683
+      ],
+      "whole_process": [
+       1.7747533119982108
+      ]
+     },
+     "ordered2": {
+      "cpu": [
+       2.540966,
+       2.264689
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       1.513523243,
+       1.306562279
+      ],
+      "whole_process": [
+       1.5759188340016408,
+       1.3733279980006046
+      ]
+     },
+     "reference": {
+      "cpu": [
+       14.686374,
+       13.280277
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       12.525572362,
+       11.17458219
+      ],
+      "whole_process": [
+       12.629263369999535,
+       11.254922812004224
+      ]
+     },
+     "uncapped": {
+      "cpu": [
+       9.873269
+      ],
+      "same_counts_and_page": true,
+      "same_page": true,
+      "wall": [
+       8.329351884
+      ],
+      "whole_process": [
+       8.506945815999643
+      ]
+     }
+    },
+    "mean_seconds": {
+     "candidate": {
+      "cpu": 2.858446,
+      "wall": 2.013346442,
+      "whole_process": 2.092294458998367
+     },
+     "cap64": {
+      "cpu": 3.733207,
+      "wall": 2.886683377,
+      "whole_process": 2.9651594899987685
+     },
+     "lazy": {
+      "cpu": 2.751554,
+      "wall": 1.943478197,
+      "whole_process": 2.0363498059959966
+     },
+     "mini": {
+      "cpu": 1.739907,
+      "wall": 1.408302024,
+      "whole_process": 1.4711112209988642
+     },
+     "mini-lazy": {
+      "cpu": 2.105672,
+      "wall": 1.707855683,
+      "whole_process": 1.7747533119982108
+     },
+     "ordered2": {
+      "cpu": 2.4028275,
+      "wall": 1.4100427610000001,
+      "whole_process": 1.4746234160011227
+     },
+     "reference": {
+      "cpu": 13.9833255,
+      "wall": 11.850077276,
+      "whole_process": 11.94209309100188
+     },
+     "uncapped": {
+      "cpu": 9.873269,
+      "wall": 8.329351884,
+      "whole_process": 8.506945815999643
+     }
+    },
+    "pages": {
+     "88_127_156.msgpack.zst": "168b183d9bc99cf799380d2a51a23352208328bbc887ebcb7fd5bec6329741c6"
+    },
+    "pairs": 5,
+    "pieces": 3,
+    "probe_keys": [
+     32,
+     32
+    ],
+    "probes_same_set": true,
+    "reverse": 9,
+    "tile": [
+     88,
+     127,
+     156
+    ],
+    "vertices": 187
+   }
+  },
+  "totals": {
+   "candidate": {
+    "cpu": 11.53521,
+    "cpu_ratio": 6.703299159703205,
+    "same_counts_and_page": 4,
+    "same_page": 4,
+    "wall": 8.3266136905,
+    "wall_ratio": 8.013979068421632,
+    "whole_process": 8.618792634501006,
+    "whole_process_ratio": 7.776948523704665
+   },
+   "cap64": {
+    "cpu": 18.844722,
+    "cpu_ratio": 4.103215929638018,
+    "same_counts_and_page": 3,
+    "same_page": 3,
+    "wall": 14.716172383,
+    "wall_ratio": 4.534420098502322,
+    "whole_process": 15.023982891987544,
+    "whole_process_ratio": 4.461393968356152
+   },
+   "lazy": {
+    "cpu": 12.949024,
+    "cpu_ratio": 5.971412478654763,
+    "same_counts_and_page": 2,
+    "same_page": 3,
+    "wall": 9.30819245,
+    "wall_ratio": 7.16887926253609,
+    "whole_process": 9.687577375996625,
+    "whole_process_ratio": 6.918954456155107
+   },
+   "mini": {
+    "cpu": 11.219618,
+    "cpu_ratio": 6.891853492694671,
+    "same_counts_and_page": 4,
+    "same_page": 4,
+    "wall": 9.255235456000001,
+    "wall_ratio": 7.209898456255979,
+    "whole_process": 9.578884689995903,
+    "whole_process_ratio": 6.997464613495406
+   },
+   "mini-lazy": {
+    "cpu": 10.072584,
+    "cpu_ratio": 7.676675965174378,
+    "same_counts_and_page": 2,
+    "same_page": 3,
+    "wall": 8.156339012,
+    "wall_ratio": 8.181281789332767,
+    "whole_process": 8.37388723600452,
+    "whole_process_ratio": 8.004395660692063
+   },
+   "ordered2": {
+    "cpu": 11.816562000000001,
+    "cpu_ratio": 6.543693800277949,
+    "same_counts_and_page": 4,
+    "same_page": 4,
+    "wall": 6.655933660500001,
+    "wall_ratio": 10.025536796213686,
+    "whole_process": 6.921945276993938,
+    "whole_process_ratio": 9.683391586145003
+   },
+   "reference": {
+    "cpu": 77.3239635,
+    "cpu_ratio": 1.0,
+    "same_counts_and_page": 4,
+    "same_page": 4,
+    "wall": 66.7293078265,
+    "wall_ratio": 1.0,
+    "whole_process": 67.02790665499924,
+    "whole_process_ratio": 1.0
+   },
+   "uncapped": {
+    "cpu": 42.758343,
+    "cpu_ratio": 1.8083947616959806,
+    "same_counts_and_page": 4,
+    "same_page": 4,
+    "wall": 36.197831645,
+    "wall_ratio": 1.8434614669997038,
+    "whole_process": 36.63096801999927,
+    "whole_process_ratio": 1.8298153250660552
+   }
+  },
+  "trials": 72
+ }
+}

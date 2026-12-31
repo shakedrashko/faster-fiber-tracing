@@ -1,0 +1,7 @@
+# Existing options on the longer Paris 4 workload
+
+Freeze the same east input, per-direction limit 64,000, actual spatial box 2,560 by 2,560 by 2,000, 10 active fibers and a single worker. Reuse the binaries and standard result from the long experiment. This is a conditional follow-up to the shorter control comparison and is not a new location.
+
+Test four public or patched searches against the default candidate. Use upstream lazy search without a cap, upstream lazy search with a 32-parent cap at window sizes 64 and 24, and the patch at window size 24. The uncapped control is important because it matched the original result in the shorter experiments. For cost, omit the intermediate 64-parent setting that changed both shorter outputs and was slower than the 32-parent setting there. Do not pool time across different outputs.
+
+First perform one file-access probe for each mode. If any required inputs are missing, save the audit, supplement the long inputs separately and repeat all affected modes before any timing. Time all modes in forward and reverse order. Verify uninstrumented results against the probes as well as against the original. Use the average of both time measurements. Report wall time, CPU time, pages, stable summary counters and records per mode. Retain the full geometry for sensitivity checks. A difference in numerical values alone is not a measurement of tracing accuracy. No inference about total scroll cost or an entire reconstruction pipeline.

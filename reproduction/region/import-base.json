@@ -1,0 +1,90 @@
+{
+ "locator": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr",
+ "modules": {
+  "fiber_store": "be7e47e9c2da163242502a2c1e909afbc9bf5992",
+  "fiber_stream_import": "de1388d9387450cee4e4d6f75b3487bdc1aceff1",
+  "open_data": "bb1f7de550e07971999a7194a0f627452bc1201a",
+  "wgraph": "9327fdc74831f7a5efb94b18dcae580ea0884619"
+ },
+ "pin": "521da2e0150349d3cbff46c549b5cec9ed479a37",
+ "rows": [
+  {
+   "crossings": {
+    "both": 0,
+    "external": 0,
+    "internal": 1642
+   },
+   "cycle": 0,
+   "fibers": 2005,
+   "frame": "20260411134726",
+   "job": "job-00",
+   "key": "7ae58f3908d9bfcf1fe39e27782270027a2f6b37b47de6fa2a92ebc7b6f55324",
+   "length": 1489526.3045685675,
+   "locator_copy_sha": "f99f01d102062ae0b23449cb325b737e30f757cbde90ffd7f6a469baf2ce1383",
+   "method": "candidate",
+   "page_set": "7d3ca2aa2800e395fb20264139363c3a503e191a402a8d142abe270ed5d71f9a",
+   "points": 189550,
+   "records": "553db066cf0e2d9423f8232f5007235f0f74a26b2045c18691f60539125acc0f",
+   "run_sha": "18808d57b11d69f29d08fb3b574d79bc1203ff3a8c246618f6e0470701110a5f"
+  },
+  {
+   "crossings": {
+    "both": 0,
+    "external": 0,
+    "internal": 1656
+   },
+   "cycle": 0,
+   "fibers": 2024,
+   "frame": "20260411134726",
+   "job": "job-01",
+   "key": "7ae58f3908d9bfcf1fe39e27782270027a2f6b37b47de6fa2a92ebc7b6f55324",
+   "length": 1490478.2668669422,
+   "locator_copy_sha": "f99f01d102062ae0b23449cb325b737e30f757cbde90ffd7f6a469baf2ce1383",
+   "method": "reference",
+   "page_set": "cc874cf1c15334614da6180f403f8b0f9c141dd1ab2c8a8fa7227c5664c6168e",
+   "points": 189689,
+   "records": "fdc9ea1e12c6aa2b7efa01bc60bf2711452e762453de08d5482309e8f206cced",
+   "run_sha": "18808d57b11d69f29d08fb3b574d79bc1203ff3a8c246618f6e0470701110a5f"
+  },
+  {
+   "crossings": {
+    "both": 0,
+    "external": 0,
+    "internal": 1646
+   },
+   "cycle": 1,
+   "fibers": 2010,
+   "frame": "20260411134726",
+   "job": "job-02",
+   "key": "7ae58f3908d9bfcf1fe39e27782270027a2f6b37b47de6fa2a92ebc7b6f55324",
+   "length": 1490430.2317563917,
+   "locator_copy_sha": "f99f01d102062ae0b23449cb325b737e30f757cbde90ffd7f6a469baf2ce1383",
+   "method": "reference",
+   "page_set": "8ba617476bb686f516046a17cab2712f68d1c78eac0ebfea0b8626aa62d26647",
+   "points": 189656,
+   "records": "476e93726d320c15df9af395f9f35cea16298b7a3b881d56b53433ad4e4d0947",
+   "run_sha": "18808d57b11d69f29d08fb3b574d79bc1203ff3a8c246618f6e0470701110a5f"
+  },
+  {
+   "crossings": {
+    "both": 0,
+    "external": 0,
+    "internal": 1621
+   },
+   "cycle": 1,
+   "fibers": 1981,
+   "frame": "20260411134726",
+   "job": "job-03",
+   "key": "7ae58f3908d9bfcf1fe39e27782270027a2f6b37b47de6fa2a92ebc7b6f55324",
+   "length": 1486718.2083966145,
+   "locator_copy_sha": "f99f01d102062ae0b23449cb325b737e30f757cbde90ffd7f6a469baf2ce1383",
+   "method": "candidate",
+   "page_set": "b6ab9d751db7b14655790b71ad46b59ed79a721d71cdf9d7821b09b993c0e681",
+   "points": 189153,
+   "records": "62abc5ce189b8e91b798c51f8c8eb96d05fe96e9c4e2d1e3274d76d035efa616",
+   "run_sha": "18808d57b11d69f29d08fb3b574d79bc1203ff3a8c246618f6e0470701110a5f"
+  }
+ ],
+ "script": "6993859a54e279a4fdec00df374835c35f32b74e53bcfd4a49b9248e05ee2e42",
+ "source": "a96fd064c66f57e38c337f9a994530d02d4f9c0bcf2d4f415248397bf356c770"
+}

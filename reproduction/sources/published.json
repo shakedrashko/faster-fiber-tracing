@@ -1,0 +1,475 @@
+{
+ "base": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/",
+ "model": "20261018133330",
+ "scrolls": {
+  "PHerc0139": {
+   "inference": "PHerc0139/representations/predictions/fibers/20260930100252-fibers-20261018133330-L1/inference.json",
+   "inference_file": {
+    "bytes": 16267,
+    "sha256": "baac23733d2a1a2116d29254458acabe56300cb3f4c67d89c363af652d7549b5"
+   },
+   "metadata": {
+    "ct.zarr/.zattrs": {
+     "bytes": 3018,
+     "sha256": "97e968dbbf11cc856dc57648aaaa9e6cade5e6575472dcfdeac7cfa50f546dd9"
+    },
+    "ct.zarr/.zgroup": {
+     "bytes": 24,
+     "sha256": "2383746e67b4bcc2762b3f100f06c3fa2d5f149ab5a8e5da5d33521464a01959"
+    },
+    "ct.zarr/0/.zarray": {
+     "bytes": 241,
+     "sha256": "2eb37dd22495bc33d562844c42a9666a7528296664fa346ad376dc2830d1fa47"
+    },
+    "ct.zarr/1/.zarray": {
+     "bytes": 287,
+     "sha256": "347c995b785b34815466f564a59d485dffa424a2cebdb81cc115f59279348407"
+    },
+    "ct.zarr/2/.zarray": {
+     "bytes": 285,
+     "sha256": "82ce7108f1669974e3369a6e82bfbbfa8b0685da4439ca9ee92d5127d3980cc3"
+    },
+    "ct.zarr/3/.zarray": {
+     "bytes": 284,
+     "sha256": "d9295c50c85988f268173f13f988a05dffeb2d004c99ee93994d7750ae139592"
+    },
+    "ct.zarr/4/.zarray": {
+     "bytes": 284,
+     "sha256": "b1a97997ad9751eb717687f84dedf380414405b594a1b06e505ca9b9d4b09c96"
+    },
+    "ct.zarr/5/.zarray": {
+     "bytes": 282,
+     "sha256": "409ba46108e2a3ae15510b288de3d8d89cbfd0e1ab9b0e7dd8ca7a8966a8e0ed"
+    },
+    "original/.zattrs": {
+     "bytes": 523,
+     "sha256": "c67a27858dc9542de998a269985f1d39388c4ab1a1a95b52ed88ed680ac61e40"
+    },
+    "original/sd2/2/.zarray": {
+     "bytes": 320,
+     "sha256": "dca9d6c0caa2f117445cb2b3dc9eff44858e9ff401f5ac14816ce0dc71e1c04f"
+    }
+   },
+   "name": "PHerc0139",
+   "shape": [
+    76945,
+    26511,
+    26511
+   ],
+   "sources": {
+    "ct.zarr": "PHerc0139/volumes/20260930100252-2.399um-0.2m-78keV-masked.zarr/",
+    "original": "PHerc0139/representations/predictions/fibers/20260930100252-fibers-20261018133330-L1/PHerc0139-20260930100252-las-sd1-22e943ab.zarr/"
+   },
+   "tests": {
+    "allfiles": true,
+    "channel": true,
+    "chunks": true,
+    "format": true,
+    "grid": true,
+    "sample": true
+   }
+  },
+  "PHerc0332": {
+   "inference": "PHerc0332/representations/predictions/fibers/20251211183505-fibers-20261018133330-L1/inference.json",
+   "inference_file": {
+    "bytes": 23656,
+    "sha256": "e628c748e3ab3d6face439a1480a4d403a62d793099c66367bc15394464286af"
+   },
+   "metadata": {
+    "ct.zarr/.zattrs": {
+     "bytes": 3018,
+     "sha256": "97e968dbbf11cc856dc57648aaaa9e6cade5e6575472dcfdeac7cfa50f546dd9"
+    },
+    "ct.zarr/.zgroup": {
+     "bytes": 24,
+     "sha256": "2383746e67b4bcc2762b3f100f06c3fa2d5f149ab5a8e5da5d33521464a01959"
+    },
+    "ct.zarr/0/.zarray": {
+     "bytes": 241,
+     "sha256": "b57405dcd4d21bfbb7c343d88e27d831b4e111ebc78b8f705f53b0bd8a62a309"
+    },
+    "ct.zarr/1/.zarray": {
+     "bytes": 239,
+     "sha256": "6ee5626ac52d3da86ccaad972d94217332072723214cdce9d950ad65fda3bb10"
+    },
+    "ct.zarr/2/.zarray": {
+     "bytes": 238,
+     "sha256": "137ad00be5dc421832de948655f492809f5886eaea4f13481275e6b834b5389f"
+    },
+    "ct.zarr/3/.zarray": {
+     "bytes": 238,
+     "sha256": "35e8e90e7641194c9c74e5c5113800a3c7945718e275319fc07a8a99b3238f00"
+    },
+    "ct.zarr/4/.zarray": {
+     "bytes": 236,
+     "sha256": "0659c5f50ef8a7717a560549f7f37083b20e29cbd3424f80296a6e48c29826d7"
+    },
+    "ct.zarr/5/.zarray": {
+     "bytes": 236,
+     "sha256": "76b024269b2c6690e0b9ed56d7ddec1ec287c018a3647b69eb779558aa29b6e5"
+    },
+    "original/.zattrs": {
+     "bytes": 523,
+     "sha256": "3e24b1d19cf51215461a15bf7e59c77426d47d8cb88d5a3d9ad219fc63c3afaf"
+    },
+    "original/sd2/2/.zarray": {
+     "bytes": 319,
+     "sha256": "35ea4de7b76c702fe09ce42e5c78ee1f28aada891b17cd1aa4be76acc30a8d44"
+    }
+   },
+   "name": "PHerc0332",
+   "shape": [
+    33592,
+    15761,
+    15761
+   ],
+   "sources": {
+    "ct.zarr": "PHerc0332/volumes/20251211183505-2.399um-0.2m-78keV-masked.zarr/",
+    "original": "PHerc0332/representations/predictions/fibers/20251211183505-fibers-20261018133330-L1/PHerc0332-20251211183505-las-sd1-69306a46.zarr/"
+   },
+   "tests": {
+    "allfiles": true,
+    "channel": true,
+    "chunks": true,
+    "format": true,
+    "grid": true,
+    "sample": true
+   }
+  },
+  "PHerc0814": {
+   "inference": "PHerc0814/representations/predictions/fibers/20260309142202-fibers-20261018133330-L1/inference.json",
+   "inference_file": {
+    "bytes": 24325,
+    "sha256": "82f3fdaf8abfd3c542dbec6cb83b2b657e9c35429506dbd6664c99b002942f94"
+   },
+   "metadata": {
+    "ct.zarr/.zattrs": {
+     "bytes": 3018,
+     "sha256": "97e968dbbf11cc856dc57648aaaa9e6cade5e6575472dcfdeac7cfa50f546dd9"
+    },
+    "ct.zarr/.zgroup": {
+     "bytes": 24,
+     "sha256": "2383746e67b4bcc2762b3f100f06c3fa2d5f149ab5a8e5da5d33521464a01959"
+    },
+    "ct.zarr/0/.zarray": {
+     "bytes": 241,
+     "sha256": "7816e2e2956976d576bc252b995fda7982f8e2987666aea98108f66b296822d2"
+    },
+    "ct.zarr/1/.zarray": {
+     "bytes": 287,
+     "sha256": "e591b7bec4219d7293f78ccc3f923a92057f3a31dcbb8f7a1f3b444fd2c09fb2"
+    },
+    "ct.zarr/2/.zarray": {
+     "bytes": 285,
+     "sha256": "a031dd250273ab13101a0347a6062c818c5881a5c856f59198d7da09b14b4886"
+    },
+    "ct.zarr/3/.zarray": {
+     "bytes": 284,
+     "sha256": "284dac58ac929f8448f56c8e70fb4cf5a4ab959afba0bf6d3a1e0091a1b9e29a"
+    },
+    "ct.zarr/4/.zarray": {
+     "bytes": 284,
+     "sha256": "76b19c3afd788fc10e8e7650e9798b6c1a571dfe7358b43a0211958705868801"
+    },
+    "ct.zarr/5/.zarray": {
+     "bytes": 282,
+     "sha256": "c39b507913f4a84dc4594c8eeb30cce2060e7a3002e83e92ecb44cb672e1a058"
+    },
+    "original/.zattrs": {
+     "bytes": 690,
+     "sha256": "abdb5f980a0db07b048f89d53ce42d1515503a32b9d3ee24ee9bab42600812eb"
+    },
+    "original/sd2/2/.zarray": {
+     "bytes": 320,
+     "sha256": "49805fac482fbb1b0c136b80a80cd9572f51d6ddb9d38e831325c06fce34d3e2"
+    }
+   },
+   "name": "PHerc0814",
+   "shape": [
+    74568,
+    23891,
+    23891
+   ],
+   "sources": {
+    "ct.zarr": "PHerc0814/volumes/20260309142202-2.399um-0.2m-78keV-masked.zarr/",
+    "original": "PHerc0814/representations/predictions/fibers/20260309142202-fibers-20261018133330-L1/PHerc0814-20260309142202-las-sd1-2e5e6689.zarr/"
+   },
+   "tests": {
+    "allfiles": true,
+    "channel": true,
+    "chunks": true,
+    "format": true,
+    "grid": true,
+    "sample": true
+   }
+  },
+  "PHerc1451": {
+   "inference": "PHerc1451/representations/predictions/fibers/20260319101107-fibers-20261018133330-L1/inference.json",
+   "inference_file": {
+    "bytes": 21918,
+    "sha256": "454632c2b36ca193c8ee8db815e7606873a13096be174fb9c4c46ea7d7b9df91"
+   },
+   "metadata": {
+    "ct.zarr/.zattrs": {
+     "bytes": 3018,
+     "sha256": "97e968dbbf11cc856dc57648aaaa9e6cade5e6575472dcfdeac7cfa50f546dd9"
+    },
+    "ct.zarr/.zgroup": {
+     "bytes": 24,
+     "sha256": "2383746e67b4bcc2762b3f100f06c3fa2d5f149ab5a8e5da5d33521464a01959"
+    },
+    "ct.zarr/0/.zarray": {
+     "bytes": 241,
+     "sha256": "333f15e3a4a601449ce3aabfb3be5f2935e47ccc0bfa4c14c6272c9366b55151"
+    },
+    "ct.zarr/1/.zarray": {
+     "bytes": 287,
+     "sha256": "716182c529db6c56e5df4de72f4ca322235770f570cf204f3e18e15992c44695"
+    },
+    "ct.zarr/2/.zarray": {
+     "bytes": 285,
+     "sha256": "565f22ede015673040bf0e1bcd04c8481ebaab2d453c9b3bd42a828b9298e02b"
+    },
+    "ct.zarr/3/.zarray": {
+     "bytes": 284,
+     "sha256": "fc5ddef7eb2cf082548e75cec9ccdec37c9cca6d407688638f6f6fc60079b608"
+    },
+    "ct.zarr/4/.zarray": {
+     "bytes": 284,
+     "sha256": "0cfec9a3fb8ac4214ddd791b0fd393f266149ff9de83138e62a2c30685b25c36"
+    },
+    "ct.zarr/5/.zarray": {
+     "bytes": 282,
+     "sha256": "dfb786cddb6bcc42a6fd3f8d94c94810120efed7e6642aa7a3770d7f9a93bc6e"
+    },
+    "original/.zattrs": {
+     "bytes": 523,
+     "sha256": "4f269cec5b06e776bbd3747b0c5a2630bf0df0eaa207019b5d486171c6dc64c9"
+    },
+    "original/sd2/2/.zarray": {
+     "bytes": 320,
+     "sha256": "f35891d98c017a0fd52152716b4cab6612f1052b80db8cf81f3846ea8c93c36d"
+    }
+   },
+   "name": "PHerc1451",
+   "shape": [
+    59944,
+    20811,
+    20811
+   ],
+   "sources": {
+    "ct.zarr": "PHerc1451/volumes/20260319101107-2.399um-0.2m-78keV-masked.zarr/",
+    "original": "PHerc1451/representations/predictions/fibers/20260319101107-fibers-20261018133330-L1/PHerc1451-20260319101107-las-sd1-a4663de6.zarr/"
+   },
+   "tests": {
+    "allfiles": true,
+    "channel": true,
+    "chunks": true,
+    "format": true,
+    "grid": true,
+    "sample": true
+   }
+  },
+  "PHerc1667": {
+   "inference": "PHerc1667/representations/predictions/fibers/20251217075048-fibers-20261018133330-L1/inference.json",
+   "inference_file": {
+    "bytes": 17490,
+    "sha256": "858b4aec982416c115b04a1a8df9de12a28d32200487005c15d615d6330e9200"
+   },
+   "metadata": {
+    "ct.zarr/.zattrs": {
+     "bytes": 3018,
+     "sha256": "97e968dbbf11cc856dc57648aaaa9e6cade5e6575472dcfdeac7cfa50f546dd9"
+    },
+    "ct.zarr/.zgroup": {
+     "bytes": 24,
+     "sha256": "2383746e67b4bcc2762b3f100f06c3fa2d5f149ab5a8e5da5d33521464a01959"
+    },
+    "ct.zarr/0/.zarray": {
+     "bytes": 241,
+     "sha256": "15346be3b281b692b860863316d24bb53b48660e5f1bc63d43281e94b6932e63"
+    },
+    "ct.zarr/1/.zarray": {
+     "bytes": 239,
+     "sha256": "7354b3611d7d6d37ff0c84f61dafc0f02b382afe58418219b6da93a1f4f138ff"
+    },
+    "ct.zarr/2/.zarray": {
+     "bytes": 238,
+     "sha256": "37782a922a3437843e0e5db9223725b6ad45dbb044d0cf059c9a02a5ef809fac"
+    },
+    "ct.zarr/3/.zarray": {
+     "bytes": 238,
+     "sha256": "b9ef3ef47e03bceb68d9894ca6db339363f4a6e36ea41253ac0d3e7dea387ef8"
+    },
+    "ct.zarr/4/.zarray": {
+     "bytes": 236,
+     "sha256": "19687b1499494f9f6bfa13c48224643426714b4f47ded013f7eeec27d4aea8ca"
+    },
+    "ct.zarr/5/.zarray": {
+     "bytes": 236,
+     "sha256": "a9f0b8cc0a6939ae324a0665c17c3cc2c997cc220b41a9508b5a6f6f13197f57"
+    },
+    "original/.zattrs": {
+     "bytes": 523,
+     "sha256": "5f215b31de0bce9a2a9caf0c5f35de890842a7efe7f1d0eed789373a9983a8ad"
+    },
+    "original/sd2/2/.zarray": {
+     "bytes": 319,
+     "sha256": "c5d82ec6fb106d3923da53963e5d0b6e3cd3f1a9b05bef8043517a0a7597c135"
+    }
+   },
+   "name": "PHerc1667",
+   "shape": [
+    37076,
+    15229,
+    15229
+   ],
+   "sources": {
+    "ct.zarr": "PHerc1667/volumes/20251217075048-2.399um-0.2m-78keV-masked.zarr/",
+    "original": "PHerc1667/representations/predictions/fibers/20251217075048-fibers-20261018133330-L1/PHerc1667-20251217075048-las-sd1-06c8c61e.zarr/"
+   },
+   "tests": {
+    "allfiles": true,
+    "channel": true,
+    "chunks": true,
+    "format": true,
+    "grid": true,
+    "sample": true
+   }
+  },
+  "PHercMANB": {
+   "inference": "PHercMANB/representations/predictions/fibers/20260323091048-fibers-20261018133330-L1/inference.json",
+   "inference_file": {
+    "bytes": 21183,
+    "sha256": "00b03805974a58f0871f0a9e5cbe5a11a2844c7da0e43de31182d8a6134f6eda"
+   },
+   "metadata": {
+    "ct.zarr/.zattrs": {
+     "bytes": 3018,
+     "sha256": "97e968dbbf11cc856dc57648aaaa9e6cade5e6575472dcfdeac7cfa50f546dd9"
+    },
+    "ct.zarr/.zgroup": {
+     "bytes": 24,
+     "sha256": "2383746e67b4bcc2762b3f100f06c3fa2d5f149ab5a8e5da5d33521464a01959"
+    },
+    "ct.zarr/0/.zarray": {
+     "bytes": 241,
+     "sha256": "38cd97ad4f5f2f6fff48bae6ca898536e1a44f627ed7b8b5557f735e8f552f04"
+    },
+    "ct.zarr/1/.zarray": {
+     "bytes": 241,
+     "sha256": "3abddcc6813c9cba354e8691748807347d96009d4028c5f16678c0bba20d7ca0"
+    },
+    "ct.zarr/2/.zarray": {
+     "bytes": 239,
+     "sha256": "d9d9480e169fbaf93fc0ee442877c329b05dc81eef0b05c5689bda8dc8137ba0"
+    },
+    "ct.zarr/3/.zarray": {
+     "bytes": 238,
+     "sha256": "ebe9f015ea9cb89ccd2dde4b1d184e718e05f310339afcccb56b2671e563d305"
+    },
+    "ct.zarr/4/.zarray": {
+     "bytes": 238,
+     "sha256": "e379c34019ce39af7bcdb2bea03d471505caf4f40b9adca269157f504e3bbdb7"
+    },
+    "ct.zarr/5/.zarray": {
+     "bytes": 236,
+     "sha256": "b1896ccf29756f864b680a204e0cb785e159cd220ca2374b71119ed641f5779a"
+    },
+    "original/.zattrs": {
+     "bytes": 523,
+     "sha256": "4abad49a7fd96b4c1c2b5f0b481e6da72f989a89b7cf093187b585a061d42004"
+    },
+    "original/sd2/2/.zarray": {
+     "bytes": 320,
+     "sha256": "053a3002df0df953d7d2928b451e8ab87a4aafce56d20bf0a5079177c9f5ac64"
+    }
+   },
+   "name": "PHercMANB",
+   "shape": [
+    72681,
+    26723,
+    26723
+   ],
+   "sources": {
+    "ct.zarr": "PHercMANB/volumes/20260323091048-2.399um-0.2m-78keV-masked.zarr/",
+    "original": "PHercMANB/representations/predictions/fibers/20260323091048-fibers-20261018133330-L1/PHercMANB-20260323091048-las-sd1-c2b5f650.zarr/"
+   },
+   "tests": {
+    "allfiles": true,
+    "channel": true,
+    "chunks": true,
+    "format": true,
+    "grid": true,
+    "sample": true
+   }
+  },
+  "PHercParis4": {
+   "inference": "PHercParis4/representations/predictions/fibers/20260411134726-fibers-20261018133330-L1/inference.json",
+   "inference_file": {
+    "bytes": 33387,
+    "sha256": "e5cd7e036becf000f419c91194de3ef3e53e5b2848ca77a78af3a5be73b03c95"
+   },
+   "metadata": {
+    "ct.zarr/.zattrs": {
+     "bytes": 3018,
+     "sha256": "97e968dbbf11cc856dc57648aaaa9e6cade5e6575472dcfdeac7cfa50f546dd9"
+    },
+    "ct.zarr/.zgroup": {
+     "bytes": 24,
+     "sha256": "2383746e67b4bcc2762b3f100f06c3fa2d5f149ab5a8e5da5d33521464a01959"
+    },
+    "ct.zarr/0/.zarray": {
+     "bytes": 241,
+     "sha256": "145e04cb3317367f9b3d0d3fb5c8541518137e643964119638543e4ddf4445db"
+    },
+    "ct.zarr/1/.zarray": {
+     "bytes": 287,
+     "sha256": "3f367deac061b3c45ed3a60597531e5f0a1927161816ee4ed07d912d961af2e2"
+    },
+    "ct.zarr/2/.zarray": {
+     "bytes": 285,
+     "sha256": "9d2c4fb65b5cb83aa9bfa88ed3af2a7c790531c109dd4ffddcbd9c8ff853cc11"
+    },
+    "ct.zarr/3/.zarray": {
+     "bytes": 284,
+     "sha256": "1de2b9051d19f5e48cf869eba0de505980ab4b66af0a6bc4752f9edb98a2d803"
+    },
+    "ct.zarr/4/.zarray": {
+     "bytes": 284,
+     "sha256": "439fefb4180ae749783cb2e47b5faa877ca6e5b211a64a408c08e228f9bceebf"
+    },
+    "ct.zarr/5/.zarray": {
+     "bytes": 284,
+     "sha256": "9ad4ca4c79ffa212816c0ba19dd7f3c3ff043dcff11acdc4b5abab873c62b9ba"
+    },
+    "original/.zattrs": {
+     "bytes": 523,
+     "sha256": "5af5f328789f5fb67940b2a5822c5312ef7e9263081bc357e7a19386e0b750d7"
+    },
+    "original/sd2/2/.zarray": {
+     "bytes": 320,
+     "sha256": "0387881888ae8911a0ac5c5ee97b89abff6848c7f494edf81aba9b40a64d870b"
+    }
+   },
+   "name": "PHercParis4",
+   "shape": [
+    75784,
+    32693,
+    32693
+   ],
+   "sources": {
+    "ct.zarr": "PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/",
+    "original": "PHercParis4/representations/predictions/fibers/20260411134726-fibers-20261018133330-L1/PHercParis4-20260411134726-las-sd1-6e637e83.zarr/"
+   },
+   "tests": {
+    "allfiles": true,
+    "channel": true,
+    "chunks": true,
+    "format": true,
+    "grid": true,
+    "sample": true
+   }
+  }
+ }
+}

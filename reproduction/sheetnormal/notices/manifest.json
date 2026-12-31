@@ -1,0 +1,12 @@
+{
+  "LICENSE": {
+    "file": "MIT.txt",
+    "sha": "f8512279210f3ba1acc3101a4a1e80eaf79aa4cc",
+    "from": "https://github.com/ScrollPrize/villa/blob/521da2e0150349d3cbff46c549b5cec9ed479a37/LICENSE"
+  },
+  "volume-cartographer/LICENSE": {
+    "file": "GPL-3.0.txt",
+    "sha": "b72ac20848e340c4e6abaf67c1ebdc51ee1c76be",
+    "from": "https://github.com/ScrollPrize/villa/blob/521da2e0150349d3cbff46c549b5cec9ed479a37/volume-cartographer/LICENSE"
+  }
+}

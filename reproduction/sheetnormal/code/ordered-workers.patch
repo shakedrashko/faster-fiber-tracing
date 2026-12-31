@@ -1,0 +1,186 @@
+--- a/volume-cartographer/core/src/fiber_tracer/FiberStreamVolume.cpp
++++ b/volume-cartographer/core/src/fiber_tracer/FiberStreamVolume.cpp
+@@ -14,8 +14,9 @@
+ #include <condition_variable>
+ #include <deque>
+ #include <fstream>
+ #include <functional>
++#include <future>
+ #include <iostream>
+ #include <map>
+ #include <tuple>
+ #include <mutex>
+@@ -102,8 +103,21 @@
+     void push(uint64_t priority,size_t tier,std::function<void()> job) {
+         {std::lock_guard lock(mutex);if(stopping||cancel.load())return;
+             queue.emplace(std::make_tuple(priority,tier,order++),std::move(job));++queued;}
+         ready.notify_one();
++    }
++    // The policy thread can prepare eligible work while waiting for an earlier
++    // decision. Only used on the auxiliary queue, which never submits policy.
++    bool helpOne() {
++        std::function<void()> task;
++        {
++            std::lock_guard lock(mutex);
++            if(stopping || queue.empty() || cancel.load()) return false;
++            auto entry=queue.begin();
++            task=std::move(entry->second);queue.erase(entry);--queued;
++        }
++        task();
++        return true;
+     }
+     void rethrow(){std::lock_guard lock(mutex);if(error)std::rethrow_exception(error);}
+     void stop() {
+         {std::lock_guard lock(mutex);stopping=true;queue.clear();queued=0;}
+@@ -192,9 +206,13 @@
+     int decisionSteps;
+     Vec lo,hi;
+     size_t workers,capacity,seedWorkers,maxOpen,admitBatch,cursor=0,loading=0;
+     uint64_t nextTile=1;
++    // With ordered_workers, one logical policy worker chooses seeds, handles
++    // collisions, and publishes in the original priority order. At most N-1
++    // other threads may prepare private advances of distinct directions.
+     WorkQueue pool;
++    std::unique_ptr<WorkQueue> helpers;
+     CTChecks ct;
+     FiberVolumeCoverage coverage;
+     std::mutex admission,publish;
+     std::deque<std::shared_ptr<Pair>> publishQueue;
+@@ -287,9 +305,17 @@
+         }
+         if(active.size()<capacity)scheduleAdmission(tile);
+         loadMore();
+     }
+-    void advance(const std::shared_ptr<Pair>& pair,int half) {
++    enum class Action { More, Check, End };
++    struct Prepared {
++        Action next;
++        // Addition order matters for this floating point summary field.
++        std::vector<double> distances;
++    };
++    // There is one outstanding action per direction. This stage never looks at
++    // live or published coverage, selects seeds, or touches the opposite half.
++    Action computeAdvance(const std::shared_ptr<Pair>& pair,int half,std::vector<double>* distances) {
+         auto& d=pair->half[half];
+         if(d.pending.empty()&&!d.traceDone) {
+             if(!d.cursor) {auto config=trace;config.initialWidthMean=pair->width/scale;config.preserveInitialDirection=true;
+                 const auto normal=normals.sampleNormal(pair->seed/scale);
+@@ -306,10 +332,10 @@
+             d.attributes.quality.push_back(c.modulatedPresence);d.attributes.costs.push_back(c.stepCost);
+             d.points.push_back(c.point*scale);d.widths.push_back(c.widthMean*scale);
+             d.widthMean=c.widthMean*scale;d.widthCount=uint64_t(c.step)+1;
+             d.direction=unit(d.points.back()-d.points[d.points.size()-2]);
+-            if(!verifyReverse(d,false)){end(pair,half);return;}
+-            if(c.step%decisionSteps==0){pool.push(pair->tile->sequence,0,[this,pair,half]{check(pair,half);});return;}
++            if(!verifyReverse(d,false,distances))return Action::End;
++            if(c.step%decisionSteps==0)return Action::Check;
+         }
+         if(d.traceDone) {
+             const auto& r=d.cursor->result();d.reason=r.reason;
+             if(r.points.size()>d.points.size())throw std::logic_error("cursor missed committed geometry");
+@@ -319,11 +345,42 @@
+             d.attributes=resampleFiberAttributes(fiberArc(d.points),d.attributes,fiberArc(finalPoints));
+             d.points=std::move(finalPoints);
+             d.widths.resize(d.points.size());
+             d.widthMean=r.widthSamples?r.widthMean*scale:pair->width;d.widthCount=std::max<uint64_t>(1,r.widthSamples);
+-            end(pair,half);return;
+-        }
+-        pool.push(pair->tile->sequence,2,[this,pair,half]{advance(pair,half);});
++            if(distances)verifyReverse(d,true,distances);
++            return Action::End;
++        }
++        return Action::More;
++    }
++    void applyAdvance(const std::shared_ptr<Pair>& pair,int half,Action next) {
++        switch(next) {
++            case Action::End: end(pair,half);break;
++            case Action::Check: pool.push(pair->tile->sequence,0,[this,pair,half]{check(pair,half);});break;
++            case Action::More: scheduleAdvance(pair,half);break;
++        }
++    }
++    void scheduleAdvance(const std::shared_ptr<Pair>& pair,int half) {
++        const auto priority=pair->tile->sequence;
++        if(!helpers) {
++            pool.push(priority,2,[this,pair,half]{
++                applyAdvance(pair,half,computeAdvance(pair,half,nullptr));
++            });
++            return;
++        }
++        auto task=std::make_shared<std::packaged_task<Prepared()>>([this,pair,half]{
++            Prepared result;
++            result.next=computeAdvance(pair,half,&result.distances);
++            return result;
++        });
++        auto ready=task->get_future().share();
++        helpers->push(priority,2,[task]{(*task)();});
++        pool.push(priority,2,[this,pair,half,ready]{
++            while(ready.wait_for(std::chrono::seconds(0))!=std::future_status::ready && helpers->helpOne()) {}
++            if(cancel.load())return;
++            const auto& value=ready.get();
++            for(double distance:value.distances)reverseTravel.fetch_add(distance);
++            applyAdvance(pair,half,value.next);
++        });
+     }
+     void check(const std::shared_ptr<Pair>& pair,int half) {
+         auto& d=pair->half[half];const auto p=d.points.back();std::vector<uint8_t> outside;
+         ct.sample({p},outside);
+@@ -335,16 +392,18 @@
+         for(int a=0;a<3;++a)if(p[a]<lo[a]-4*grid||p[a]>hi[a]+4*grid)d.reason="bounds";
+         if(d.reason.empty()&&d.outsideStreak>=2)d.reason="outside_ct";
+         if(d.reason.empty()&&d.streak>=3)d.reason="owned_or_live";
+         if(!d.reason.empty()){end(pair,half);return;}
+-        pool.push(pair->tile->sequence,2,[this,pair,half]{advance(pair,half);});
+-    }
+-    bool verifyReverse(Direction& d,bool terminal) {
++        scheduleAdvance(pair,half);
++    }
++    bool verifyReverse(Direction& d,bool terminal,std::vector<double>* distances=nullptr) {
+         if(!d.reverse || d.reverseFinished)return true;
+         const auto verify=[&](size_t target,size_t checked,bool){
+             const auto r=verifyFiberReverseCheckpoint(predictions,normals,trace,d.points,
+                 target,checked,d.widthMean/scale);
+-            ++reverseChecks;reverseSeconds.fetch_add(r.seconds);reverseTravel.fetch_add(r.travelled);
++            ++reverseChecks;reverseSeconds.fetch_add(r.seconds);
++            if(distances) distances->push_back(r.travelled);
++            else reverseTravel.fetch_add(r.travelled);
+             if(r.converged)++reverseConverged;
+             if(!r.passed)++reverseFailed;
+             return r.passed;
+         };
+@@ -483,9 +542,11 @@
+         lo(vectorOf(cfg.at("box_base_xyz")[0])),hi(vectorOf(cfg.at("box_base_xyz")[1])),
+         workers(cfg.value("workers",size_t{128})),capacity(cfg.value("active_fibers",10*workers)),
+         seedWorkers(cfg.value("seed_workers",size_t{8})),maxOpen(cfg.value("max_open",size_t{4096})),
+         admitBatch(cfg.value("admit_batch",size_t{16})),
+-        pool(workers,cancel),ct(cfg.at("ct_locator").get<std::string>(),cfg.value("ct_level",2)),coverage(c.coreBase) {
++        pool(cfg.value("ordered_workers",false) && workers>0 ? 1 : workers,cancel),
++        helpers(cfg.value("ordered_workers",false) && workers>1 ?
++                std::make_unique<WorkQueue>(workers-1,cancel) : nullptr),ct(cfg.at("ct_locator").get<std::string>(),cfg.value("ct_level",2)),coverage(c.coreBase) {
+         if(workers==0||capacity==0||decisionSteps<1||seedWorkers==0||maxOpen==0||admitBatch==0||tolerance<=0)
+             throw std::invalid_argument("invalid native stream settings");
+         std::filesystem::create_directories(output/"tiles");
+         restorePages();
+@@ -551,9 +612,9 @@
+             applying+=seconds(applyStarted);
+         }
+         if(!files.empty())std::cerr<<"restored "<<files.size()<<" pages in "<<seconds(started)<<" s ("<<applying<<" s applying coverage)"<<std::endl;
+     }
+-    ~Stream(){pool.stop();}
++    ~Stream(){pool.stop();if(helpers)helpers->stop();}
+     Json progress(bool complete=false) {
+         Json r{{"finished_tiles",finishedTiles.load()},{"total_tiles",keys.size()},{"pieces",pieces.load()},
+             {"kept_base",kept.load()},{"seed_candidates",candidates.load()},{"covered_seeds",covered.load()},
+             {"started_pairs",startedPairs.load()},{"finished_pairs",finishedPairs.load()},{"collision_checks",checks.load()},
+@@ -577,9 +638,11 @@
+             std::this_thread::sleep_for(std::chrono::milliseconds(100));pool.rethrow();
+             {std::lock_guard lock(admission);loadMore();}
+             if(seconds(last)>=10){progress();last=Clock::now();}
+         }
+-        pool.stop();pool.rethrow();return progress(!cancel.load());
++        pool.stop();
++        if(helpers){helpers->stop();helpers->rethrow();}
++        pool.rethrow();return progress(!cancel.load());
+     }
+ };
+ }
+ Json runFiberStreamVolume(const FiberPredictionSource& p,const vc::lasagna::NormalSampler& n,

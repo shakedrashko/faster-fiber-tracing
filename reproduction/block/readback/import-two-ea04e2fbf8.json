@@ -1,0 +1,167 @@
+{
+ "complete": true,
+ "locator": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr",
+ "modules": {
+  "fiber_store": "be7e47e9c2da163242502a2c1e909afbc9bf5992",
+  "fiber_stream_import": "de1388d9387450cee4e4d6f75b3487bdc1aceff1",
+  "open_data": "bb1f7de550e07971999a7194a0f627452bc1201a",
+  "wgraph": "9327fdc74831f7a5efb94b18dcae580ea0884619"
+ },
+ "pin": "521da2e0150349d3cbff46c549b5cec9ed479a37",
+ "rows": [
+  {
+   "crossings": {
+    "both": 0,
+    "external": 0,
+    "internal": 217
+   },
+   "cycle": 0,
+   "fibers": 299,
+   "frame": "20260411134726",
+   "job": "job-00",
+   "key": "c0f19305fdcf20340fdcdbef523c32435cc2b611c9f85b8019d2376582b7deb9",
+   "length": 189487.84675994873,
+   "locator_copy_sha": "24992d23c712e3605f380e41b4e93770199f597c9f27e6954a907db54bac32f8",
+   "method": "bounded",
+   "page_set": "2e146ce24f533feb8c0f5c8d00367eb9b5f36acf09e3f71b88962491535aa13f",
+   "points": 24122,
+   "records": "c0d59e8018d7bd2535ba29fe1a4f2083846ba75af3fc42804adae0d52188e933",
+   "run_sha": "1771b8d93f3a1fb8127b3eaae3cf5903ecc1a0e1f9554bdcc7e7e1dbf26e06ae"
+  },
+  {
+   "crossings": {
+    "both": 0,
+    "external": 0,
+    "internal": 222
+   },
+   "cycle": 0,
+   "fibers": 306,
+   "frame": "20260411134726",
+   "job": "job-01",
+   "key": "c0f19305fdcf20340fdcdbef523c32435cc2b611c9f85b8019d2376582b7deb9",
+   "length": 191279.84630554586,
+   "locator_copy_sha": "24992d23c712e3605f380e41b4e93770199f597c9f27e6954a907db54bac32f8",
+   "method": "base",
+   "page_set": "4574b456708c52f30608c10406862e4d00fe09b081802787d68da8bed754d297",
+   "points": 24357,
+   "records": "077a473a31b643b82472582ee02b9194f19e484ef2e7e76885fa5b79bc72b80d",
+   "run_sha": "1771b8d93f3a1fb8127b3eaae3cf5903ecc1a0e1f9554bdcc7e7e1dbf26e06ae"
+  },
+  {
+   "crossings": {
+    "both": 0,
+    "external": 0,
+    "internal": 216
+   },
+   "cycle": 0,
+   "fibers": 299,
+   "frame": "20260411134726",
+   "job": "job-02",
+   "key": "e0f6ea5767fb2d59513a96da8b7f87b1ef53eafcd8e205435cc36bd40ffdbd10",
+   "length": 190487.87293943446,
+   "locator_copy_sha": "a67a2f14cf5843fe58080e6070f9d3f3005a86a03b92c0c6ba3070e225cae454",
+   "method": "limited",
+   "page_set": "14ba32ba9ef7e8ed8be9e59288a24065493be45f4c0c0e87601b363e6608ffc2",
+   "points": 24251,
+   "records": "8e47215f626a757ec248c2642d77fd15c7e0c9e2dceabb399dedc8f6a9b82136",
+   "run_sha": "c7d334c1f98e1473073672b135b013c9e3cdf51365e2f27669a1efa049c054cd"
+  },
+  {
+   "crossings": {
+    "both": 0,
+    "external": 0,
+    "internal": 216
+   },
+   "cycle": 0,
+   "fibers": 299,
+   "frame": "20260411134726",
+   "job": "job-03",
+   "key": "73dd45528bd1ec5954af0f70d7ed126c63c8e373765cc1c55eaf5583f0e98085",
+   "length": 190759.8532228698,
+   "locator_copy_sha": "4614814ba9d3c2785474c0852b01b1cd190f716e2538b7b0d5a18d39cfed1dda",
+   "method": "uncapped",
+   "page_set": "59751fc2a2ea6cb2ff86caff21ae0481e83e61d0ec8004b1f0cd8bdb402b242b",
+   "points": 24279,
+   "records": "1d0378c2af10ebb4c8e3b1f56063219a5791b97110bae1bbee2153c33c1c0785",
+   "run_sha": "bec6d92a57c6cf3c7dd8e72aacc769659641e4a88b76c4a267c04d962a283401"
+  },
+  {
+   "crossings": {
+    "both": 0,
+    "external": 0,
+    "internal": 214
+   },
+   "cycle": 1,
+   "fibers": 299,
+   "frame": "20260411134726",
+   "job": "job-04",
+   "key": "73dd45528bd1ec5954af0f70d7ed126c63c8e373765cc1c55eaf5583f0e98085",
+   "length": 189151.86872615686,
+   "locator_copy_sha": "4614814ba9d3c2785474c0852b01b1cd190f716e2538b7b0d5a18d39cfed1dda",
+   "method": "uncapped",
+   "page_set": "8509c2aa52fd9be194f9a5dcfd54b9248b40a803c035667e7e7b38157bd604ce",
+   "points": 24078,
+   "records": "741aa2e35611bd4bdabd8443dd8319a8a48b4373b2f5760b812030f85ea04bc7",
+   "run_sha": "bec6d92a57c6cf3c7dd8e72aacc769659641e4a88b76c4a267c04d962a283401"
+  },
+  {
+   "crossings": {
+    "both": 0,
+    "external": 0,
+    "internal": 217
+   },
+   "cycle": 1,
+   "fibers": 299,
+   "frame": "20260411134726",
+   "job": "job-05",
+   "key": "e0f6ea5767fb2d59513a96da8b7f87b1ef53eafcd8e205435cc36bd40ffdbd10",
+   "length": 189687.87081269617,
+   "locator_copy_sha": "a67a2f14cf5843fe58080e6070f9d3f3005a86a03b92c0c6ba3070e225cae454",
+   "method": "limited",
+   "page_set": "887e58d3858ec621c095e080380027237f6f8741c658eb73a4a02ca14e201860",
+   "points": 24155,
+   "records": "3883c625720ccff50c787e775dc10a14e53f91e7ee67b8703d2cc1de4fdb043b",
+   "run_sha": "c7d334c1f98e1473073672b135b013c9e3cdf51365e2f27669a1efa049c054cd"
+  },
+  {
+   "crossings": {
+    "both": 0,
+    "external": 0,
+    "internal": 215
+   },
+   "cycle": 1,
+   "fibers": 302,
+   "frame": "20260411134726",
+   "job": "job-06",
+   "key": "c0f19305fdcf20340fdcdbef523c32435cc2b611c9f85b8019d2376582b7deb9",
+   "length": 189663.83578032858,
+   "locator_copy_sha": "24992d23c712e3605f380e41b4e93770199f597c9f27e6954a907db54bac32f8",
+   "method": "base",
+   "page_set": "42384b96fb56fa7203e852a962d09f5c937d53e3dca09715dd95b39021372a7c",
+   "points": 24142,
+   "records": "3493d30fcdaeb5adc1e827bfa3065e68844f6895b411508cf7b0865f6c260ddd",
+   "run_sha": "1771b8d93f3a1fb8127b3eaae3cf5903ecc1a0e1f9554bdcc7e7e1dbf26e06ae"
+  },
+  {
+   "crossings": {
+    "both": 0,
+    "external": 0,
+    "internal": 218
+   },
+   "cycle": 1,
+   "fibers": 299,
+   "frame": "20260411134726",
+   "job": "job-07",
+   "key": "c0f19305fdcf20340fdcdbef523c32435cc2b611c9f85b8019d2376582b7deb9",
+   "length": 189159.83324020792,
+   "locator_copy_sha": "24992d23c712e3605f380e41b4e93770199f597c9f27e6954a907db54bac32f8",
+   "method": "bounded",
+   "page_set": "6989fd0e530cdd4167c5efac179c88901ab6cd577a00eb0ef9be67d891f88a92",
+   "points": 24078,
+   "records": "ecdc08ad79443c1dfb6e499818ee0534fcac7dea9341fa87504c8e596951b905",
+   "run_sha": "1771b8d93f3a1fb8127b3eaae3cf5903ecc1a0e1f9554bdcc7e7e1dbf26e06ae"
+  }
+ ],
+ "script": "fcbd1764489d45f04a2422143a08bf2ca5fef49855c455b06e5a6f0ccb026d44",
+ "source": "a39e454f41212fdcfb03e775791c76a6f7b750bee700c63363771910ee628281"
+}

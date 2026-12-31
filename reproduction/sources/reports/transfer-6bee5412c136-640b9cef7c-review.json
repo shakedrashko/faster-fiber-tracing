@@ -1,0 +1,765 @@
+{
+ "sites": {
+  "PHerc0139-low": {
+   "base": {
+    "cpu": 40.2482,
+    "equal": true,
+    "files": 51,
+    "pages": true,
+    "pairs": 93,
+    "process": 37.09160389899989,
+    "records": 10,
+    "vertices": 587,
+    "wall": 37.0581985085
+   },
+   "bounded": {
+    "cpu": 6.565698,
+    "equal": true,
+    "files": 51,
+    "pages": true,
+    "pairs": 93,
+    "process": 5.788180633997399,
+    "records": 10,
+    "vertices": 587,
+    "wall": 5.75806631
+   },
+   "deferred": {
+    "cpu": 6.1309165,
+    "equal": true,
+    "files": 51,
+    "pages": true,
+    "pairs": 93,
+    "process": 5.391488299002958,
+    "records": 10,
+    "vertices": 587,
+    "wall": 5.3579930765
+   },
+   "limited": {
+    "cpu": 5.234375,
+    "equal": false,
+    "files": 31,
+    "pages": false,
+    "pairs": 94,
+    "process": 4.851432817002205,
+    "records": 10,
+    "vertices": 588,
+    "wall": 4.8218257045
+   },
+   "uncapped": {
+    "cpu": 23.990365,
+    "equal": true,
+    "files": 51,
+    "pages": true,
+    "pairs": 93,
+    "process": 22.081742500497057,
+    "records": 10,
+    "vertices": 587,
+    "wall": 22.0489831075
+   }
+  },
+  "PHerc0139-middle": {
+   "base": {
+    "cpu": 52.513037,
+    "equal": true,
+    "files": 59,
+    "pages": true,
+    "pairs": 111,
+    "process": 48.505390750000515,
+    "records": 12,
+    "vertices": 718,
+    "wall": 48.470041421999994
+   },
+   "bounded": {
+    "cpu": 7.4326455,
+    "equal": true,
+    "files": 59,
+    "pages": true,
+    "pairs": 111,
+    "process": 6.634460844001296,
+    "records": 12,
+    "vertices": 718,
+    "wall": 6.609315323000001
+   },
+   "deferred": {
+    "cpu": 6.9293130000000005,
+    "equal": true,
+    "files": 59,
+    "pages": true,
+    "pairs": 111,
+    "process": 6.244776852501673,
+    "records": 12,
+    "vertices": 718,
+    "wall": 6.212650980499999
+   },
+   "limited": {
+    "cpu": 6.1250350000000005,
+    "equal": false,
+    "files": 38,
+    "pages": false,
+    "pairs": 111,
+    "process": 5.632097002500814,
+    "records": 12,
+    "vertices": 718,
+    "wall": 5.60821634
+   },
+   "uncapped": {
+    "cpu": 29.600515,
+    "equal": true,
+    "files": 59,
+    "pages": true,
+    "pairs": 111,
+    "process": 27.36903798650019,
+    "records": 12,
+    "vertices": 718,
+    "wall": 27.3393312765
+   }
+  },
+  "PHerc0332-low": {
+   "base": {
+    "cpu": 25.180162000000003,
+    "equal": true,
+    "files": 47,
+    "pages": true,
+    "pairs": 26,
+    "process": 23.07667876749838,
+    "records": 8,
+    "vertices": 461,
+    "wall": 23.0444836585
+   },
+   "bounded": {
+    "cpu": 4.275826,
+    "equal": true,
+    "files": 47,
+    "pages": true,
+    "pairs": 26,
+    "process": 3.701633925000351,
+    "records": 8,
+    "vertices": 461,
+    "wall": 3.659364644
+   },
+   "deferred": {
+    "cpu": 3.6566165,
+    "equal": true,
+    "files": 47,
+    "pages": true,
+    "pairs": 26,
+    "process": 3.177419789997657,
+    "records": 8,
+    "vertices": 461,
+    "wall": 3.1054905
+   },
+   "limited": {
+    "cpu": 2.762172,
+    "equal": false,
+    "files": 31,
+    "pages": false,
+    "pairs": 26,
+    "process": 2.642203712999617,
+    "records": 8,
+    "vertices": 462,
+    "wall": 2.610515373
+   },
+   "uncapped": {
+    "cpu": 13.619991500000001,
+    "equal": true,
+    "files": 47,
+    "pages": true,
+    "pairs": 26,
+    "process": 12.3541836364966,
+    "records": 8,
+    "vertices": 461,
+    "wall": 12.324263649
+   }
+  },
+  "PHerc0332-middle": {
+   "base": {
+    "cpu": 30.346119,
+    "equal": true,
+    "files": 57,
+    "pages": true,
+    "pairs": 44,
+    "process": 27.725039337499766,
+    "records": 6,
+    "vertices": 372,
+    "wall": 27.691888194500002
+   },
+   "bounded": {
+    "cpu": 5.1787865,
+    "equal": true,
+    "files": 57,
+    "pages": true,
+    "pairs": 44,
+    "process": 4.276506708501984,
+    "records": 6,
+    "vertices": 372,
+    "wall": 4.226371427
+   },
+   "deferred": {
+    "cpu": 4.6438465,
+    "equal": true,
+    "files": 57,
+    "pages": true,
+    "pairs": 44,
+    "process": 3.8548019530026068,
+    "records": 6,
+    "vertices": 372,
+    "wall": 3.823556152
+   },
+   "limited": {
+    "cpu": 4.1233889999999995,
+    "equal": false,
+    "files": 36,
+    "pages": false,
+    "pairs": 44,
+    "process": 3.75127438400159,
+    "records": 6,
+    "vertices": 372,
+    "wall": 3.7245796565
+   },
+   "uncapped": {
+    "cpu": 18.168829,
+    "equal": true,
+    "files": 57,
+    "pages": true,
+    "pairs": 44,
+    "process": 16.473668072998407,
+    "records": 6,
+    "vertices": 372,
+    "wall": 16.431811914500003
+   }
+  },
+  "PHerc0814-low": {
+   "base": {
+    "cpu": 49.274281,
+    "equal": true,
+    "files": 59,
+    "pages": true,
+    "pairs": 104,
+    "process": 46.19262410999727,
+    "records": 15,
+    "vertices": 882,
+    "wall": 46.1616501835
+   },
+   "bounded": {
+    "cpu": 7.5717305,
+    "equal": true,
+    "files": 59,
+    "pages": true,
+    "pairs": 104,
+    "process": 6.7975485305032635,
+    "records": 15,
+    "vertices": 882,
+    "wall": 6.7670357935
+   },
+   "deferred": {
+    "cpu": 6.9827545,
+    "equal": true,
+    "files": 59,
+    "pages": true,
+    "pairs": 104,
+    "process": 6.190869108999323,
+    "records": 15,
+    "vertices": 882,
+    "wall": 6.159214647500001
+   },
+   "limited": {
+    "cpu": 6.03313,
+    "equal": false,
+    "files": 36,
+    "pages": false,
+    "pairs": 104,
+    "process": 5.632158236498071,
+    "records": 15,
+    "vertices": 883,
+    "wall": 5.6079838275
+   },
+   "uncapped": {
+    "cpu": 29.708316,
+    "equal": true,
+    "files": 59,
+    "pages": true,
+    "pairs": 104,
+    "process": 27.67340799649901,
+    "records": 15,
+    "vertices": 882,
+    "wall": 27.638192473
+   }
+  },
+  "PHerc0814-middle": {
+   "base": {
+    "cpu": 30.080634500000002,
+    "equal": true,
+    "files": 60,
+    "pages": true,
+    "pairs": 38,
+    "process": 27.9167205119993,
+    "records": 10,
+    "vertices": 597,
+    "wall": 27.8899396845
+   },
+   "bounded": {
+    "cpu": 4.0877165,
+    "equal": true,
+    "files": 60,
+    "pages": true,
+    "pairs": 38,
+    "process": 3.5363744194983155,
+    "records": 10,
+    "vertices": 597,
+    "wall": 3.505761578
+   },
+   "deferred": {
+    "cpu": 3.69462,
+    "equal": true,
+    "files": 60,
+    "pages": true,
+    "pairs": 38,
+    "process": 3.1816528529998322,
+    "records": 10,
+    "vertices": 597,
+    "wall": 3.1551531595
+   },
+   "limited": {
+    "cpu": 2.9274925,
+    "equal": false,
+    "files": 36,
+    "pages": true,
+    "pairs": 38,
+    "process": 2.8242973100022937,
+    "records": 10,
+    "vertices": 597,
+    "wall": 2.8039193575
+   },
+   "uncapped": {
+    "cpu": 14.749406,
+    "equal": true,
+    "files": 60,
+    "pages": true,
+    "pairs": 38,
+    "process": 13.64206357799776,
+    "records": 10,
+    "vertices": 597,
+    "wall": 13.618759216499999
+   }
+  },
+  "PHerc1451-low": {
+   "base": {
+    "cpu": 33.305455,
+    "equal": true,
+    "files": 56,
+    "pages": true,
+    "pairs": 59,
+    "process": 30.82650744249986,
+    "records": 15,
+    "vertices": 881,
+    "wall": 30.793314453
+   },
+   "bounded": {
+    "cpu": 4.723897,
+    "equal": true,
+    "files": 56,
+    "pages": true,
+    "pairs": 59,
+    "process": 4.044486417504231,
+    "records": 15,
+    "vertices": 881,
+    "wall": 4.014790927
+   },
+   "deferred": {
+    "cpu": 4.328874,
+    "equal": true,
+    "files": 56,
+    "pages": true,
+    "pairs": 59,
+    "process": 3.6328260139998747,
+    "records": 15,
+    "vertices": 881,
+    "wall": 3.6060018615000002
+   },
+   "limited": {
+    "cpu": 3.890403,
+    "equal": false,
+    "files": 30,
+    "pages": false,
+    "pairs": 59,
+    "process": 3.632277160999365,
+    "records": 15,
+    "vertices": 881,
+    "wall": 3.605919336
+   },
+   "uncapped": {
+    "cpu": 21.127216500000003,
+    "equal": true,
+    "files": 56,
+    "pages": true,
+    "pairs": 59,
+    "process": 19.30530195400206,
+    "records": 15,
+    "vertices": 881,
+    "wall": 19.2773710595
+   }
+  },
+  "PHerc1451-middle": {
+   "base": {
+    "cpu": 49.958776,
+    "equal": true,
+    "files": 59,
+    "pages": true,
+    "pairs": 98,
+    "process": 47.142558487001224,
+    "records": 14,
+    "vertices": 867,
+    "wall": 47.115340459
+   },
+   "bounded": {
+    "cpu": 7.619021500000001,
+    "equal": true,
+    "files": 59,
+    "pages": true,
+    "pairs": 98,
+    "process": 6.891467878500407,
+    "records": 14,
+    "vertices": 867,
+    "wall": 6.8615994905
+   },
+   "deferred": {
+    "cpu": 6.7411995000000005,
+    "equal": true,
+    "files": 59,
+    "pages": true,
+    "pairs": 98,
+    "process": 6.088052291001077,
+    "records": 14,
+    "vertices": 867,
+    "wall": 6.0598083785
+   },
+   "limited": {
+    "cpu": 5.2730125,
+    "equal": false,
+    "files": 35,
+    "pages": false,
+    "pairs": 98,
+    "process": 5.03049263450157,
+    "records": 14,
+    "vertices": 870,
+    "wall": 5.0075325275
+   },
+   "uncapped": {
+    "cpu": 29.5619865,
+    "equal": true,
+    "files": 59,
+    "pages": true,
+    "pairs": 98,
+    "process": 27.676994226501847,
+    "records": 14,
+    "vertices": 867,
+    "wall": 27.644299615999998
+   }
+  },
+  "PHerc1667-low": {
+   "base": {
+    "cpu": 19.588223,
+    "equal": true,
+    "files": 38,
+    "pages": true,
+    "pairs": 33,
+    "process": 18.353009680497053,
+    "records": 9,
+    "vertices": 550,
+    "wall": 18.328217621500002
+   },
+   "bounded": {
+    "cpu": 2.97853,
+    "equal": true,
+    "files": 38,
+    "pages": true,
+    "pairs": 33,
+    "process": 2.5758709225010534,
+    "records": 9,
+    "vertices": 550,
+    "wall": 2.5551949675
+   },
+   "deferred": {
+    "cpu": 2.415405,
+    "equal": true,
+    "files": 38,
+    "pages": true,
+    "pairs": 33,
+    "process": 2.0773097924975445,
+    "records": 9,
+    "vertices": 550,
+    "wall": 2.053908518
+   },
+   "limited": {
+    "cpu": 2.1244565,
+    "equal": false,
+    "files": 25,
+    "pages": false,
+    "pairs": 30,
+    "process": 1.9744298449986672,
+    "records": 10,
+    "vertices": 597,
+    "wall": 1.953929625
+   },
+   "uncapped": {
+    "cpu": 11.379851500000001,
+    "equal": true,
+    "files": 38,
+    "pages": true,
+    "pairs": 33,
+    "process": 10.639138367005216,
+    "records": 9,
+    "vertices": 550,
+    "wall": 10.6150743565
+   }
+  },
+  "PHerc1667-middle": {
+   "base": {
+    "cpu": 21.1012675,
+    "equal": true,
+    "files": 48,
+    "pages": true,
+    "pairs": 51,
+    "process": 19.801458083496982,
+    "records": 4,
+    "vertices": 220,
+    "wall": 19.779397947
+   },
+   "bounded": {
+    "cpu": 3.4254615,
+    "equal": true,
+    "files": 48,
+    "pages": true,
+    "pairs": 51,
+    "process": 3.0288388404951547,
+    "records": 4,
+    "vertices": 220,
+    "wall": 3.0058990034999997
+   },
+   "deferred": {
+    "cpu": 3.4683745,
+    "equal": true,
+    "files": 48,
+    "pages": true,
+    "pairs": 51,
+    "process": 2.9792959750011505,
+    "records": 4,
+    "vertices": 220,
+    "wall": 2.954836466
+   },
+   "limited": {
+    "cpu": 2.1489434999999997,
+    "equal": false,
+    "files": 27,
+    "pages": false,
+    "pairs": 48,
+    "process": 2.0703229974969872,
+    "records": 5,
+    "vertices": 270,
+    "wall": 2.0530872665
+   },
+   "uncapped": {
+    "cpu": 14.0897295,
+    "equal": true,
+    "files": 48,
+    "pages": true,
+    "pairs": 51,
+    "process": 13.095298055999592,
+    "records": 4,
+    "vertices": 220,
+    "wall": 13.0689337005
+   }
+  },
+  "PHercMANB-low": {
+   "base": {
+    "cpu": 24.0208485,
+    "equal": true,
+    "files": 52,
+    "pages": true,
+    "pairs": 49,
+    "process": 22.556592719502078,
+    "records": 7,
+    "vertices": 423,
+    "wall": 22.532689810500003
+   },
+   "bounded": {
+    "cpu": 3.23338,
+    "equal": true,
+    "files": 52,
+    "pages": true,
+    "pairs": 49,
+    "process": 2.924883117499121,
+    "records": 7,
+    "vertices": 423,
+    "wall": 2.90448136
+   },
+   "deferred": {
+    "cpu": 2.8192345000000003,
+    "equal": true,
+    "files": 52,
+    "pages": true,
+    "pairs": 49,
+    "process": 2.5263838624996424,
+    "records": 7,
+    "vertices": 423,
+    "wall": 2.5042126655
+   },
+   "limited": {
+    "cpu": 2.5563265,
+    "equal": false,
+    "files": 28,
+    "pages": false,
+    "pairs": 53,
+    "process": 2.471758851501363,
+    "records": 7,
+    "vertices": 421,
+    "wall": 2.453839717
+   },
+   "uncapped": {
+    "cpu": 13.2054855,
+    "equal": true,
+    "files": 52,
+    "pages": true,
+    "pairs": 49,
+    "process": 12.339880957501009,
+    "records": 7,
+    "vertices": 423,
+    "wall": 12.3195874735
+   }
+  },
+  "PHercMANB-middle": {
+   "base": {
+    "cpu": 0.354677,
+    "equal": true,
+    "files": 14,
+    "pages": true,
+    "pairs": 3,
+    "process": 0.31566227950315806,
+    "records": 0,
+    "vertices": 0,
+    "wall": 0.3014189845
+   },
+   "bounded": {
+    "cpu": 0.36254949999999997,
+    "equal": true,
+    "files": 14,
+    "pages": true,
+    "pairs": 3,
+    "process": 0.31949855249695247,
+    "records": 0,
+    "vertices": 0,
+    "wall": 0.301088881
+   },
+   "deferred": {
+    "cpu": 0.357165,
+    "equal": true,
+    "files": 14,
+    "pages": true,
+    "pairs": 3,
+    "process": 0.3182080290025624,
+    "records": 0,
+    "vertices": 0,
+    "wall": 0.30150659199999996
+   },
+   "limited": {
+    "cpu": 0.2807035,
+    "equal": true,
+    "files": 10,
+    "pages": true,
+    "pairs": 3,
+    "process": 0.21464713100067456,
+    "records": 0,
+    "vertices": 0,
+    "wall": 0.201045632
+   },
+   "uncapped": {
+    "cpu": 0.375668,
+    "equal": true,
+    "files": 14,
+    "pages": true,
+    "pairs": 3,
+    "process": 0.3177954000020691,
+    "records": 0,
+    "vertices": 0,
+    "wall": 0.301199514
+   }
+  }
+ },
+ "totals": {
+  "base": {
+   "cpu": 375.9716805,
+   "equal": 12,
+   "faster_scrolls_cpu": 0,
+   "faster_scrolls_wall": 0,
+   "files": 600,
+   "mean_fraction_cpu": 1.0,
+   "mean_fraction_wall": 1.0,
+   "pages": 12,
+   "pairs": 709,
+   "process": 349.5038460684955,
+   "records": 110,
+   "vertices": 6558,
+   "wall": 349.166580927
+  },
+  "bounded": {
+   "cpu": 57.455242500000004,
+   "equal": 12,
+   "faster_scrolls_cpu": 6,
+   "faster_scrolls_wall": 6,
+   "files": 600,
+   "mean_fraction_cpu": 0.15354246615632175,
+   "mean_fraction_wall": 0.14411190241864935,
+   "pages": 12,
+   "pairs": 709,
+   "process": 50.51975079049953,
+   "records": 110,
+   "vertices": 6558,
+   "wall": 50.168969705
+  },
+  "deferred": {
+   "cpu": 52.1683195,
+   "equal": 12,
+   "faster_scrolls_cpu": 6,
+   "faster_scrolls_wall": 6,
+   "files": 600,
+   "mean_fraction_cpu": 0.13878289800079582,
+   "mean_fraction_wall": 0.12933551242878352,
+   "pages": 12,
+   "pairs": 709,
+   "process": 45.6630848205059,
+   "records": 110,
+   "vertices": 6558,
+   "wall": 45.2943329975
+  },
+  "limited": {
+   "cpu": 43.479439,
+   "equal": 1,
+   "faster_scrolls_cpu": 6,
+   "faster_scrolls_wall": 6,
+   "files": 363,
+   "mean_fraction_cpu": 0.11514128412891189,
+   "mean_fraction_wall": 0.11539724248118813,
+   "pages": 2,
+   "pairs": 708,
+   "process": 40.72739208350322,
+   "records": 112,
+   "vertices": 6659,
+   "wall": 40.452394363
+  },
+  "uncapped": {
+   "cpu": 219.57736,
+   "equal": 12,
+   "faster_scrolls_cpu": 6,
+   "faster_scrolls_wall": 6,
+   "files": 600,
+   "mean_fraction_cpu": 0.5837262279284783,
+   "mean_fraction_wall": 0.579641267760441,
+   "pages": 12,
+   "pairs": 709,
+   "process": 202.96851273200082,
+   "records": 110,
+   "vertices": 6558,
+   "wall": 202.627807357
+  }
+ }
+}

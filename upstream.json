@@ -1,0 +1,14 @@
+{
+  "upstream": "ScrollPrize/villa",
+  "checked_utc": "2026-12-31",
+  "experiment": "521da2e0150349d3cbff46c549b5cec9ed479a37",
+  "comparison": "9ee16ebed686ee367225fb700c64758f603a9459",
+  "paths": {
+    "volume-cartographer/core/include/vc/fiber_tracer/detail/FiberChunkTensor.hpp": "c50458f2e6f51d648629d4e54352a43f68b84164",
+    "volume-cartographer/core/src/fiber_tracer/FiberChunkTensor.cpp": "c6dd8120f97175ae0d957285fb2ec0e3daf4b083",
+    "volume-cartographer/core/src/fiber_tracer/FiberTrace.cpp": "506d44e984bd23cde696d977bc4ce7cfcee5363c",
+    "volume-cartographer/core/test/test_fiber_prediction_channels.cpp": "ca222e22116c7c1ddde5ccde22be0c6924000b81",
+    "volume-cartographer/scripts/run_fiber_stream_volume.py": "cb78e64ce160df69646432c8c016f5199dbd4ecc",
+    "vesuvius/docs/examples/wgraph_unwrap_pipeline/trace.json": "c809119759e49e0da111e581fb29a531cd3ab1eb"
+  }
+}

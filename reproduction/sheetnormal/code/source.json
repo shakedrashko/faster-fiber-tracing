@@ -1,0 +1,6 @@
+{
+  "manifest": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHercParis4/representations/predictions/fibers/20260411134726-fibers-20261018133330-L1/PHercParis4-20260411134726-las-sd1-6e637e83.zarr/.zattrs",
+  "manifest_sha256": "5af5f328789f5fb67940b2a5822c5312ef7e9263081bc357e7a19386e0b750d7",
+  "inference": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHercParis4/representations/predictions/fibers/20260411134726-fibers-20261018133330-L1/inference.json",
+  "inference_sha256": "e5cd7e036becf000f419c91194de3ef3e53e5b2848ca77a78af3a5be73b03c95"
+}

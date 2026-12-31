@@ -1,0 +1,591 @@
+{
+ "analysis": {
+  "cosine": 0.8,
+  "sites": {
+   "east": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 110,
+     "ref_to_output": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 19827
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 110,
+     "ref_to_output": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 19827
+    },
+    "lazy24": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      154039.80770624895,
+      12915.326596699322,
+      41.553905178047295,
+      8.998147191849295
+     ],
+     "records": 111,
+     "ref_to_output": [
+      157215.81405504636,
+      16056.778675698015,
+      2901.4505317724147,
+      2800.33936804109
+     ],
+     "vertices": 19436
+    },
+    "lazy32": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      154039.80770624895,
+      12915.326596699322,
+      41.553905178047295,
+      8.998147191849295
+     ],
+     "records": 111,
+     "ref_to_output": [
+      157215.81405504636,
+      16056.778675698015,
+      2901.4505317724147,
+      2800.33936804109
+     ],
+     "vertices": 19436
+    },
+    "narrow": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 110,
+     "ref_to_output": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 19827
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 110,
+     "ref_to_output": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 19827
+    }
+   }
+  },
+  "step": 1.0,
+  "thresholds": [
+   1,
+   4,
+   8
+  ],
+  "totals": {
+   "base": {
+    "exact_sequences": 1,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    }
+   },
+   "bounded": {
+    "exact_sequences": 1,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    }
+   },
+   "lazy24": {
+    "exact_sequences": 0,
+    "output_to_ref": {
+     "fraction": [
+      0.0838440841300491,
+      0.00026976082219792055,
+      5.841442758100942e-05
+     ],
+     "gap_by_threshold": [
+      12915.326596699322,
+      41.553905178047295,
+      8.998147191849295
+     ],
+     "length_base": 154039.80770624895
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.10213208367242252,
+      0.018455207888670302,
+      0.017812071799981906
+     ],
+     "gap_by_threshold": [
+      16056.778675698015,
+      2901.4505317724147,
+      2800.33936804109
+     ],
+     "length_base": 157215.81405504636
+    }
+   },
+   "lazy32": {
+    "exact_sequences": 0,
+    "output_to_ref": {
+     "fraction": [
+      0.0838440841300491,
+      0.00026976082219792055,
+      5.841442758100942e-05
+     ],
+     "gap_by_threshold": [
+      12915.326596699322,
+      41.553905178047295,
+      8.998147191849295
+     ],
+     "length_base": 154039.80770624895
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.10213208367242252,
+      0.018455207888670302,
+      0.017812071799981906
+     ],
+     "gap_by_threshold": [
+      16056.778675698015,
+      2901.4505317724147,
+      2800.33936804109
+     ],
+     "length_base": 157215.81405504636
+    }
+   },
+   "narrow": {
+    "exact_sequences": 1,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    }
+   },
+   "uncapped": {
+    "exact_sequences": 1,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    }
+   }
+  }
+ },
+ "inputs": {
+  "arcs.py": "123ebd5909909a0eb8c3681ac70d7f8fda0f5801f43c8d5a3fecd636e2478cdc",
+  "long-controls-1798638446030390541.json": "9d77da8091069ec188bfe296be1d144211f4ccf5078c61dc3c63eb85a1967ef2",
+  "run-long-1798632912996960530.json": "39c2bd2d9be8c0a8d94e21be56fc20796cf2528f039b609a05e2dc8c8a36f619",
+  "shape.py": "02c2c0a4c3736dada1c54b23db58d034851d8c83f990b1cf1e917bc5dbf0741c"
+ },
+ "profile": "long",
+ "sensitivity": {
+  "cosine": 0.8,
+  "sites": {
+   "east": {
+    "base": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 110,
+     "ref_to_output": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 19827
+    },
+    "bounded": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 110,
+     "ref_to_output": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 19827
+    },
+    "lazy24": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      154039.80770624895,
+      12917.022485523868,
+      42.26305524418126,
+      8.498147191849371
+     ],
+     "records": 111,
+     "ref_to_output": [
+      157215.81405504636,
+      16069.442265942525,
+      2900.741367085287,
+      2800.7119164660444
+     ],
+     "vertices": 19436
+    },
+    "lazy32": {
+     "exact_sequence": false,
+     "output_to_ref": [
+      154039.80770624895,
+      12917.022485523868,
+      42.26305524418126,
+      8.498147191849371
+     ],
+     "records": 111,
+     "ref_to_output": [
+      157215.81405504636,
+      16069.442265942525,
+      2900.741367085287,
+      2800.7119164660444
+     ],
+     "vertices": 19436
+    },
+    "narrow": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 110,
+     "ref_to_output": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 19827
+    },
+    "uncapped": {
+     "exact_sequence": true,
+     "output_to_ref": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "records": 110,
+     "ref_to_output": [
+      157215.81405504636,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vertices": 19827
+    }
+   }
+  },
+  "step": 0.5,
+  "thresholds": [
+   1,
+   4,
+   8
+  ],
+  "totals": {
+   "base": {
+    "exact_sequences": 1,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    }
+   },
+   "bounded": {
+    "exact_sequences": 1,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    }
+   },
+   "lazy24": {
+    "exact_sequences": 0,
+    "output_to_ref": {
+     "fraction": [
+      0.08385509354930117,
+      0.00027436450274448616,
+      5.5168513375809844e-05
+     ],
+     "gap_by_threshold": [
+      12917.022485523868,
+      42.26305524418126,
+      8.498147191849371
+     ],
+     "length_base": 154039.80770624895
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.10221263275917072,
+      0.018450697116701272,
+      0.01781444146251995
+     ],
+     "gap_by_threshold": [
+      16069.442265942525,
+      2900.741367085287,
+      2800.7119164660444
+     ],
+     "length_base": 157215.81405504636
+    }
+   },
+   "lazy32": {
+    "exact_sequences": 0,
+    "output_to_ref": {
+     "fraction": [
+      0.08385509354930117,
+      0.00027436450274448616,
+      5.5168513375809844e-05
+     ],
+     "gap_by_threshold": [
+      12917.022485523868,
+      42.26305524418126,
+      8.498147191849371
+     ],
+     "length_base": 154039.80770624895
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.10221263275917072,
+      0.018450697116701272,
+      0.01781444146251995
+     ],
+     "gap_by_threshold": [
+      16069.442265942525,
+      2900.741367085287,
+      2800.7119164660444
+     ],
+     "length_base": 157215.81405504636
+    }
+   },
+   "narrow": {
+    "exact_sequences": 1,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    }
+   },
+   "uncapped": {
+    "exact_sequences": 1,
+    "output_to_ref": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    },
+    "ref_to_output": {
+     "fraction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gap_by_threshold": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "length_base": 157215.81405504636
+    }
+   }
+  }
+ }
+}

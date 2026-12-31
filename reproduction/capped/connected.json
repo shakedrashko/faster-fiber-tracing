@@ -1,0 +1,4680 @@
+{
+ "build": {
+  "modules": {
+   "candidate": {
+    "fiber_trace": "ef218998cc1a50012504957b7cda5fc522808670d5dc6fa3ed2bfc3a63501d9e",
+    "volume": "583dffa8e62e016c4201969e3d4ec623b0d2ea995bc773483773af1c21f24eb3"
+   },
+   "reference": {
+    "fiber_trace": "6d7b147df9d97804a6013fba40752de231cb778bd30e5a28a7170ca27adba65c",
+    "volume": "583dffa8e62e016c4201969e3d4ec623b0d2ea995bc773483773af1c21f24eb3"
+   }
+  },
+  "object": "3ee59ac76335f45f90033a04de9429d8060c28c25d7b36229769a9b9d99383fb",
+  "pins": {
+   "BRIDGE.md": "3db76436bf954ee0ab600cf630bd2bd331e7a8d4f46108467c0b8af80eacf5d6",
+   "bridge.py": "eee8d28e497a5beed48cc363e2e2a8d75b3b7cbd39ddbb1151c226cef854ccf9",
+   "checks.json": "8ec85fbb415d82602c813ef52fe512ca556fa90dcc4a1104a7b8b3ea1bb6f5f1",
+   "compare_cli.py": "11716c45aec997868533ff8e84268c0b3919dabc9b5db8667a24a36ce19ab0f1",
+   "extra-1.json": "b4704ef87ffcd587fa5c567127ae41762e237954062b19b339b7e7974883acf4",
+   "linkcheck.py": "a0bd2490ac38b09be47e023f57e592f2f99ae0bd23e01dc15d2a8c4fa0b93734",
+   "pair.py": "02fdf0596c58de8c092895d8cbf7751ff6d8ed6ec1e752b23b91cf3aaff3a32d",
+   "source.json": "b9f407c044fc560e7a00ebcffec6a0e23a295a7a6fed32f3aecdbba77a4ed31b",
+   "with-tests.patch": "7047e005c62adcf36ba3b055f3a545dbd27dbe70728d29e4d772f4322e150e2b"
+  },
+  "probe": "97c9d223d0cc9e9d848c9d02b2600660e1589f3e1bf9d20403dfe906cfb7c3cf",
+  "source": "1636974220a5cc95279b884918e76746225f30be79c5b332d478d2a36d22c3f2"
+ },
+ "complete": true,
+ "group": "capped-4e41b85a95",
+ "pins": {
+  "CONNECTED.md": "503f2cf6a0a5fa65c1e5fc8dbafe0bb4aeb0c8e6eff6b0290b26980530ca3c7c",
+  "bridge.json": "a604a8959ae29363813b335f9ed706775e0f8712838d5af5c49776c927c341fb",
+  "bridge.py": "eee8d28e497a5beed48cc363e2e2a8d75b3b7cbd39ddbb1151c226cef854ccf9",
+  "connected.py": "4e41b85a95a9aa0f3129f1d83b6ef524663aa4064e71c267a565138f34848251",
+  "guard.json": "a5a92d7802a131a76135006131282de1f2a19996ee3b71700e6e6eab4063f47e",
+  "launch.py": "ea04e2fbf8ace261ebb13dbb8aace5500b6afefadda1c0cdcdd858cf9b6539c6",
+  "linkcheck.py": "a0bd2490ac38b09be47e023f57e592f2f99ae0bd23e01dc15d2a8c4fa0b93734",
+  "measure.py": "5462be4daec026ddc314b3c595abaf1981087ccf2d09cfb585a6906fe42ab8df"
+ },
+ "result": {
+  "jobs": [
+   {
+    "calls": 294,
+    "command": 96.205939217,
+    "cpu": 184.750785,
+    "crossing": 215,
+    "mm": 457.78525030840774,
+    "pairs": 4124,
+    "per_mm_cpu": 0.40357522413737507,
+    "per_pair_cpu": 0.044798929437439385,
+    "pieces": 297,
+    "points": 24277,
+    "reverse_checks": 5117,
+    "seeds": 10994,
+    "tracing": 92.578248999
+   },
+   {
+    "calls": 303,
+    "command": 54.22120846300001,
+    "cpu": 103.872215,
+    "crossing": 216,
+    "mm": 455.5004132906973,
+    "pairs": 4185,
+    "per_mm_cpu": 0.22803978211477374,
+    "per_pair_cpu": 0.024820123058542413,
+    "pieces": 298,
+    "points": 24159,
+    "reverse_checks": 5217,
+    "seeds": 10994,
+    "tracing": 52.181496172
+   },
+   {
+    "calls": 299,
+    "command": 53.66819147999999,
+    "cpu": 102.463756,
+    "crossing": 219,
+    "mm": 456.9212106701509,
+    "pairs": 4195,
+    "per_mm_cpu": 0.22424819335858773,
+    "per_pair_cpu": 0.02442521001191895,
+    "pieces": 303,
+    "points": 24238,
+    "reverse_checks": 5236,
+    "seeds": 10994,
+    "tracing": 51.361553549
+   },
+   {
+    "calls": 299,
+    "command": 97.342220787,
+    "cpu": 190.406583,
+    "crossing": 215,
+    "mm": 455.7116854140411,
+    "pairs": 4175,
+    "per_mm_cpu": 0.4178224721777857,
+    "per_pair_cpu": 0.04560636718562874,
+    "pieces": 299,
+    "points": 24171,
+    "reverse_checks": 5200,
+    "seeds": 10994,
+    "tracing": 95.271920332
+   }
+  ],
+  "times": {
+   "command": {
+    "extended": 53.9446999715,
+    "orders": [
+     1.7743230360247306,
+     1.8137786667038258
+    ],
+    "ratio": 1.7939497309861316,
+    "reference": 96.774080002,
+    "saved": 0.4425707795890683
+   },
+   "cpu": {
+    "extended": 103.1679855,
+    "orders": [
+     1.7786352683438975,
+     1.8582822886172552
+    ],
+    "ratio": 1.8181869413355949,
+    "reference": 187.578684,
+    "saved": 0.4500015497496507
+   },
+   "per_mm_cpu": {
+    "extended": 0.22614398773668073,
+    "orders": [
+     1.769757979922351,
+     1.8632144407498519
+    ],
+    "ratio": 1.8160944815203006,
+    "reference": 0.4106988481575804,
+    "saved": 0.44936785493512776
+   },
+   "per_pair_cpu": {
+    "extended": 0.02462266653523068,
+    "orders": [
+     1.8049438889474325,
+     1.8671842397004514
+    ],
+    "ratio": 1.835814502334955,
+    "reference": 0.04520264831153406,
+    "saved": 0.45528265588483496
+   },
+   "tracing": {
+    "extended": 51.7715248605,
+    "orders": [
+     1.774158577091096,
+     1.8549267642597411
+    ],
+    "ratio": 1.8142228748058722,
+    "reference": 93.9250846655,
+    "saved": 0.44879980630439176
+   }
+  },
+  "timing_gate": true
+ },
+ "rows": [
+  {
+   "by_tile": {
+    "40_31_39.msgpack.zst": 67,
+    "40_31_40.msgpack.zst": 54,
+    "40_32_39.msgpack.zst": 57,
+    "40_32_40.msgpack.zst": 18,
+    "41_31_39.msgpack.zst": 42,
+    "41_31_40.msgpack.zst": 27,
+    "41_32_39.msgpack.zst": 22,
+    "41_32_40.msgpack.zst": 10
+   },
+   "crossing": 215,
+   "effective": {
+    "chunks": {
+     "conflict_normal_base": 10,
+     "conflict_tangent_base": 20,
+     "core_base": 512,
+     "gpu_devices": 0,
+     "gpu_library": "",
+     "grid_base": 4,
+     "halo_base": 64,
+     "nms_base": 8,
+     "online_refine_iterations": 0,
+     "refine_seed": false,
+     "rim_drop": 0.1,
+     "rim_normal_base": 16,
+     "rim_tangent_base": 32,
+     "seed_movement_base": 0,
+     "seed_presence": 0.8,
+     "tube_half_base": 32,
+     "tube_presence": 0.4,
+     "tube_step_base": 16,
+     "tube_total_degrees": 30,
+     "tube_turn_degrees": 15
+    },
+    "enable_width": true,
+    "keys_xyz": [
+     [
+      40,
+      31,
+      39
+     ],
+     [
+      40,
+      31,
+      40
+     ],
+     [
+      40,
+      32,
+      39
+     ],
+     [
+      40,
+      32,
+      40
+     ],
+     [
+      41,
+      31,
+      39
+     ],
+     [
+      41,
+      31,
+      40
+     ],
+     [
+      41,
+      32,
+      39
+     ],
+     [
+      41,
+      32,
+      40
+     ]
+    ],
+    "prediction_manifest": "original/.zattrs",
+    "reverse_policy_version": 1,
+    "scaledown_power": 1,
+    "source_identity": "fixture:5af5f328789f5fb67940b2a5822c5312ef7e9263081bc357e7a19386e0b750d7",
+    "stream": {
+     "active_fibers": 20,
+     "box_base_xyz": [
+      [
+       20480,
+       15872,
+       19968
+      ],
+      [
+       21504,
+       16896,
+       20992
+      ]
+     ],
+     "ct_level": 2,
+     "ct_locator": "ct.zarr",
+     "decision_base": 64,
+     "maximum_base": 64000,
+     "policy_grid_base": 8,
+     "reverse_consistency": true,
+     "seed_workers": 8,
+     "workers": 2
+    },
+    "trace": {
+     "base_voxel_size_um": null,
+     "beam_lookahead_steps": 2,
+     "beam_prune_distance_voxels": 1.0,
+     "beam_width": 8,
+     "cone_angle_degrees": 25.0,
+     "cone_angle_step_degrees": 5.0,
+     "cone_grid_size": 25,
+     "cumulative_smoothness_steps": 4,
+     "cumulative_smoothness_tangent_weight": 2.0,
+     "endpoint_accept_threshold_base_voxels": 20.0,
+     "initial_free_angle_degrees": 0.0,
+     "lazy_lookahead": true,
+     "lookahead_parent_cap": 32,
+     "lookahead_retry_parent_cap": 0,
+     "max_step_factor": 3.0,
+     "meeting_accept_max_error_ratio": 0.1,
+     "parallel_threads": 1,
+     "replay_presence_cutoff": 0.25,
+     "replay_presence_ignore_width": false,
+     "replay_presence_modulated": true,
+     "replay_reverse_all_endpoints": true,
+     "replay_reverse_convergence_angle_degrees": 10.0,
+     "replay_reverse_convergence_distance_base": 8.0,
+     "replay_reverse_convergence_min_base": 1024.0,
+     "replay_reverse_convergence_steps": 1,
+     "replay_reverse_delay_steps": 4,
+     "replay_reverse_history_steps": 0,
+     "replay_reverse_interval_base": 512.0,
+     "replay_reverse_normal_radius_base": 20.0,
+     "replay_reverse_tangential_radius_base": 40.0,
+     "replay_reverse_to_start": true,
+     "sampling_window_voxels": 24,
+     "smoothness_free_angle_degrees": 0.0,
+     "smoothness_normal_weight": 0.05,
+     "smoothness_tangent_weight": 10.0,
+     "smoothness_weight": 2.0,
+     "step_voxels": 8.0,
+     "trace_to_base_scale": 2.0,
+     "width_cosine_weight": true,
+     "width_hard_relative_tolerance": 0.2,
+     "width_reference_mean": 0.0,
+     "width_relative_tolerance": 0.3
+    }
+   },
+   "elapsed": 96.205939217,
+   "identity": "e0f6ea5767fb2d59513a96da8b7f87b1ef53eafcd8e205435cc36bd40ffdbd10",
+   "length": 190743.8542951699,
+   "maximum": 1471.9988504027467,
+   "method": "reference",
+   "modules": {
+    "fiber_trace": "6d7b147df9d97804a6013fba40752de231cb778bd30e5a28a7170ca27adba65c",
+    "volume": "583dffa8e62e016c4201969e3d4ec623b0d2ea995bc773483773af1c21f24eb3"
+   },
+   "opened": {
+    "ct.zarr/2/38/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/30/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/33/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/33/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/33/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/42": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/76/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/76/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/60/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/60/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/60/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/60/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/60/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/60/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/60/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/61/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/62/84": [
+     "fiber_trace"
+    ]
+   },
+   "pages": {
+    "40_31_39.msgpack.zst": "d8f0ff0750d3292f5d195101fd3f3c8d7e66c3cd2e03b6e433d6fdc011048779",
+    "40_31_40.msgpack.zst": "82e4cbca0d8e6247040e1f2082dd17df4aa1f0145135c2faf3698fc32f2a94d2",
+    "40_32_39.msgpack.zst": "38eea18298fb6afa7c2b8c8711d950aaca58597c5551ce6f49836f6685825e2f",
+    "40_32_40.msgpack.zst": "1ff25b79c8e3b69d2c50b1130f2038d2ead503b458a1b8868d1341148cf895d2",
+    "41_31_39.msgpack.zst": "02c805f764db0e7d4092d02c5c9d3760fe6281177c9cb6f559d7d7b1f0e992bd",
+    "41_31_40.msgpack.zst": "96fcfd22bad8164ad58ccf21023d161fe97902dabb27858c206f0d1871b3d2fa",
+    "41_32_39.msgpack.zst": "37e34a3b864ec41768c26f8cb96ffc6bd135e05f0d0788320118901d628f9d59",
+    "41_32_40.msgpack.zst": "96940441337d75359cc4b74d811194debb26cfd36db084589502701b12428746"
+   },
+   "part": "job-00",
+   "pieces": 297,
+   "points": 24277,
+   "probe": true,
+   "summary": {
+    "active_fiber_limit": 20,
+    "active_fibers": 0,
+    "busy_workers": 0,
+    "collision_checks": 22437,
+    "complete": true,
+    "covered_seeds": 6870,
+    "cpu_seconds": 184.750785,
+    "finished_pairs": 4124,
+    "finished_tiles": 8,
+    "kept_base": 190743.85429516982,
+    "next_fiber_id": 297,
+    "open_tiles": 0,
+    "peak_active_fibers": 20,
+    "pieces": 297,
+    "queued_jobs": 0,
+    "reverse_checks": 5117,
+    "reverse_converged": 18,
+    "reverse_failed": 147,
+    "reverse_history_only": 3285,
+    "reverse_policy": {
+     "convergence_angle_degrees": 10.0,
+     "convergence_distance_base": 8.0,
+     "convergence_min_base": 1024.0,
+     "convergence_steps": 1,
+     "delay_steps": 4,
+     "enabled": true,
+     "interval_base": 512.0,
+     "normal_radius_base": 20.0,
+     "tangential_radius_base": 40.0,
+     "version": 1
+    },
+    "reverse_seconds": 87.92413723199985,
+    "reverse_tail_checks": 2718,
+    "reverse_travel_base": 889216.1955086823,
+    "seed_candidates": 10994,
+    "started_pairs": 4124,
+    "stop_bounds": 1825,
+    "stop_owned_or_live": 362,
+    "stop_presence_cutoff": 2628,
+    "stop_reverse_consistency_filtered": 147,
+    "stop_width_cutoff": 3286,
+    "total_tiles": 8,
+    "wall_seconds": 92.578248999,
+    "worker_tier_jobs": [
+     22437,
+     12681,
+     48056,
+     0
+    ],
+    "worker_tier_seconds": [
+     53.190225614000255,
+     0.9714645099999988,
+     130.8007226720001,
+     0.0
+    ],
+    "workers": 2
+   }
+  },
+  {
+   "by_tile": {
+    "40_31_39.msgpack.zst": 72,
+    "40_31_40.msgpack.zst": 52,
+    "40_32_39.msgpack.zst": 56,
+    "40_32_40.msgpack.zst": 18,
+    "41_31_39.msgpack.zst": 42,
+    "41_31_40.msgpack.zst": 25,
+    "41_32_39.msgpack.zst": 23,
+    "41_32_40.msgpack.zst": 10
+   },
+   "crossing": 216,
+   "effective": {
+    "chunks": {
+     "conflict_normal_base": 10,
+     "conflict_tangent_base": 20,
+     "core_base": 512,
+     "gpu_devices": 0,
+     "gpu_library": "",
+     "grid_base": 4,
+     "halo_base": 64,
+     "nms_base": 8,
+     "online_refine_iterations": 0,
+     "refine_seed": false,
+     "rim_drop": 0.1,
+     "rim_normal_base": 16,
+     "rim_tangent_base": 32,
+     "seed_movement_base": 0,
+     "seed_presence": 0.8,
+     "tube_half_base": 32,
+     "tube_presence": 0.4,
+     "tube_step_base": 16,
+     "tube_total_degrees": 30,
+     "tube_turn_degrees": 15
+    },
+    "enable_width": true,
+    "keys_xyz": [
+     [
+      40,
+      31,
+      39
+     ],
+     [
+      40,
+      31,
+      40
+     ],
+     [
+      40,
+      32,
+      39
+     ],
+     [
+      40,
+      32,
+      40
+     ],
+     [
+      41,
+      31,
+      39
+     ],
+     [
+      41,
+      31,
+      40
+     ],
+     [
+      41,
+      32,
+      39
+     ],
+     [
+      41,
+      32,
+      40
+     ]
+    ],
+    "prediction_manifest": "original/.zattrs",
+    "reverse_policy_version": 1,
+    "scaledown_power": 1,
+    "source_identity": "fixture:5af5f328789f5fb67940b2a5822c5312ef7e9263081bc357e7a19386e0b750d7",
+    "stream": {
+     "active_fibers": 20,
+     "box_base_xyz": [
+      [
+       20480,
+       15872,
+       19968
+      ],
+      [
+       21504,
+       16896,
+       20992
+      ]
+     ],
+     "ct_level": 2,
+     "ct_locator": "ct.zarr",
+     "decision_base": 64,
+     "maximum_base": 64000,
+     "policy_grid_base": 8,
+     "reverse_consistency": true,
+     "seed_workers": 8,
+     "workers": 2
+    },
+    "trace": {
+     "base_voxel_size_um": null,
+     "beam_lookahead_steps": 2,
+     "beam_prune_distance_voxels": 1.0,
+     "beam_width": 8,
+     "cone_angle_degrees": 25.0,
+     "cone_angle_step_degrees": 5.0,
+     "cone_grid_size": 25,
+     "cumulative_smoothness_steps": 4,
+     "cumulative_smoothness_tangent_weight": 2.0,
+     "endpoint_accept_threshold_base_voxels": 20.0,
+     "initial_free_angle_degrees": 0.0,
+     "lazy_lookahead": true,
+     "lookahead_parent_cap": 32,
+     "lookahead_retry_parent_cap": 0,
+     "max_step_factor": 3.0,
+     "meeting_accept_max_error_ratio": 0.1,
+     "parallel_threads": 1,
+     "replay_presence_cutoff": 0.25,
+     "replay_presence_ignore_width": false,
+     "replay_presence_modulated": true,
+     "replay_reverse_all_endpoints": true,
+     "replay_reverse_convergence_angle_degrees": 10.0,
+     "replay_reverse_convergence_distance_base": 8.0,
+     "replay_reverse_convergence_min_base": 1024.0,
+     "replay_reverse_convergence_steps": 1,
+     "replay_reverse_delay_steps": 4,
+     "replay_reverse_history_steps": 0,
+     "replay_reverse_interval_base": 512.0,
+     "replay_reverse_normal_radius_base": 20.0,
+     "replay_reverse_tangential_radius_base": 40.0,
+     "replay_reverse_to_start": true,
+     "sampling_window_voxels": 24,
+     "smoothness_free_angle_degrees": 0.0,
+     "smoothness_normal_weight": 0.05,
+     "smoothness_tangent_weight": 10.0,
+     "smoothness_weight": 2.0,
+     "step_voxels": 8.0,
+     "trace_to_base_scale": 2.0,
+     "width_cosine_weight": true,
+     "width_hard_relative_tolerance": 0.2,
+     "width_reference_mean": 0.0,
+     "width_relative_tolerance": 0.3
+    }
+   },
+   "elapsed": 54.22120846300001,
+   "identity": "e0f6ea5767fb2d59513a96da8b7f87b1ef53eafcd8e205435cc36bd40ffdbd10",
+   "length": 189791.83887112388,
+   "maximum": 1463.9980990490294,
+   "method": "candidate",
+   "modules": {
+    "fiber_trace": "ef218998cc1a50012504957b7cda5fc522808670d5dc6fa3ed2bfc3a63501d9e",
+    "volume": "583dffa8e62e016c4201969e3d4ec623b0d2ea995bc773483773af1c21f24eb3"
+   },
+   "opened": {
+    "ct.zarr/2/38/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/30/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/33/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/33/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/33/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/42": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/76/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/76/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/76/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/60/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/60/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/60/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/60/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/60/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/60/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/67/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/67/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/60/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/60/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/60/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/61/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/63/81": [
+     "fiber_trace"
+    ]
+   },
+   "pages": {
+    "40_31_39.msgpack.zst": "7525995c521d784f131bad3c608c8b7584928cf91d5128e3c31de97deb7ee15b",
+    "40_31_40.msgpack.zst": "07243ab56ffd888e321ed61b134169ea36af48ca467c70071c2c7d6f05867755",
+    "40_32_39.msgpack.zst": "1dddd2f2f97d2fa60a6bea8dc9eff6fa456cb66d3c32ec0207c96a0c5dbaeb55",
+    "40_32_40.msgpack.zst": "e818de29ac7076722777a3e8edab94f251ce0f9c3f931ea8c8b34e46c4e9b44a",
+    "41_31_39.msgpack.zst": "e12b0f26ec2ee678aa819c8f8b67d8c40c7d54f707cdd0d8a23c85a8e618c580",
+    "41_31_40.msgpack.zst": "3e51aa3c52c6c3f4ee812c6ea365d902785093a3450f21da1b0720c06375a583",
+    "41_32_39.msgpack.zst": "e4a06f4f55a3418b1bb9126b30faf835603ce8fc1b26238abd333588c63f86e0",
+    "41_32_40.msgpack.zst": "b1ca88b28b30a11d0d1af0389a330995ca9df3d2d810d9673162e7aeb85ce2ad"
+   },
+   "part": "job-01",
+   "pieces": 298,
+   "points": 24159,
+   "probe": true,
+   "summary": {
+    "active_fiber_limit": 20,
+    "active_fibers": 0,
+    "busy_workers": 0,
+    "collision_checks": 22879,
+    "complete": true,
+    "covered_seeds": 6809,
+    "cpu_seconds": 103.872215,
+    "finished_pairs": 4185,
+    "finished_tiles": 8,
+    "kept_base": 189791.8388711238,
+    "next_fiber_id": 298,
+    "open_tiles": 0,
+    "peak_active_fibers": 20,
+    "pieces": 298,
+    "queued_jobs": 0,
+    "reverse_checks": 5217,
+    "reverse_converged": 20,
+    "reverse_failed": 142,
+    "reverse_history_only": 3293,
+    "reverse_policy": {
+     "convergence_angle_degrees": 10.0,
+     "convergence_distance_base": 8.0,
+     "convergence_min_base": 1024.0,
+     "convergence_steps": 1,
+     "delay_steps": 4,
+     "enabled": true,
+     "interval_base": 512.0,
+     "normal_radius_base": 20.0,
+     "tangential_radius_base": 40.0,
+     "version": 1
+    },
+    "reverse_seconds": 47.072781245,
+    "reverse_tail_checks": 2717,
+    "reverse_travel_base": 904624.3334281271,
+    "seed_candidates": 10994,
+    "started_pairs": 4185,
+    "stop_bounds": 1852,
+    "stop_owned_or_live": 453,
+    "stop_presence_cutoff": 2618,
+    "stop_reverse_consistency_filtered": 142,
+    "stop_width_cutoff": 3305,
+    "total_tiles": 8,
+    "wall_seconds": 52.181496172,
+    "worker_tier_jobs": [
+     22879,
+     12826,
+     49032,
+     0
+    ],
+    "worker_tier_seconds": [
+     29.260964012999953,
+     0.8883936250000012,
+     73.79064927999977,
+     0.0
+    ],
+    "workers": 2
+   }
+  },
+  {
+   "by_tile": {
+    "40_31_39.msgpack.zst": 72,
+    "40_31_40.msgpack.zst": 55,
+    "40_32_39.msgpack.zst": 56,
+    "40_32_40.msgpack.zst": 18,
+    "41_31_39.msgpack.zst": 42,
+    "41_31_40.msgpack.zst": 27,
+    "41_32_39.msgpack.zst": 23,
+    "41_32_40.msgpack.zst": 10
+   },
+   "crossing": 219,
+   "effective": {
+    "chunks": {
+     "conflict_normal_base": 10,
+     "conflict_tangent_base": 20,
+     "core_base": 512,
+     "gpu_devices": 0,
+     "gpu_library": "",
+     "grid_base": 4,
+     "halo_base": 64,
+     "nms_base": 8,
+     "online_refine_iterations": 0,
+     "refine_seed": false,
+     "rim_drop": 0.1,
+     "rim_normal_base": 16,
+     "rim_tangent_base": 32,
+     "seed_movement_base": 0,
+     "seed_presence": 0.8,
+     "tube_half_base": 32,
+     "tube_presence": 0.4,
+     "tube_step_base": 16,
+     "tube_total_degrees": 30,
+     "tube_turn_degrees": 15
+    },
+    "enable_width": true,
+    "keys_xyz": [
+     [
+      40,
+      31,
+      39
+     ],
+     [
+      40,
+      31,
+      40
+     ],
+     [
+      40,
+      32,
+      39
+     ],
+     [
+      40,
+      32,
+      40
+     ],
+     [
+      41,
+      31,
+      39
+     ],
+     [
+      41,
+      31,
+      40
+     ],
+     [
+      41,
+      32,
+      39
+     ],
+     [
+      41,
+      32,
+      40
+     ]
+    ],
+    "prediction_manifest": "original/.zattrs",
+    "reverse_policy_version": 1,
+    "scaledown_power": 1,
+    "source_identity": "fixture:5af5f328789f5fb67940b2a5822c5312ef7e9263081bc357e7a19386e0b750d7",
+    "stream": {
+     "active_fibers": 20,
+     "box_base_xyz": [
+      [
+       20480,
+       15872,
+       19968
+      ],
+      [
+       21504,
+       16896,
+       20992
+      ]
+     ],
+     "ct_level": 2,
+     "ct_locator": "ct.zarr",
+     "decision_base": 64,
+     "maximum_base": 64000,
+     "policy_grid_base": 8,
+     "reverse_consistency": true,
+     "seed_workers": 8,
+     "workers": 2
+    },
+    "trace": {
+     "base_voxel_size_um": null,
+     "beam_lookahead_steps": 2,
+     "beam_prune_distance_voxels": 1.0,
+     "beam_width": 8,
+     "cone_angle_degrees": 25.0,
+     "cone_angle_step_degrees": 5.0,
+     "cone_grid_size": 25,
+     "cumulative_smoothness_steps": 4,
+     "cumulative_smoothness_tangent_weight": 2.0,
+     "endpoint_accept_threshold_base_voxels": 20.0,
+     "initial_free_angle_degrees": 0.0,
+     "lazy_lookahead": true,
+     "lookahead_parent_cap": 32,
+     "lookahead_retry_parent_cap": 0,
+     "max_step_factor": 3.0,
+     "meeting_accept_max_error_ratio": 0.1,
+     "parallel_threads": 1,
+     "replay_presence_cutoff": 0.25,
+     "replay_presence_ignore_width": false,
+     "replay_presence_modulated": true,
+     "replay_reverse_all_endpoints": true,
+     "replay_reverse_convergence_angle_degrees": 10.0,
+     "replay_reverse_convergence_distance_base": 8.0,
+     "replay_reverse_convergence_min_base": 1024.0,
+     "replay_reverse_convergence_steps": 1,
+     "replay_reverse_delay_steps": 4,
+     "replay_reverse_history_steps": 0,
+     "replay_reverse_interval_base": 512.0,
+     "replay_reverse_normal_radius_base": 20.0,
+     "replay_reverse_tangential_radius_base": 40.0,
+     "replay_reverse_to_start": true,
+     "sampling_window_voxels": 24,
+     "smoothness_free_angle_degrees": 0.0,
+     "smoothness_normal_weight": 0.05,
+     "smoothness_tangent_weight": 10.0,
+     "smoothness_weight": 2.0,
+     "step_voxels": 8.0,
+     "trace_to_base_scale": 2.0,
+     "width_cosine_weight": true,
+     "width_hard_relative_tolerance": 0.2,
+     "width_reference_mean": 0.0,
+     "width_relative_tolerance": 0.3
+    }
+   },
+   "elapsed": 53.66819147999999,
+   "identity": "e0f6ea5767fb2d59513a96da8b7f87b1ef53eafcd8e205435cc36bd40ffdbd10",
+   "length": 190383.83777922957,
+   "maximum": 1463.9980990490294,
+   "method": "candidate",
+   "modules": {
+    "fiber_trace": "ef218998cc1a50012504957b7cda5fc522808670d5dc6fa3ed2bfc3a63501d9e",
+    "volume": "583dffa8e62e016c4201969e3d4ec623b0d2ea995bc773483773af1c21f24eb3"
+   },
+   "opened": {
+    "ct.zarr/2/38/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/30/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/33/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/33/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/33/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/42": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/76/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/76/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/76/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/60/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/60/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/60/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/60/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/60/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/60/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/67/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/67/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/60/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/60/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/60/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/61/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/62/84": [
+     "fiber_trace"
+    ]
+   },
+   "pages": {
+    "40_31_39.msgpack.zst": "c28d3c98ce9e5e064cb84a21035e5ccee6b51ece8e5827d9db8a83ce3561b8f2",
+    "40_31_40.msgpack.zst": "6001ea4261757144c708fc858c5e31e08de0a5b6b96e4ada7cda6165250cd653",
+    "40_32_39.msgpack.zst": "648734bc30a0fb100b253dc2c8d0d61cd68cc19560eabaad7c4280507f76ae6a",
+    "40_32_40.msgpack.zst": "99841c5530ecaa9bc7d8f04ddd3670b4ad8596669deaea45b65730b6ceead5b7",
+    "41_31_39.msgpack.zst": "4084640554c6052e9aa35770d4cf78786381d62cd05cb60b76f5fe45089825c7",
+    "41_31_40.msgpack.zst": "395500ab0559c604e8b396e50d2bd8b9a840e014369f02e38be4baeab6cd3800",
+    "41_32_39.msgpack.zst": "fc36b2de189609aeb80022d88b71af4d32606b0e8450b8ca9ac520a5e557b826",
+    "41_32_40.msgpack.zst": "c4488992a50aae314b35583fdc3bdb0df91eef025230febef6e6c922708ee78b"
+   },
+   "part": "job-02",
+   "pieces": 303,
+   "points": 24238,
+   "probe": true,
+   "summary": {
+    "active_fiber_limit": 20,
+    "active_fibers": 0,
+    "busy_workers": 0,
+    "collision_checks": 22931,
+    "complete": true,
+    "covered_seeds": 6799,
+    "cpu_seconds": 102.463756,
+    "finished_pairs": 4195,
+    "finished_tiles": 8,
+    "kept_base": 190383.8377792295,
+    "next_fiber_id": 303,
+    "open_tiles": 0,
+    "peak_active_fibers": 20,
+    "pieces": 303,
+    "queued_jobs": 0,
+    "reverse_checks": 5236,
+    "reverse_converged": 15,
+    "reverse_failed": 141,
+    "reverse_history_only": 3290,
+    "reverse_policy": {
+     "convergence_angle_degrees": 10.0,
+     "convergence_distance_base": 8.0,
+     "convergence_min_base": 1024.0,
+     "convergence_steps": 1,
+     "delay_steps": 4,
+     "enabled": true,
+     "interval_base": 512.0,
+     "normal_radius_base": 20.0,
+     "tangential_radius_base": 40.0,
+     "version": 1
+    },
+    "reverse_seconds": 46.59935338199987,
+    "reverse_tail_checks": 2724,
+    "reverse_travel_base": 903744.2510763173,
+    "seed_candidates": 10994,
+    "started_pairs": 4195,
+    "stop_bounds": 1846,
+    "stop_owned_or_live": 476,
+    "stop_presence_cutoff": 2629,
+    "stop_reverse_consistency_filtered": 141,
+    "stop_width_cutoff": 3298,
+    "total_tiles": 8,
+    "wall_seconds": 51.361553549,
+    "worker_tier_jobs": [
+     22931,
+     12871,
+     49120,
+     0
+    ],
+    "worker_tier_seconds": [
+     28.965155783999922,
+     0.8526548889999979,
+     72.67357293899971,
+     0.0
+    ],
+    "workers": 2
+   }
+  },
+  {
+   "by_tile": {
+    "40_31_39.msgpack.zst": 72,
+    "40_31_40.msgpack.zst": 54,
+    "40_32_39.msgpack.zst": 55,
+    "40_32_40.msgpack.zst": 18,
+    "41_31_39.msgpack.zst": 42,
+    "41_31_40.msgpack.zst": 26,
+    "41_32_39.msgpack.zst": 22,
+    "41_32_40.msgpack.zst": 10
+   },
+   "crossing": 215,
+   "effective": {
+    "chunks": {
+     "conflict_normal_base": 10,
+     "conflict_tangent_base": 20,
+     "core_base": 512,
+     "gpu_devices": 0,
+     "gpu_library": "",
+     "grid_base": 4,
+     "halo_base": 64,
+     "nms_base": 8,
+     "online_refine_iterations": 0,
+     "refine_seed": false,
+     "rim_drop": 0.1,
+     "rim_normal_base": 16,
+     "rim_tangent_base": 32,
+     "seed_movement_base": 0,
+     "seed_presence": 0.8,
+     "tube_half_base": 32,
+     "tube_presence": 0.4,
+     "tube_step_base": 16,
+     "tube_total_degrees": 30,
+     "tube_turn_degrees": 15
+    },
+    "enable_width": true,
+    "keys_xyz": [
+     [
+      40,
+      31,
+      39
+     ],
+     [
+      40,
+      31,
+      40
+     ],
+     [
+      40,
+      32,
+      39
+     ],
+     [
+      40,
+      32,
+      40
+     ],
+     [
+      41,
+      31,
+      39
+     ],
+     [
+      41,
+      31,
+      40
+     ],
+     [
+      41,
+      32,
+      39
+     ],
+     [
+      41,
+      32,
+      40
+     ]
+    ],
+    "prediction_manifest": "original/.zattrs",
+    "reverse_policy_version": 1,
+    "scaledown_power": 1,
+    "source_identity": "fixture:5af5f328789f5fb67940b2a5822c5312ef7e9263081bc357e7a19386e0b750d7",
+    "stream": {
+     "active_fibers": 20,
+     "box_base_xyz": [
+      [
+       20480,
+       15872,
+       19968
+      ],
+      [
+       21504,
+       16896,
+       20992
+      ]
+     ],
+     "ct_level": 2,
+     "ct_locator": "ct.zarr",
+     "decision_base": 64,
+     "maximum_base": 64000,
+     "policy_grid_base": 8,
+     "reverse_consistency": true,
+     "seed_workers": 8,
+     "workers": 2
+    },
+    "trace": {
+     "base_voxel_size_um": null,
+     "beam_lookahead_steps": 2,
+     "beam_prune_distance_voxels": 1.0,
+     "beam_width": 8,
+     "cone_angle_degrees": 25.0,
+     "cone_angle_step_degrees": 5.0,
+     "cone_grid_size": 25,
+     "cumulative_smoothness_steps": 4,
+     "cumulative_smoothness_tangent_weight": 2.0,
+     "endpoint_accept_threshold_base_voxels": 20.0,
+     "initial_free_angle_degrees": 0.0,
+     "lazy_lookahead": true,
+     "lookahead_parent_cap": 32,
+     "lookahead_retry_parent_cap": 0,
+     "max_step_factor": 3.0,
+     "meeting_accept_max_error_ratio": 0.1,
+     "parallel_threads": 1,
+     "replay_presence_cutoff": 0.25,
+     "replay_presence_ignore_width": false,
+     "replay_presence_modulated": true,
+     "replay_reverse_all_endpoints": true,
+     "replay_reverse_convergence_angle_degrees": 10.0,
+     "replay_reverse_convergence_distance_base": 8.0,
+     "replay_reverse_convergence_min_base": 1024.0,
+     "replay_reverse_convergence_steps": 1,
+     "replay_reverse_delay_steps": 4,
+     "replay_reverse_history_steps": 0,
+     "replay_reverse_interval_base": 512.0,
+     "replay_reverse_normal_radius_base": 20.0,
+     "replay_reverse_tangential_radius_base": 40.0,
+     "replay_reverse_to_start": true,
+     "sampling_window_voxels": 24,
+     "smoothness_free_angle_degrees": 0.0,
+     "smoothness_normal_weight": 0.05,
+     "smoothness_tangent_weight": 10.0,
+     "smoothness_weight": 2.0,
+     "step_voxels": 8.0,
+     "trace_to_base_scale": 2.0,
+     "width_cosine_weight": true,
+     "width_hard_relative_tolerance": 0.2,
+     "width_reference_mean": 0.0,
+     "width_relative_tolerance": 0.3
+    }
+   },
+   "elapsed": 97.342220787,
+   "identity": "e0f6ea5767fb2d59513a96da8b7f87b1ef53eafcd8e205435cc36bd40ffdbd10",
+   "length": 189879.86892251714,
+   "maximum": 1463.9980990490294,
+   "method": "reference",
+   "modules": {
+    "fiber_trace": "6d7b147df9d97804a6013fba40752de231cb778bd30e5a28a7170ca27adba65c",
+    "volume": "583dffa8e62e016c4201969e3d4ec623b0d2ea995bc773483773af1c21f24eb3"
+   },
+   "opened": {
+    "ct.zarr/2/38/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/30/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/32/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/33/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/33/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/38/33/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/30/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/32/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/39/33/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/30/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/32/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/40/33/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/30/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/31/42": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/39": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/40": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/41": [
+     "fiber_trace"
+    ],
+    "ct.zarr/2/41/32/42": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/76/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/76/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/76/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/60/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/60/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/63/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/64/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/77/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/60/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/60/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/63/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/64/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/78/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/60/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/60/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/63/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/64/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/67/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/79/67/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/60/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/80/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/60/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/60/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/78": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/81/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/61/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/62/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/63/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/64/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/65/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/79": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/80": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/81": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/82": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/82/66/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/61/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/61/84": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/61/85": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/62/83": [
+     "fiber_trace"
+    ],
+    "original/sd2/2/0/83/62/84": [
+     "fiber_trace"
+    ]
+   },
+   "pages": {
+    "40_31_39.msgpack.zst": "dbe13fbdfc47f4bcd700988f402bd64d4b402bdd2ec1c33e8b7cbf4e4472a5b4",
+    "40_31_40.msgpack.zst": "691193bb7387435bcee139e51e9789ee3d7796a1a380988f2aed448aedbbd24d",
+    "40_32_39.msgpack.zst": "7c34391325e085e75d4200fa1122b9594f97159904ab5a31918513d707387184",
+    "40_32_40.msgpack.zst": "1aea6d9e5e68c244019879b72cfc9bb444789db279268b1f6f47e71848855ad0",
+    "41_31_39.msgpack.zst": "b1a076325fb4c526e0ab48005937f311879ea921bf411bc9f29e8ca454bd7634",
+    "41_31_40.msgpack.zst": "ce38a97732363acc891715ba2e349c25358f9e6cff06c11e949dc4be3782e825",
+    "41_32_39.msgpack.zst": "01121727286db246f6d388be03b3c574f272e0cd948d2c8fe009dfc7a7568d19",
+    "41_32_40.msgpack.zst": "26869e45f4966d4a9dcf483134c1a3fd451d1686cfe9814e93a08096281c66dd"
+   },
+   "part": "job-03",
+   "pieces": 299,
+   "points": 24171,
+   "probe": true,
+   "summary": {
+    "active_fiber_limit": 20,
+    "active_fibers": 0,
+    "busy_workers": 0,
+    "collision_checks": 22804,
+    "complete": true,
+    "covered_seeds": 6819,
+    "cpu_seconds": 190.406583,
+    "finished_pairs": 4175,
+    "finished_tiles": 8,
+    "kept_base": 189879.86892251705,
+    "next_fiber_id": 299,
+    "open_tiles": 0,
+    "peak_active_fibers": 20,
+    "pieces": 299,
+    "queued_jobs": 0,
+    "reverse_checks": 5200,
+    "reverse_converged": 13,
+    "reverse_failed": 143,
+    "reverse_history_only": 3285,
+    "reverse_policy": {
+     "convergence_angle_degrees": 10.0,
+     "convergence_distance_base": 8.0,
+     "convergence_min_base": 1024.0,
+     "convergence_steps": 1,
+     "delay_steps": 4,
+     "enabled": true,
+     "interval_base": 512.0,
+     "normal_radius_base": 20.0,
+     "tangential_radius_base": 40.0,
+     "version": 1
+    },
+    "reverse_seconds": 89.94356414100025,
+    "reverse_tail_checks": 2712,
+    "reverse_travel_base": 896288.2594561916,
+    "seed_candidates": 10994,
+    "started_pairs": 4175,
+    "stop_bounds": 1839,
+    "stop_owned_or_live": 457,
+    "stop_presence_cutoff": 2625,
+    "stop_reverse_consistency_filtered": 143,
+    "stop_width_cutoff": 3286,
+    "total_tiles": 8,
+    "wall_seconds": 95.271920332,
+    "worker_tier_jobs": [
+     22804,
+     12833,
+     48873,
+     0
+    ],
+    "worker_tier_seconds": [
+     55.97275233699997,
+     0.8834083410000032,
+     133.57341970200076,
+     0.0
+    ],
+    "workers": 2
+   }
+  }
+ ]
+}

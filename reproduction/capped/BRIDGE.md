@@ -1,0 +1,5 @@
+# One extension for both choices of search
+
+Build the D patch as one loadable Python extension. Ask if it can serve someone who switches between the example's default search and the fast existing 32-parent search. Use the unmodified public launcher and the same pinned settings as the existing one-worker Paris 4 experiment. Check the four small sites plus long east. In the latter case include the extra object found in the previous long controls. The input metadata, audit of observed access to numbered local blocks, full native counters other than clocks and worker activity, and all compressed pages must pass against the corresponding archived reference. Require all ten matches, keeping the two reference configurations separate.
+
+This is an integration check. Timing depends on concurrent work on this workstation. Leave the timing results in the record for transparency. Do not compare clocks across sessions or assign the earlier speed ratio of the more conservative patch to the extended patch.

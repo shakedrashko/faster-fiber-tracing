@@ -1,0 +1,142 @@
+--- a/volume-cartographer/core/src/fiber_tracer/FiberTrace.cpp
++++ b/volume-cartographer/core/src/fiber_tracer/FiberTrace.cpp
+@@ -1375,7 +1375,9 @@
+     const FiberTraceConfig& cfg,
+     const FrontierScoreOutput& output,
+     CandidateScoringScratch& scratch,
+-    FiberTraceProfile* profile)
++    FiberTraceProfile* profile,
++    const std::vector<ConeOffset>* deferred = nullptr,
++    float step = 0.f)
+ {
+     if (beams.empty() || tasks.size() % beams.size() != 0 ||
+         output.candidates == nullptr || !output.candidates->empty() ||
+@@ -1387,7 +1389,8 @@
+         cfg.replayPresenceIgnoreWidth || cfg.beamWidth <= 0)
+         return false;
+ 
+-    const size_t perBeam = tasks.size() / beams.size();
++    const size_t perBeam = deferred ? std::max<size_t>(1, deferred->size())
++                                    : tasks.size() / beams.size();
+     const size_t keep = static_cast<size_t>(cfg.beamWidth);
+     const auto begin = TraceClock::now();
+     std::vector<size_t> order(beams.size());
+@@ -1434,7 +1437,16 @@
+             const auto& beam = beams[parent];
+             if (beam.loss > cutoff)
+                 break;
+-            const size_t first = parent * perBeam;
++            size_t first = parent * perBeam;
++            if (deferred) {
++                // These references alias the scratch arrays. No references to
++                // individual elements survive a resize. Pending entries use indices.
++                first = tasks.size();
++                scratch.tasks.resize(first + perBeam);
++                scratch.candidatePoints.resize(first + perBeam);
++                fillCandidateTasksForBeam(scratch.tasks.data() + first,
++                    scratch.candidatePoints.data() + first, beams, parent, *deferred, step);
++            }
+             const float alignment = traceClampedPositiveDot(
+                 beam.previousStepDirection, beam.currentSampleDirection);
+             for (size_t i = first; i < first + perBeam; ++i) {
+@@ -1503,7 +1515,8 @@
+             if (!score.valid || !std::isfinite(score.loss))
+                 continue;
+             auto candidate = makeFrontierCandidate(beams[task.beamIndex], points[i],
+-                score, *output.targetPlanes, output.acceptThresholdVoxels, i);
++                score, *output.targetPlanes, output.acceptThresholdVoxels,
++                deferred ? size_t(task.beamIndex) * perBeam + i % perBeam : i);
+             if (!candidate.valid)
+                 continue;
+             seen.push_back(candidate);
+@@ -1523,6 +1536,49 @@
+         profile->candidateScoreSeconds += elapsedSeconds(begin) - channelSeconds;
+     }
+     return !seen.empty();
++}
++
++// A dense window is normally selected from *every* child, even if its
++// parent will later be skipped. Defer construction only when an enclosing
++// box proves that all those children fit the window already in use.
++bool existingWindowCoversCones(
++    const FiberPredictionSource& predictions,
++    const vc::lasagna::NormalSampler* normals,
++    const std::vector<BeamState>& parents,
++    const detail::FiberChunkTensor& tensor,
++    const FiberTraceConfig& cfg, float step)
++{
++    if (parents.empty() || parents.size() > std::numeric_limits<uint32_t>::max() ||
++        cfg.samplingWindowVoxels < 5 || cfg.parallelThreads != 1 ||
++        cfg.embeddingWeight != 0 || !(step > 0 && step < 100000.f))
++        return false;
++    const auto* field = dynamic_cast<const FiberPredictionField*>(&predictions);
++    const auto* sampler = dynamic_cast<const vc::lasagna::LasagnaNormalSampler*>(normals);
++    if (!field || !sampler || !field->supportsDenseSampling(*sampler))
++        return false;
++    const double spacing = sampler->regionChannels()[0].spacing;
++    if (!(spacing > 0 && std::isfinite(spacing))) return false;
++    cv::Vec3d lo = toVec3d(beamEndpoint(parents.front())), hi = lo;
++    for (const auto& b : parents) {
++        const auto p = beamEndpoint(b);
++        for (int a = 0; a < 3; ++a) {
++            if (!(std::abs(double(p[a])) < 1000000.)) return false;
++            lo[a] = std::min(lo[a], double(p[a]));
++            hi[a] = std::max(hi[a], double(p[a]));
++        }
++    }
++    // Every offset is normalized by fillCandidateTasksForBeam. Include
++    // ample slack for normalization, multiplication and float addition.
++    const double pad = double(step) * 1.001 + 1.;
++    for (int a = 0; a < 3; ++a) {
++        const double left = (lo[a] - pad) / spacing;
++        const double right = (hi[a] + pad) / spacing;
++        if (!(left >= tensor.origin()[a] + 1 &&
++              right <= tensor.origin()[a] + tensor.shape()[a] - 2 &&
++              right - left <= cfg.samplingWindowVoxels - 4))
++            return false;
++    }
++    return true;
+ }
+ 
+ [[nodiscard]] const std::vector<CandidateScore>& scoreCandidateTasks(
+@@ -2869,7 +2925,39 @@
+             size_t evaluatedParents = expanded.size();
+             size_t evaluatedChildCandidates = 0;
+             size_t totalChildCandidates = 0;
+-            if (lazyFinalGeneration) {
++            const size_t siblings = std::max<size_t>(1,generationOffsets.size());
++            const size_t theoretical = expanded.size() * siblings;
++            bool deferred = false;
++            if (!lazyFinalGeneration && finalLookaheadGeneration && advanced > 0 &&
++                !targetPlanes.count && theoretical >= 128 && scoringScratch.samplingWindow &&
++                existingWindowCoversCones(predictions, normalSampler, expanded,
++                    *scoringScratch.samplingWindow, request.config, generationStep)) {
++                auto& sc = scoringScratch;
++                sc.tasks.clear();
++                sc.candidatePoints.clear();
++                sc.frontierCandidates.clear();
++                FrontierScoreOutput
++                    view{&sc.frontierCandidates, &targetPlanes, acceptThresholdVoxels, nullptr, 0};
++                deferred = scoreBoundedFrontier(*sc.samplingWindow, expanded,
++                    sc.tasks, sc.candidatePoints, request.config, view, sc, profile,
++                    &generationOffsets, generationStep);
++                if (deferred) {
++                    tasksPtr = &sc.lookaheadTasks;
++                    scoresPtr = &sc.lookaheadScores;
++                    evaluatedChildCandidates = sc.tasks.size();
++                    totalChildCandidates = theoretical;
++                    evaluatedParents = evaluatedChildCandidates / siblings;
++                    if (profile) {
++                        profile->candidateTasks += evaluatedChildCandidates;
++                        ++profile->candidateDepth2Batches;
++                        profile->candidateDepth2Points += evaluatedChildCandidates;
++                        profile->candidateDepth2BatchSizes.push_back(evaluatedChildCandidates);
++                    }
++                }
++            }
++            if (deferred) {
++                // The compact score and task arrays are ready.
++            } else if (lazyFinalGeneration) {
+                 const LazyLookaheadEvaluation evaluation =
+                     evaluateLazyFinalFrontier(
+                         predictions,

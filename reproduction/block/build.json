@@ -1,0 +1,24 @@
+{
+ "library": {
+  "base": {
+   "checked": "583dffa8e62e016c4201969e3d4ec623b0d2ea995bc773483773af1c21f24eb3",
+   "counter": "64bd478f5a498173b277bcbcbf7b07af6d2ae14666e9e53916678704d759befb",
+   "original": "c2045a9a2d95aa81604e40b560b85653d05eb5a51db41339a0216f663d3a3416"
+  },
+  "candidate": {
+   "checked": "a621a489bd8f08b00f310ed9fd1721c3a027391d98e4eb8f2e92c2adb067aa4e",
+   "counter": "f9b4aac2c3b2241d6871d868a2cf875d594bcb1d3056cc3b27fb437428141d48",
+   "original": "3bc12294f7c9853c204075e97d6d71ec2333a626c30cea9b9a45e6f1892ed823"
+  },
+  "reference": {
+   "checked": "6d7b147df9d97804a6013fba40752de231cb778bd30e5a28a7170ca27adba65c",
+   "counter": "f9b4aac2c3b2241d6871d868a2cf875d594bcb1d3056cc3b27fb437428141d48",
+   "original": "aa394cbf0fa65f97427299d0e7e787aac50be286eaa848923c6a6434458ca6de"
+  }
+ },
+ "pins": {
+  "audit.cpp": "4d477e0f36fff648d69c07a1c112f7829a07ef667c0be25d0d3c28bc7d42bcc1",
+  "inventory_block.py": "9cd658234f1749e6333f51f1a48946addfea0e441b9ca8d9b5636030323a14c8",
+  "linkcheck.py": "a0bd2490ac38b09be47e023f57e592f2f99ae0bd23e01dc15d2a8c4fa0b93734"
+ }
+}

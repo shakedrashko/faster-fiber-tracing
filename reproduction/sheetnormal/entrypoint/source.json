@@ -1,0 +1,15 @@
+{
+ "pin": "521da2e0150349d3cbff46c549b5cec9ed479a37",
+ "files": {
+  "volume-cartographer/python/vc/fiber_trace.cpp": "225f1bbf8c257caf886acfd87fbab201c47c7b24",
+  "volume-cartographer/python/vc/__init__.py": "43a9f6af78b4febf9274a78def25fb8109a3ce63",
+  "volume-cartographer/scripts/run_fiber_stream_volume.py": "cb78e64ce160df69646432c8c016f5199dbd4ecc",
+  "volume-cartographer/python/vc/fiber_stream_volume.py": "580c1ccd7e33e46eb65bce53e8cd101820895dba",
+  "volume-cartographer/python/vc/fiber_chunk_volume.py": "3c3d7f73a325bc703453532e0953b5bd2eb32d4b",
+  "volume-cartographer/scripts/run_fiber_chunk_volume.py": "eb8458c072ac92a83faa217b33887d5625f67575",
+  "volume-cartographer/python/vc/vc_cache_bindings.hpp": "647f6ffa449df7504f64c77e6b1915fc38b3ce70",
+  "volume-cartographer/python/vc/fiber_evaluation.py": "21379fede240a2bd6c47be3b6123993fee082b9f",
+  "volume-cartographer/python/vc/volume.cpp": "b4014212374a3269c1407332c8963aaa29736aa6",
+  "volume-cartographer/python/vc/normal_sampler.cpp": "368e7e3dc8eeca57cd02ec4bef407ccccc01f30a"
+ }
+}

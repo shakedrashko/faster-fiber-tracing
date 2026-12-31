@@ -1,0 +1,22 @@
+diff --git a/vesuvius/docs/examples/wgraph_unwrap_pipeline/trace.json b/vesuvius/docs/examples/wgraph_unwrap_pipeline/trace.json
+--- a/vesuvius/docs/examples/wgraph_unwrap_pipeline/trace.json
++++ b/vesuvius/docs/examples/wgraph_unwrap_pipeline/trace.json
+@@ -3,7 +3,6 @@
+  "source_identity": "${FIBER_PREDICTION_IDENTITY}",
+  "scaledown_power": 1,
+  "enable_width": true,
+- "cache_bytes": "auto",
+  "trace": {
+   "step_voxels": 8,
+   "trace_to_base_scale": 2,
+diff --git a/vesuvius/docs/examples/wgraph_unwrap_pipeline/slab/trace.json b/vesuvius/docs/examples/wgraph_unwrap_pipeline/slab/trace.json
+--- a/vesuvius/docs/examples/wgraph_unwrap_pipeline/slab/trace.json
++++ b/vesuvius/docs/examples/wgraph_unwrap_pipeline/slab/trace.json
+@@ -3,7 +3,6 @@
+  "source_identity": "${FIBER_PREDICTION_IDENTITY}",
+  "scaledown_power": 1,
+  "enable_width": true,
+- "cache_bytes": "auto",
+  "trace": {
+   "step_voxels": 8,
+   "trace_to_base_scale": 2,

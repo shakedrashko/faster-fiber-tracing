@@ -1,0 +1,189 @@
+{
+ "launch-long-1798631716940178359.json": {
+  "profile": "long",
+  "repeats": 1,
+  "sites": {
+   "east": {
+    "page": {
+     "41_32_39.msgpack.zst": "5c1fd6d36240b9432b8f57d5060ea458b2efbd15f856aa6200d31c8b600eceef"
+    },
+    "pieces": 110,
+    "points": 19827,
+    "seconds": {
+     "candidate": {
+      "cpu": 322.314662,
+      "process": 293.0384542769971,
+      "stream": 280.371338448
+     },
+     "reference": {
+      "cpu": 1412.056885,
+      "process": 1288.5929577600036,
+      "stream": 1282.363553007
+     }
+    }
+   }
+  },
+  "totals": {
+   "candidate": {
+    "cpu": 322.314662,
+    "process": 293.0384542769971,
+    "stream": 280.371338448
+   },
+   "reference": {
+    "cpu": 1412.056885,
+    "process": 1288.5929577600036,
+    "stream": 1282.363553007
+   }
+  }
+ },
+ "launch-short-1798629488021817969.json": {
+  "profile": "short",
+  "repeats": 2,
+  "sites": {
+   "east": {
+    "page": {
+     "41_32_39.msgpack.zst": "4d3d8996af5ad78cdc0805bb6302b1c561cdf6c128c617ecc6060f71f2338cd9"
+    },
+    "pieces": 123,
+    "points": 9573,
+    "seconds": {
+     "candidate": {
+      "cpu": 57.560379,
+      "process": 56.021602679502394,
+      "stream": 50.2924222915
+     },
+     "reference": {
+      "cpu": 598.578253,
+      "process": 546.129876524501,
+      "stream": 540.3177888590001
+     }
+    }
+   },
+   "north": {
+    "page": {
+     "32_24_80.msgpack.zst": "c3d069077e2940e48269da97c6f88bc5221b284655c0b5eab8f91a27aadf36f3"
+    },
+    "pieces": 100,
+    "points": 7823,
+    "seconds": {
+     "candidate": {
+      "cpu": 56.132220000000004,
+      "process": 53.68987122749968,
+      "stream": 49.128331057
+     },
+     "reference": {
+      "cpu": 494.630132,
+      "process": 451.7561914084981,
+      "stream": 447.6743636955
+     }
+    }
+   }
+  },
+  "totals": {
+   "candidate": {
+    "cpu": 113.692599,
+    "process": 109.71147390700207,
+    "stream": 99.4207533485
+   },
+   "reference": {
+    "cpu": 1093.208385,
+    "process": 997.8860679329991,
+    "stream": 987.9921525545001
+   }
+  }
+ },
+ "launch-small-1798629178873946527.json": {
+  "profile": "small",
+  "repeats": 2,
+  "sites": {
+   "east": {
+    "page": {
+     "167_128_156.msgpack.zst": "c1443bf1d15ea5cbdb981e22dba94ccd0b345cb4c57bcb77f384ccad14d286a2"
+    },
+    "pieces": 8,
+    "points": 483,
+    "seconds": {
+     "candidate": {
+      "cpu": 4.7327985,
+      "process": 10.294592696998734,
+      "stream": 3.468296329
+     },
+     "reference": {
+      "cpu": 34.635366000000005,
+      "process": 38.02052713199737,
+      "stream": 30.198582756
+     }
+    }
+   },
+   "north": {
+    "page": {
+     "127_96_319.msgpack.zst": "e25b25a638f320061787b4ee1cd4ad179c0dd910a71cc7b0392a200a1d17d05d"
+    },
+    "pieces": 2,
+    "points": 124,
+    "seconds": {
+     "candidate": {
+      "cpu": 1.730529,
+      "process": 8.674863615502545,
+      "stream": 1.224471502
+     },
+     "reference": {
+      "cpu": 9.6056215,
+      "process": 16.09974757150121,
+      "stream": 8.2751684775
+     }
+    }
+   },
+   "south": {
+    "page": {
+     "128_159_215.msgpack.zst": "1fa1f2cbe76609e9a4f319f90fae9add1ea512edc835fb8a08f0916b8c01c767"
+    },
+    "pieces": 4,
+    "points": 248,
+    "seconds": {
+     "candidate": {
+      "cpu": 2.7746494999999998,
+      "process": 7.945235896000668,
+      "stream": 2.00449519
+     },
+     "reference": {
+      "cpu": 18.2267125,
+      "process": 24.15661102049853,
+      "stream": 16.042735135
+     }
+    }
+   },
+   "west": {
+    "page": {
+     "88_127_156.msgpack.zst": "168b183d9bc99cf799380d2a51a23352208328bbc887ebcb7fd5bec6329741c6"
+    },
+    "pieces": 3,
+    "points": 187,
+    "seconds": {
+     "candidate": {
+      "cpu": 2.412391,
+      "process": 8.899076105000859,
+      "stream": 1.6444059985
+     },
+     "reference": {
+      "cpu": 17.1239975,
+      "process": 22.915701491998334,
+      "stream": 14.802040384000001
+     }
+    }
+   }
+  },
+  "totals": {
+   "candidate": {
+    "cpu": 11.650368,
+    "process": 35.813768313502806,
+    "stream": 8.3416690195
+   },
+   "reference": {
+    "cpu": 79.59169750000001,
+    "process": 101.19258721599545,
+    "stream": 69.3185267525
+   }
+  }
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "neighbors-1-1798632243560311398.json": {
+  "changes": {
+   "256_320_432.msgpack.zst": {
+    "actual": [
+     {
+      "id": 0,
+      "other_fields": "67c574d84e6a5cce42626a5bc69c3177f8d32ea781456a74e4ce960871e92eff",
+      "points": 62,
+      "seed": [
+       16408.0,
+       20504.0,
+       27660.0
+      ]
+     },
+     {
+      "id": 1,
+      "other_fields": "db087ac4784e414d93f16d79c508aeac88e661ccc9f1f331571a5975c40829ac",
+      "points": 62,
+      "seed": [
+       16388.0,
+       20484.0,
+       27648.0
+      ]
+     }
+    ],
+    "after": "22736a727737bc271fefbacfc9c09274522bb34f9ce7e3a35fe22749ab2c09b2",
+    "before": "5d3d6c04baddbf3d2f861c225dbd0d065e8272c9d1248b249e35835b4bafb9fd",
+    "page": "256_320_432.msgpack.zst",
+    "reference": [
+     {
+      "id": 0,
+      "other_fields": "db087ac4784e414d93f16d79c508aeac88e661ccc9f1f331571a5975c40829ac",
+      "points": 62,
+      "seed": [
+       16388.0,
+       20484.0,
+       27648.0
+      ]
+     },
+     {
+      "id": 1,
+      "other_fields": "67c574d84e6a5cce42626a5bc69c3177f8d32ea781456a74e4ce960871e92eff",
+      "points": 62,
+      "seed": [
+       16408.0,
+       20504.0,
+       27660.0
+      ]
+     }
+    ],
+    "same_without_ids_and_order": true
+   }
+  },
+  "measurements": "37fefffa62bc30f080bc84231708c11e05cf71295fdc5f27173a505cd608e865",
+  "modes": {
+   "base": {
+    "geometry_or_attributes": 0,
+    "identical": 24,
+    "order_only": 0,
+    "runs": 24
+   },
+   "base2": {
+    "geometry_or_attributes": 0,
+    "identical": 24,
+    "order_only": 0,
+    "runs": 24
+   },
+   "ordered2": {
+    "geometry_or_attributes": 0,
+    "identical": 24,
+    "order_only": 0,
+    "runs": 24
+   },
+   "patch": {
+    "geometry_or_attributes": 0,
+    "identical": 24,
+    "order_only": 0,
+    "runs": 24
+   },
+   "patch2": {
+    "geometry_or_attributes": 0,
+    "identical": 20,
+    "order_only": 4,
+    "runs": 24
+   }
+  },
+  "unique_payloads": 13
+ },
+ "neighbors-2-1798633278252203911.json": {
+  "changes": {
+   "256_320_432.msgpack.zst": {
+    "actual": [
+     {
+      "id": 0,
+      "other_fields": "67c574d84e6a5cce42626a5bc69c3177f8d32ea781456a74e4ce960871e92eff",
+      "points": 62,
+      "seed": [
+       16408.0,
+       20504.0,
+       27660.0
+      ]
+     },
+     {
+      "id": 1,
+      "other_fields": "db087ac4784e414d93f16d79c508aeac88e661ccc9f1f331571a5975c40829ac",
+      "points": 62,
+      "seed": [
+       16388.0,
+       20484.0,
+       27648.0
+      ]
+     }
+    ],
+    "after": "22736a727737bc271fefbacfc9c09274522bb34f9ce7e3a35fe22749ab2c09b2",
+    "before": "5d3d6c04baddbf3d2f861c225dbd0d065e8272c9d1248b249e35835b4bafb9fd",
+    "page": "256_320_432.msgpack.zst",
+    "reference": [
+     {
+      "id": 0,
+      "other_fields": "db087ac4784e414d93f16d79c508aeac88e661ccc9f1f331571a5975c40829ac",
+      "points": 62,
+      "seed": [
+       16388.0,
+       20484.0,
+       27648.0
+      ]
+     },
+     {
+      "id": 1,
+      "other_fields": "67c574d84e6a5cce42626a5bc69c3177f8d32ea781456a74e4ce960871e92eff",
+      "points": 62,
+      "seed": [
+       16408.0,
+       20504.0,
+       27660.0
+      ]
+     }
+    ],
+    "same_without_ids_and_order": true
+   }
+  },
+  "measurements": "b01b07a78c470dfedc5b267be33072a3d2d1a80c2f39649e53fef8f602b692fc",
+  "modes": {
+   "base": {
+    "geometry_or_attributes": 0,
+    "identical": 24,
+    "order_only": 0,
+    "runs": 24
+   },
+   "base2": {
+    "geometry_or_attributes": 0,
+    "identical": 24,
+    "order_only": 0,
+    "runs": 24
+   },
+   "ordered2": {
+    "geometry_or_attributes": 0,
+    "identical": 24,
+    "order_only": 0,
+    "runs": 24
+   },
+   "patch": {
+    "geometry_or_attributes": 0,
+    "identical": 24,
+    "order_only": 0,
+    "runs": 24
+   },
+   "patch2": {
+    "geometry_or_attributes": 0,
+    "identical": 18,
+    "order_only": 6,
+    "runs": 24
+   }
+  },
+  "unique_payloads": 13
+ }
+}

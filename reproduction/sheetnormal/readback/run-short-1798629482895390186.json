@@ -1,0 +1,71 @@
+{
+ "complete": true,
+ "driver": "5d70ed0b2f464d05e2e9b3cfd4d6b7688b81e86013b9adf18ed1211fd785c777",
+ "importer": "de1388d9387450cee4e4d6f75b3487bdc1aceff1",
+ "observation": "050e6d2e729149d798dd457e12baf61878bcfbd969c8478be4ecd2ce6a928680",
+ "pin": "521da2e0150349d3cbff46c549b5cec9ed479a37",
+ "profile": "short",
+ "sites": {
+  "east": {
+   "candidate": {
+    "part": "case-002",
+    "record": {
+     "fibers": 123,
+     "frame": "20260411134726",
+     "geometry_and_attributes": "095f72f89985b979e45f1e04664355f15e09c1487c3c9f1cef4a9d8fb9d72023",
+     "namespace": "paired-replay-d2d12bd10f4265a74a79ea730b140dab87179b0f35e8968ced2796090c540a59",
+     "packed": {
+      "41_32_39.msgpack.zst": "4d3d8996af5ad78cdc0805bb6302b1c561cdf6c128c617ecc6060f71f2338cd9"
+     },
+     "vertices": 9573,
+     "z_range": null
+    }
+   },
+   "reference": {
+    "part": "case-003",
+    "record": {
+     "fibers": 123,
+     "frame": "20260411134726",
+     "geometry_and_attributes": "095f72f89985b979e45f1e04664355f15e09c1487c3c9f1cef4a9d8fb9d72023",
+     "namespace": "paired-replay-d2d12bd10f4265a74a79ea730b140dab87179b0f35e8968ced2796090c540a59",
+     "packed": {
+      "41_32_39.msgpack.zst": "4d3d8996af5ad78cdc0805bb6302b1c561cdf6c128c617ecc6060f71f2338cd9"
+     },
+     "vertices": 9573,
+     "z_range": null
+    }
+   }
+  },
+  "north": {
+   "candidate": {
+    "part": "case-011",
+    "record": {
+     "fibers": 100,
+     "frame": "20260411134726",
+     "geometry_and_attributes": "ea3cdc22219db6892b72453ac28cd33e2cdfa21c4a96e65136c304294a581b33",
+     "namespace": "paired-replay-a77a659d829dfd96f0f0c7c48fd4b1dc41fd3ba7bc65a1394d39fedffd24d94b",
+     "packed": {
+      "32_24_80.msgpack.zst": "c3d069077e2940e48269da97c6f88bc5221b284655c0b5eab8f91a27aadf36f3"
+     },
+     "vertices": 7823,
+     "z_range": null
+    }
+   },
+   "reference": {
+    "part": "case-010",
+    "record": {
+     "fibers": 100,
+     "frame": "20260411134726",
+     "geometry_and_attributes": "ea3cdc22219db6892b72453ac28cd33e2cdfa21c4a96e65136c304294a581b33",
+     "namespace": "paired-replay-a77a659d829dfd96f0f0c7c48fd4b1dc41fd3ba7bc65a1394d39fedffd24d94b",
+     "packed": {
+      "32_24_80.msgpack.zst": "c3d069077e2940e48269da97c6f88bc5221b284655c0b5eab8f91a27aadf36f3"
+     },
+     "vertices": 7823,
+     "z_range": null
+    }
+   }
+  }
+ },
+ "wgraph": "9327fdc74831f7a5efb94b18dcae580ea0884619"
+}

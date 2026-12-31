@@ -1,0 +1,17 @@
+{
+ "binaries": {
+  "long_FiberTrace": "d72fb24249d4635ffe2bf5f9812c9fcd670fc23d08632d379363cf332e1e9f77",
+  "small_FiberTrace": "a89ac45340ff34e4d9ad34824c94f4ffd6922a2eb2871201f482d5b31d9384af",
+  "small_TestCones": "d2af499ced5962bc2661d2034e0558218409d3c72e0d3821ae1eb0c04aba28f7"
+ },
+ "source": {
+  "FiberTrace.cpp": "efa6091dfd481556e4c7a34762986f98d624df4c8fed194967c5489123db62bb",
+  "PLAN.md": "b959a0bbb0d0e44a6d93d90f91dcf67e9044811e21c6e56782af75d068a2e325",
+  "TestCones.cpp": "bb10e9d3cf50277c1a0998407bdabbb7d9561fe2ee1df47a5ff44ba65dd475f9",
+  "compile_cone.py": "5f8b25fa3e3bf53367b602d488bdb0d11e18eda05b7de2745e406439789d1e80",
+  "from-base.patch": "fe90f6043ca0f6d7dafb5b245d8418702822609ae75de96ecc54d38314412e35",
+  "generate.py": "0da4d1c3f18feb35fdf83a7ea821e10fbbbe922a894d19f0dbf0b839bb7c7f8e",
+  "incremental.patch": "5ce4489d30b0581467b361c15079c23a576c5597c2f54a866251c5cf2ed4f666",
+  "validate.inc": "f630cf8973ac969c88f9e1ab369be60032656e2c9a6075a792c69b71ff1b4dc7"
+ }
+}

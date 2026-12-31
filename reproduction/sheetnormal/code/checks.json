@@ -1,0 +1,18 @@
+{
+ "CMakeLists.txt": "1a5f332b817a109dc8d11330c9aee966adc2901d6ef2e4b335b59662ff2569ef",
+ "audit.cpp": "4d477e0f36fff648d69c07a1c112f7829a07ef667c0be25d0d3c28bc7d42bcc1",
+ "cases.json": "7809d51580d709255f6eaf197f72c6fa55c44817e7a43808d77af9d162865b57",
+ "ct-files.json": "63eea428f01381a09691f17e63bdba4f1fdcf3007917dfcbb2d18e456de7c340",
+ "driver.cpp": "a1e8c26acfb1198843b49cf8271a8a87e7cd5a9939497c63c128fb3d06612917",
+ "extended.json": "c7cf54fc0ad6781015f6f2cc21d48116c1b5bdbc381fbfeacd602c7e91330346",
+ "extra.json": "3060b17085bcd92c665d61b36e4bd0989c1c834ce86b405ef5993e5fb6821406",
+ "native_run.cpp": "5bc99f6286b63b0ed0e94e96104ca9829966b4bc71e3ad50fde75e17ddfb26ba",
+ "ordered-workers.patch": "80c578ce706e4e6e8a3f2687df1082aff6a4943dac353e39ce7dbd4e03ea72e9",
+ "paris4-trace.template.txt": "455c20afea3c3fa1cb8244cdc6a2a7fc28498bfc94ee1bffe917e23e922e55bc",
+ "patch.json": "9a327e4ec76b23abef8860f460b2b044b16dfea0d529ef7831a6786d9c38c8d0",
+ "replay.py": "3befac9e7ae349aadef37d6e98efe414ce3c7a460fe972929d513be2d75d8d30",
+ "slab.cpp": "7de90b3cc5713dd635f998d4568b3e86d2e99a52a4dc37303a0b3bde635b6b1a",
+ "source.json": "e3b542ee5168687c041bd7893b40f876680f1d3682b5e7e7c58b78d78bae8b6d",
+ "supplemental.json": "a28341b8e275dc12169a8858fa1b3bb4ba051344c5416cafe2c5be551e26838f",
+ "with-tests.patch": "6fbeee5e1b76ee8543b6b1ab44dac63d8210d7abf91066b129577f1ab3ea0b3b"
+}
