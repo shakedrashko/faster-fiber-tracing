@@ -1,0 +1,34 @@
+{
+ "driver": "2eee4d41a3d12ded1d9e3f541c0a4d8fd1576ea44d479e2fcbf6c41b5424ffaa",
+ "modules": {
+  "fiber_trace": "c87d91317cf7520833a23a99554e46314addc410c1104084d95a98bdb915eb4f",
+  "volume": "583dffa8e62e016c4201969e3d4ec623b0d2ea995bc773483773af1c21f24eb3"
+ },
+ "observation": {
+  "cpu_seconds": 1.518579,
+  "finished_pairs": 14,
+  "kept_base": 3727.983339333416,
+  "pages": {
+   "167_128_156.msgpack.zst": "0fc2dffadd26cfef75330d636a802cc73fe753c5fe7c546a515ae57fccffdeca"
+  },
+  "parameters": "2ec2d48a7986fab2188cb6173e53eda651e2183bfe366546075c8b981b0843c8",
+  "peak_active_fibers": 5,
+  "pieces": 8,
+  "policy": "neural-volume+width+reverse-v1",
+  "run_id": "de4a978942cf183e1695dacdb6170b91f9670000a58efc26e71f4bbb2408f870",
+  "seconds": 3.747324248000041,
+  "seed_candidates": 34,
+  "wall_seconds": 1.402321723,
+  "workers": 1
+ },
+ "replay": {
+  "chosen_parents": 11630,
+  "deferred": 0,
+  "final": 364,
+  "kept": 156180,
+  "parents": 370,
+  "possible": 1148256,
+  "terminal": 13,
+  "winners": 2824
+ }
+}

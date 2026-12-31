@@ -1,0 +1,122 @@
+"""Offline checks for the supplementary measurements. Run without -O from a clean checkout."""
+from copy import deepcopy
+
+from controls.check_points import report
+from small import HERE, read, sha, verify
+import measurements
+import compare_builds as comparator
+
+TRACE = 'src/fiber_tracer/FiberTrace.cpp'
+
+
+def must_fail(label, action):
+    try:
+        action()
+    except (AssertionError, ValueError):
+        return
+    raise RuntimeError('unexpectedly accepted ' + label)
+
+
+def tests():
+    stored = read(HERE / 'tests.json')
+    assert stored['pin'] == read(HERE.parent / 'upstream.json')['experiment']
+    assert stored['patch'] == sha(HERE / 'search.patch')
+    files = [line[6:] for line in (HERE / 'search.patch').read_text(encoding='utf-8').splitlines()
+             if line.startswith('+++ b/')]
+    assert len(files) == 4 and set(files) == {'volume-cartographer/core/' + n for n in stored['files']}
+    cases = {(r['build'], r['suite']): r['log'] for r in stored['tests']}
+    assert len(stored['tests']) == 4
+    for b in ('upstream', 'candidate'):
+        for s, n in [('prediction_channels', 17), ('trace3d', 51)]:
+            assert cases[b, s].strip() == f'{n} test case(s) passed'
+    extra = read(HERE / 'additional.json')
+    for tag, item in extra.items():
+        assert item['input'] == stored['files'][TRACE]
+        assert item['patch'] == sha(HERE / (tag + '-after.patch'))
+    return stored['files'][TRACE], extra
+
+
+def demo():
+    data = read(HERE / 'demo_e.json')
+    assert all(sha(HERE.parent / name) == expected for name, expected in data['scripts'].items())
+    expected = read(HERE.parent / 'example.json')['expected']
+    runs = data['report']['runs']
+    assert data['report']['comparison'] == comparator.summarize(runs)
+    assert len(runs) == len(data['read_counts']) == 4 and min(data['read_counts'].values()) > 0
+    shadow = read(HERE / 'demo_a.json')
+    assert shadow['driver'] == sha(HERE / 'audit.py')
+    for r in runs + [shadow['observation']]:
+        assert all(r[k] == v for k, v in expected.items()) and r['workers'] == 1
+    assert shadow['replay']['chosen_parents'] and shadow['replay']['winners']
+    return data['report']['modules'], shadow['modules']
+
+
+def small(checks):
+    screen = read(HERE / 'screen.json')
+    replay = read(HERE / 'replay-small.json')
+    assert screen['builds']['test'] == checks['test']['binary']
+    assert replay['builds']['audit'] == checks['replay']['binary']
+    rows = verify(screen, ['D', 'E', 'test'], 2)
+    for mode, stats in rows.items():
+        wall = stats['wall_seconds']
+        print(mode, 'sum of site means and faster sites vs D',
+              [(v, round(r['seconds'], 3), r['faster_sites']) for v, r in wall.items()])
+    print('Input check', verify(read(HERE / 'reads.json'), ['read'], 1)['reads'], 'successful key checks')
+    print('Small replay', verify(replay, ['audit'], 1, subset=True)['replay'])
+    changed = deepcopy(screen)
+    row = changed['rows'][1]
+    row['pages'][next(iter(row['pages']))] = '0' * 64
+    must_fail('changed page', lambda: verify(changed, ['D', 'E', 'test'], 2))
+    changed = deepcopy(screen)
+    changed['rows'][1]['counters'] = 'a' * 64
+    must_fail('different counters', lambda: verify(changed, ['D', 'E', 'test'], 2))
+    return screen['builds']['E']
+
+
+def large(name, mode, order, source, binary, modules, together=False):
+    doc = read(HERE / name)
+    assert doc['native']['sources'] == {TRACE: source}
+    assert doc['small'] == binary and doc['versions'][order[0]] == modules
+    stats = measurements.check(doc, mode, order, together)
+    if order == 'A':
+        print(mode, 'live replay', stats['replay'])
+        return stats
+    print(name, 'reference and new command times in seconds, speedup in each pair')
+    for r in doc['rows']:
+        print(' ', r['build'], round(r['elapsed'], 2), 'seconds,', r['pieces'], 'pieces,',
+              round(r['length']*.0024, 2), 'mm')
+    for k in ('command', 'per_mm_cpu'):
+        print(k, stats['timing'][k])
+    print('Imported', stats['imported'])
+    for key, item in stats['paths'].items():
+        print(key, 'unmatched at 1/4/8 voxels', *(f'{x:.3%}' for x in item['gap']),
+              'max spacing sensitivity', round(item['max_change_pp'], 4), 'pp')
+    changed = deepcopy(doc)
+    changed['rows'][0]['summary']['seed_candidates'] += 1
+    must_fail('wrong seeds', lambda: measurements.check(changed, mode, order, together))
+    changed = deepcopy(doc)
+    changed['wgraph']['rows'][0]['points'] += 1
+    must_fail('inconsistent import', lambda: measurements.imports(changed))
+    changed = deepcopy(doc)
+    changed['geometry']['lengths'][0] *= 2
+    must_fail('inconsistent length', lambda: measurements.geometry(changed))
+    return stats
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError('run without -O')
+    inventory = read(HERE / 'inventory.json')
+    assert all((HERE / k).resolve().is_relative_to(HERE) and sha(HERE / k) == v for k, v in inventory.items())
+    source, extras = tests()
+    modules, audit = demo()
+    print('Both native suites and the one-tile example verified.')
+    binary = small(extras)
+    print('Directed controls', report())
+    large('first_fast.json', 'limited', 'EUUE', source, binary, modules['patched'])
+    large('audit_fast.json', 'limited', 'A', extras['replay']['output'], extras['replay']['binary'], audit)
+    print(len(inventory), 'file digests matched. Changed pages, counters, seeds, point totals and lengths rejected.')
+
+
+if __name__ == '__main__':
+    main()

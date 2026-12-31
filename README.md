@@ -1,5 +1,9 @@
 # Faster CPU fiber tracing for Volume Cartographer
 
+**[Updated search and tests](next/README.md)** · On 64 adjacent tiles of PHercParis4, the search with a 32-parent cap averaged **10m 40s upstream and 2m 30s with the update** in a separate four-run comparison. [Use the cumulative patch](next/search.patch) on a fresh checkout. [Reproduce the comparison](next/REPLAY.md).
+
+## Results with the original December patch
+
 On a **64-tile region of PHercParis4**, the published full search took **72m 50s upstream and 8m 21s with the patch** on average. The two runs of each build used the same search settings, four tracing workers and 78,680 candidate seeds. The patch also supports an already faster, capped search. Its results were more variable.
 
 [Apply the C++ patch](reproduction/capped/with-tests.patch) · [Try a 25 MB example](get-started.md) · [How it works](METHOD.md) · [All measurements](reproduction/README.md) · [Reproduce the large test](reproduction/region/REPLAY.md)

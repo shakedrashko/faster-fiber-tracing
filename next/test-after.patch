@@ -1,0 +1,15 @@
+--- a/volume-cartographer/core/src/fiber_tracer/FiberTrace.cpp
++++ b/volume-cartographer/core/src/fiber_tracer/FiberTrace.cpp
+@@ -1731,8 +1731,10 @@
+                 if(!covered) {
+                     cv::Vec3d start,end;
+                     for(int a=0;a<3;++a) {
+-                        start[a]=std::floor((lo[a]+hi[a]-config.samplingWindowVoxels)/2)*spacing;
+-                        end[a]=start[a]+config.samplingWindowVoxels*spacing;
++                        const double side = std::min(double(config.samplingWindowVoxels),
++                            std::max(32., std::ceil(hi[a]-lo[a])+6.));
++                        start[a]=std::floor((lo[a]+hi[a]-side)/2)*spacing;
++                        end[a]=start[a]+side*spacing;
+                     }
+                     const auto began=TraceClock::now();
+                     // Release the old window before reading its replacement.

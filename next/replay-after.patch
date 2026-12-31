@@ -1,0 +1,405 @@
+--- a/volume-cartographer/core/src/fiber_tracer/FiberTrace.cpp
++++ b/volume-cartographer/core/src/fiber_tracer/FiberTrace.cpp
+@@ -1366,6 +1366,295 @@
+ [[nodiscard]] std::vector<size_t> selectFrontierCandidateIndices(
+     const std::vector<FrontierCandidate>&, int, double);
+ 
++[[nodiscard]] const std::vector<CandidateScore>& scoreOriginalTasks(
++    const FiberPredictionSource& inputPredictions,
++    const vc::lasagna::NormalSampler* inputNormals,
++    const std::vector<BeamState>& beams,
++    const std::vector<CandidateTask>& tasks,
++    const std::vector<TraceVec>& candidatePoints,
++    const FiberTraceConfig& config,
++    int lookaheadDepth,
++    const std::vector<vc::lasagna::LasagnaNormalSampler::FloatNormalSample>& normals,
++    const FrontierScoreOutput* frontierOutput,
++    CandidateScoringScratch& scratch,
++    FiberTraceProfile* profile)
++{
++    if (candidatePoints.size() != tasks.size())
++        throw std::invalid_argument("fiber candidate task/point size mismatch");
++    auto& scores = scratch.scores;
++    scores.clear();
++    scores.resize(tasks.size());
++    if (tasks.empty())
++        return scores;
++    const FiberPredictionSource* selectedPredictions=&inputPredictions;
++    const vc::lasagna::NormalSampler* selectedNormals=inputNormals;
++    const detail::FiberChunkTensor* combinedSampler=nullptr;
++    // Reuse the same already loaded field. Preserve the original batch scoring below.
++    combinedSampler=dynamic_cast<const detail::FiberChunkTensor*>(&inputPredictions);
++    if (!combinedSampler || inputNormals!=combinedSampler)
++        throw std::logic_error("not the optimized dense sampler");
++    const auto& predictions=*selectedPredictions;
++    const auto* normalSampler=selectedNormals;
++    if (profile != nullptr) {
++        profile->candidateTasks += tasks.size();
++        if (lookaheadDepth <= 1) {
++            ++profile->candidateDepth1Batches;
++            profile->candidateDepth1Points += tasks.size();
++            profile->candidateDepth1BatchSizes.push_back(tasks.size());
++        } else {
++            ++profile->candidateDepth2Batches;
++            profile->candidateDepth2Points += tasks.size();
++            profile->candidateDepth2BatchSizes.push_back(tasks.size());
++        }
++    }
++
++    const int workers = traceWorkerCount(
++        predictions,
++        normalSampler,
++        config,
++        tasks.size());
++    std::vector<std::vector<float>> embeddingSamples;
++    std::vector<float> presenceScales;
++    std::vector<uint8_t> widthAccepted;
++    std::vector<float> rawWidths;
++    auto& referenceDirections = scratch.referenceDirections;
++    referenceDirections.clear();
++    referenceDirections.reserve(tasks.size());
++    for(const auto& task:tasks)referenceDirections.push_back(task.direction);
++    auto& predictionSamples = scratch.predictionSamples;
++    if(combinedSampler){
++        const auto begin=TraceClock::now();
++        combinedSampler->sampleCandidateChannels(candidatePoints,referenceDirections,
++            normalAwareSmoothnessEnabled(config),config.widthRelativeTolerance>0,
++            predictionSamples,scratch.fallbackNormalSamples,presenceScales);
++        scratch.floatNormalSamples.resize(scratch.fallbackNormalSamples.size());
++        for(size_t i=0;i<scratch.fallbackNormalSamples.size();++i){
++            const auto& sample=scratch.fallbackNormalSamples[i];
++            scratch.floatNormalSamples[i]={toTraceVec(sample.normal),sample.valid};
++        }
++        if(profile){
++            profile->combinedChannelSampleSeconds+=elapsedSeconds(begin);
++            if(config.widthRelativeTolerance>0)profile->widthSamplePoints+=candidatePoints.size();
++        }
++    }
++    if (config.widthRelativeTolerance > 0) {
++        if(!combinedSampler)sampleTraceWidths(predictions, candidatePoints, presenceScales, config);
++        if (presenceScales.size() != tasks.size())
++            throw std::runtime_error("invalid width batch size");
++        rawWidths=presenceScales;
++        if (config.widthHardRelativeTolerance > 0) {
++            widthAccepted.reserve(presenceScales.size());
++            for (const float value : presenceScales)
++                widthAccepted.push_back(std::isfinite(value) && value > 0 &&
++                    std::abs(double(value)-config.widthReferenceMean) <=
++                    config.widthHardRelativeTolerance*config.widthReferenceMean);
++        }
++        for (float& value : presenceScales)
++            value = fiberWidthPresenceScale(value, config.widthReferenceMean,
++                config.widthRelativeTolerance, config.widthCosineWeight);
++    }
++    if (config.embeddingWeight > 0) {
++        predictions.sampleEmbeddings(candidatePoints, embeddingSamples);
++        if (embeddingSamples.size() != tasks.size())
++            throw std::runtime_error("invalid embedding batch size");
++    }
++    // Batch a complete frontier even with one worker per trace. Scalar reads
++    // recreate local chunk resolvers for every candidate and serialize many
++    // otherwise independent traces on the shared decoded-cache mutex.
++    const auto predictionStart = TraceClock::now();
++    const auto* field = dynamic_cast<const FiberPredictionField*>(&predictions);
++    const auto* lasagnaSampler =
++        dynamic_cast<const vc::lasagna::LasagnaNormalSampler*>(normalSampler);
++    struct CornerScoreContext {
++        const std::vector<BeamState>* beams;
++        const std::vector<CandidateTask>* tasks;
++        const std::vector<TraceVec>* candidatePoints;
++        const FiberTraceConfig* config;
++        std::vector<CandidateScore>* scores;
++        const FrontierScoreOutput* frontierOutput;
++        size_t optionCount;
++        const std::vector<std::vector<float>>* embeddings;
++        const std::vector<float>* presenceScales;
++        const std::vector<uint8_t>* widthAccepted;
++        const std::vector<float>* rawWidths;
++        const FiberPredictionSource* predictions;
++    } cornerContext{
++        &beams,
++        &tasks,
++        &candidatePoints,
++        &config,
++        &scores,
++        frontierOutput,
++        field ? field->optionCount() : 0,
++        &embeddingSamples,
++        &presenceScales, &widthAccepted, &rawWidths, &predictions};
++    const auto scoreCornerPoint = +[](
++        void* rawContext,
++        size_t pointIndex,
++        const cv::Vec3f& fractionXYZ,
++        bool valid,
++        std::span<const std::array<uint8_t, 8>> volumeCorners) {
++        const auto& context = *static_cast<CornerScoreContext*>(rawContext);
++        const CandidateTask& task = (*context.tasks)[pointIndex];
++        if (valid && volumeCorners.size() != context.optionCount * 3 + 3) {
++            throw std::runtime_error(
++                "fiber prediction corner visitor returned inconsistent dimensions");
++        }
++        CandidateScore& score = (*context.scores)[pointIndex];
++        score = candidateLossFromCornerValues(
++            volumeCorners,
++            fractionXYZ,
++            valid,
++            context.optionCount,
++            (*context.beams)[task.beamIndex],
++            task.direction,
++            *context.config,
++            context.presenceScales->empty() ? 1.0f : (*context.presenceScales)[pointIndex]);
++        if (context.config->embeddingWeight > 0)
++            addEmbeddingScore(score, (*context.embeddings)[pointIndex],
++                (*context.beams)[task.beamIndex], (*context.candidatePoints)[pointIndex], *context.config);
++        if (!context.rawWidths->empty()) score.sampledWidth=(*context.rawWidths)[pointIndex];
++        filterCandidatePresence(score,*context.config,*context.predictions,(*context.candidatePoints)[pointIndex],task.direction,
++            context.widthAccepted->empty() || (*context.widthAccepted)[pointIndex]);
++        storeScoredFrontierCandidate(
++            context.frontierOutput,
++            *context.beams,
++            task,
++            (*context.candidatePoints)[pointIndex],
++            score,
++            pointIndex);
++    };
++    const bool fusedCornerScoring =
++        workers > 1 && field != nullptr && lasagnaSampler != nullptr && normals.empty() &&
++        // The fused scorer does not implement validity-weighted normal
++        // interpolation. Use the normal sampler's ordinary batch in that case.
++        !lasagnaSampler->masksInvalidCorners() &&
++        normalAwareSmoothnessEnabled(config) &&
++        field->visitCornerBatchWithNormals(
++            *lasagnaSampler,
++            candidatePoints,
++            workers,
++            &cornerContext,
++            scoreCornerPoint,
++            profile);
++    if (fusedCornerScoring) {
++        if (profile != nullptr)
++            profile->predictionBatchSeconds += elapsedSeconds(predictionStart);
++        return scores;
++    }
++
++    if (!combinedSampler) {
++        if (field != nullptr && workers > 1) {
++            field->sampleBatch(
++                candidatePoints,
++                referenceDirections,
++                workers,
++                predictionSamples,
++                profile);
++        } else {
++            std::vector<cv::Vec3d> doublePoints;
++            std::vector<cv::Vec3d> doubleDirections;
++            doublePoints.reserve(candidatePoints.size());
++            doubleDirections.reserve(referenceDirections.size());
++            for (const auto& point : candidatePoints)
++                doublePoints.push_back(toVec3d(point));
++            for (const auto& direction : referenceDirections)
++                doubleDirections.push_back(toVec3d(direction));
++            if (field)
++                field->sampleBatchScalarEquivalent(doublePoints, doubleDirections, workers,
++                    predictionSamples, profile);
++            else if (workers == 1)
++                // In-memory/custom sources may deliberately use different math in
++                // their batch override. Keep the former scalar contract while the
++                // base implementation prefetches this entire frontier once.
++                predictions.FiberPredictionSource::sampleBatch(
++                    doublePoints, doubleDirections, workers, predictionSamples);
++            else
++                predictions.sampleBatch(doublePoints, doubleDirections, workers,
++                    predictionSamples);
++        }
++        if (profile != nullptr)
++            profile->predictionBatchSeconds += elapsedSeconds(predictionStart);
++        if (predictionSamples.size() < tasks.size()) {
++            throw std::runtime_error(
++                "fiber prediction batch returned the wrong number of samples");
++        }
++        const auto normalStart = TraceClock::now();
++        sampleCandidateNormals(
++            normalSampler,
++            candidatePoints,
++            config,
++            workers,
++            scratch.normalSamplesWithDerivative,
++            scratch.fallbackNormalSamples,
++            scratch.floatNormalSamples,
++            profile);
++        if (profile != nullptr)
++            profile->normalBatchSeconds += elapsedSeconds(normalStart);
++    }
++    const auto& normalsForScoring =
++        normals.empty() ? scratch.floatNormalSamples : normals;
++
++    const auto scoreStart = TraceClock::now();
++    std::atomic<bool> failed{false};
++    std::exception_ptr firstError;
++    auto scoreOne = [&](size_t index) {
++        const auto& task = tasks[index];
++        const vc::lasagna::LasagnaNormalSampler::FloatNormalSample* normal =
++            index < normalsForScoring.size() ? &normalsForScoring[index] : nullptr;
++        scores[index] = candidateLossFromSample(
++            predictionSamples[index],
++            beams[task.beamIndex],
++            task.direction,
++            config,
++            normal,
++            presenceScales.empty() ? 1.0f : presenceScales[index]);
++        if (config.embeddingWeight > 0)
++            addEmbeddingScore(scores[index], embeddingSamples[index], beams[task.beamIndex],
++                candidatePoints[index], config);
++        if (!rawWidths.empty()) scores[index].sampledWidth=rawWidths[index];
++        filterCandidatePresence(scores[index],config,predictions,candidatePoints[index],task.direction,
++            widthAccepted.empty() || widthAccepted[index]);
++        storeScoredFrontierCandidate(
++            frontierOutput,
++            beams,
++            task,
++            candidatePoints[index],
++            scores[index],
++            index);
++    };
++
++#ifdef _OPENMP
++    const auto count = static_cast<std::ptrdiff_t>(tasks.size());
++    #pragma omp parallel for schedule(dynamic, 64) num_threads(workers) if(workers > 1)
++    for (std::ptrdiff_t rawIndex = 0; rawIndex < count; ++rawIndex) {
++        if (failed.load(std::memory_order_relaxed))
++            continue;
++        try {
++            scoreOne(static_cast<size_t>(rawIndex));
++        } catch (...) {
++            bool expected = false;
++            if (failed.compare_exchange_strong(expected, true)) {
++                #pragma omp critical(fiber_trace_candidate_error)
++                {
++                    if (!firstError)
++                        firstError = std::current_exception();
++                }
++            }
++        }
++    }
++    if (firstError)
++        std::rethrow_exception(firstError);
++#else
++    (void)workers;
++    for (size_t index = 0; index < tasks.size(); ++index)
++        scoreOne(index);
++#endif
++    if (profile != nullptr)
++        profile->candidateScoreSeconds += elapsedSeconds(scoreStart);
++    return scores;
++}
++
+ // Only for a single dense scalar predictor on the final, untargeted
+ // generation with all selected parents present (including a capped batch). Keep original task indices and the original window.
+ // A presence or width rejection has a distinct observable stop reason. If
+@@ -1636,6 +1925,106 @@
+         profile->widthSamplePoints += widthPoints;
+         profile->candidateScoreSeconds += elapsedSeconds(begin) - channelSeconds;
+     }
++// Test copy only. Reconstruct materialization order even for unopened cones.
++    if (!seen.empty()) {
++        struct Tally {
++            std::atomic<size_t> parent{}, final{}, deferred{}, terminal{}, total{}, kept{}, winners{}, chosenParents{};
++            ~Tally() {
++                std::fprintf(stderr,"Complete replay: %zu %zu %zu %zu %zu %zu %zu %zu\n",
++                    parent.load(),final.load(),deferred.load(),terminal.load(),total.load(),kept.load(),
++                    winners.load(),chosenParents.load());
++            }
++        };
++        static Tally stats;
++        CandidateScoringScratch full;
++        if (deferred)
++            buildCandidateTasks(full.tasks, full.candidatePoints, beams, *deferred, step);
++        const auto& originalTasks = deferred ? full.tasks : tasks;
++        const auto& originalPoints = deferred ? full.candidatePoints : points;
++        const auto n = originalTasks.size();
++        if (n != perBeam * output.completeParents)
++            throw std::logic_error("missing parent");
++        full.frontierCandidates.resize(n);
++        FrontierScoreOutput out{&full.frontierCandidates,output.targetPlanes,
++            output.acceptThresholdVoxels,output.originalIndices,0};
++        const auto& reference = scoreOriginalTasks(field,&field,beams,originalTasks,originalPoints,
++            cfg,parentStage ? 1 : 2,{},&out,full,nullptr);
++        if (reference.size()!=n || seen.size()!=scores.size() || matchedTasks.size()!=scores.size())
++            throw std::logic_error("invalid aligned arrays");
++        const auto stopReason=[](const auto& q) {
++            bool presence=false, width=false;
++            for (const auto& s : q) {
++                if (s.valid) return 0;
++                presence |= s.presenceRejected;
++                width |= s.widthRejected;
++            }
++            return presence ? 1 : (width ? 2 : 3);
++        };
++        if (stopReason(reference)!=stopReason(scores))
++            throw std::logic_error("terminal mismatch");
++        if (parentStage) ++stats.parent;
++        else ++stats.final;
++        if (deferred) ++stats.deferred;
++        stats.total+=n;
++        if (stopReason(scores)) {
++            ++stats.terminal;
++        } else {
++            stats.kept+=scores.size();
++            std::vector<size_t> byParent;
++            if (output.originalIndices) {
++                byParent.resize(beams.size(),n);
++                for (size_t i=0; i<n; i+=perBeam)
++                    byParent.at(originalTasks[i].beamIndex) = i;
++            }
++            std::vector<bool> used(n);
++            for (size_t j=0; j<scores.size(); ++j) {
++                const auto& p=seen[j];
++                const size_t k=output.originalIndices ?
++                    byParent.at(p.originalIndex/perBeam)+p.originalIndex%perBeam : p.originalIndex;
++                if (used.at(k)) throw std::logic_error("repeated task");
++                used.at(k)=true;
++                const auto& q=full.frontierCandidates.at(k);
++                const auto& a=scores[j];
++                const auto& b=reference[k];
++                const auto& c=matchedTasks[j];
++                const auto& d=originalTasks[k];
++                if (c.beamIndex!=d.beamIndex || c.direction!=d.direction ||
++                    p.originalIndex!=q.originalIndex || p.point!=q.point || p.loss!=q.loss ||
++                    p.depth!=q.depth || p.reached!=q.reached || p.valid!=q.valid ||
++                    p.crossedTargetPlaneMask!=q.crossedTargetPlaneMask ||
++                    p.targetPlaneCrossings!=q.targetPlaneCrossings ||
++                    !a.valid || !b.valid || a.loss!=b.loss ||
++                    a.selectedCurrentDirection!=b.selectedCurrentDirection ||
++                    a.selectedPresence!=b.selectedPresence || a.embedding!=b.embedding ||
++                    a.modulatedPresence!=b.modulatedPresence || a.presenceRejected!=b.presenceRejected ||
++                    a.cutoffPresence!=b.cutoffPresence || a.sampledWidth!=b.sampledWidth ||
++                    a.widthRejected!=b.widthRejected || a.normal!=b.normal || a.normalValid!=b.normalValid)
++                    throw std::logic_error("retained values differ");
++            }
++            auto selected=[&](const std::vector<FrontierCandidate>& list) {
++                if (!parentStage)
++                    return selectFrontierCandidateIndices(list,cfg.beamWidth,cfg.beamPruneDistanceVoxels);
++                std::vector<size_t> order;
++                for (size_t i=0;i<list.size();++i)
++                    if (list[i].valid && std::isfinite(list[i].loss)) order.push_back(i);
++                std::sort(order.begin(),order.end(),[&](size_t a,size_t b){
++                    return list[a].loss==list[b].loss ? list[a].originalIndex<list[b].originalIndex
++                                                      : list[a].loss<list[b].loss;
++                });
++                if (order.size()>cfg.lookaheadParentCap) order.resize(cfg.lookaheadParentCap);
++                return order;
++            };
++            const auto exact=selected(full.frontierCandidates);
++            const auto kept=selected(seen);
++            if (exact.size()!=kept.size()) throw std::logic_error("selection size differs");
++            for (size_t j=0;j<kept.size();++j)
++                if (seen[kept[j]].originalIndex!=full.frontierCandidates[exact[j]].originalIndex)
++                    throw std::logic_error("selection order differs");
++            if (parentStage) stats.chosenParents+=exact.size();
++            else stats.winners+=exact.size();
++        }
++    }
++
+     return !seen.empty();
+ }
+ 

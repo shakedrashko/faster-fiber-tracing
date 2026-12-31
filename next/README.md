@@ -1,0 +1,68 @@
+# Faster tracing with the existing 32-parent cap
+
+The [updated C++ patch](search.patch) cut mean command time from **10m 40s to 2m 30s** on 64 adjacent tiles of PHercParis4. Both builds used the same capped search, the same 78,680 candidate seeds and four tracing workers. The speedups in the two timing pairs were **5.06x and 3.43x**. This is a measurement on a 4.92 mm cube with local input data.
+
+[Try it on 25 MB](REPLAY.md) · [How the search works](METHOD.md) · [Check the numbers](check.py) · [Compare your own traces](REPLAY.md#compare-your-own-runs)
+
+The fast search tries many directions from each point but only extends the best 32 first steps. The update identifies which first steps can still qualify before paying for a full direction and sheet-normal estimate. It also recognizes when nearby candidates cannot displace earlier winners. Both shortcuts keep ties in play.
+
+This is a follow-up to the [original December patch](../reproduction/capped/with-tests.patch). Use **one** patch on [unmodified villa at 521da2e0](https://github.com/ScrollPrize/villa/tree/521da2e0150349d3cbff46c549b5cec9ed479a37). The updated patch includes the earlier changes. In the records below, U is unmodified upstream, D is the initial December patch and E is the update.
+
+## How much time did it save?
+
+The [four complete commands](first_fast.json) ran in the order shown. Each used lazy lookahead, a 32-parent cap, a 24-voxel sampling window, 40 active fibers and eight seed workers. The process had a four-core CPU quota on a shared machine. Times include Python startup, local read logging and saving the compressed tiles.
+
+| Build | Command | CPU seconds | Path length | Pieces |
+|:--|--:|--:|--:|--:|
+| E, updated | 155.19 s | 594.15 | 3,539.9 mm | 1,964 |
+| U, upstream | 784.60 s | 3,081.44 | 3,545.2 mm | 1,973 |
+| U, upstream | 496.22 s | 1,960.02 | 3,543.5 mm | 1,977 |
+| E, updated | 144.59 s | 565.49 | 3,548.3 mm | 1,981 |
+
+The ratio of the means was 4.27x, or **76.6% less elapsed time**. CPU time per millimeter fell from 0.711 to 0.164 seconds. The two upstream timings differed substantially. Use both pairs to judge the range. This experiment measures the tracing command on a reused region. It gives no whole-scroll estimate.
+
+## Did it select the same fibers?
+
+**At the same search state.** A separate [instrumented run](audit_fast.json) compared the shortcut with the upstream scoring body on the same dense field. Across the batches using the shortcut, 14,674,119 selected first-step parents, 3,446,174 final continuations and 51,511 terminal decisions matched. Selection checks include the original index and ordering. These counts include many dependent steps within the same paths.
+
+**In separate four-worker runs.** The order in which workers claim seeds and publish paths can vary. To measure that effect, compare each build with itself as well as with the other build. Values below are the fraction of path length lacking an aligned match within the stated distance. Smaller gaps mean closer agreement.
+
+| Comparison | 1 voxel | 4 voxels | 8 voxels |
+|:--|--:|--:|--:|
+| Upstream repeat | 12.720% | 0.594% | 0.469% |
+| Updated repeat | 16.256% | 0.775% | 0.619% |
+| Between builds, four pairings pooled | 14.346% | 0.669% | 0.544% |
+
+At all three tolerances the between-build gap fell between the two repeat gaps. Individual compressed pages can differ. The pinned wgraph importer read all 7,895 pieces and 751,664 points, with matching coordinates and attributes. We replaced the local CT locator with the public scan URL in a temporary metadata copy so the importer could identify the scan.
+
+**At annotated starts.** In a [separate directed test](controls/README.md), E reproduced the upstream traces and step records at 32 starts in each search. Both settings reached the same 21 of 32 marked targets within 16 base voxels. This test checks replication and also exposes existing misses. It does not measure legibility.
+
+## What does this add to the first patch?
+
+On 12 smaller sites in six other scrolls we timed both D and E with one tracing worker. Each row sums the two-run mean for each site. Every run matched the corresponding upstream pages and nontiming counters. One site had no retained paths.
+
+| Search | D | E | Time saved | Sites faster with E |
+|:--|--:|--:|--:|--:|
+| Full | 52.31 s | 40.25 s | 23.1% | 9 of 12 |
+| Capped | 27.88 s | 18.96 s | 32.0% | 12 of 12 |
+
+These are native tracing times. Each site ran the builds in both directions. The [screen](screen.json) included a [third variant](test-after.patch) that physically loaded smaller windows. It took 36.39 s for full search and 19.17 s for capped search. We kept the original loading policy in E to isolate the search changes. The window experiment is separate. Its small-site result does not establish that it will save time on larger regions. A [read audit](reads.json) checked 963 requested keys across the small runs, and a [small replay](replay-small.json) checked both searches on three sites.
+
+## What informed the update?
+
+[Atventigo's cell selection](https://github.com/Atventigo/herculaneum-fiber-speedup) for spiral fitting suggested eliminating redundant candidates early. Choosing one point per fixed cell would be unsafe here. An exclusion ball can straddle several cells, so the patch waits for a winner that no unscored point can displace. [Spatial bounds](https://github.com/ScrollPrize/villa/pull/2868) and [skipping redundant voxel samples](https://github.com/ScrollPrize/villa/pull/3183) were useful related examples. Experiments with [grouping nearby reads](https://github.com/ScrollPrize/villa/pull/3246) gave too little benefit here to include. The implementation builds directly on the pinned villa source. None of these other projects' timings are counted in the results.
+
+[TAUIL-Abd-Elilah's fiber evaluation](https://github.com/TAUIL-Abd-Elilah/fibre-fit) motivates testing against marked points as well as measuring speed. The directed control set here predates the update. It tests a different stage from spiral fitting. [Quaverflow's thinning comparison](https://github.com/Quaverflow/vesuvius-cpu-thinning) and Atventigo's visual examples also helped shape the [offline viewer for the original comparison](../viewer/README.md).
+
+## Verify offline
+
+Use Python 3.11 or newer in the repository root.
+
+```bash
+python -B next/bounds.py
+python -B next/check.py
+```
+
+The [native suites](tests.json) passed 17 prediction-channel and 51 tracing cases on each build. The offline checker verifies the archived records. The [replay instructions](REPLAY.md) explain how to run fresh builds, including a diagnostic check of the pruning decisions.
+
+Shaked Rashkovits used OpenAI Codex extensively for design, implementation, experiments, analysis and writing. See the [source, data and licensing notices](../NOTICE.md).

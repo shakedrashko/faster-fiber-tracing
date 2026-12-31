@@ -1,0 +1,41 @@
+{
+ "files": {
+  "include/vc/fiber_tracer/detail/FiberChunkTensor.hpp": "a2682eddbd23bb89f89756b9b59395ba85a309993cc27b9df6eef672f8586077",
+  "src/fiber_tracer/FiberChunkTensor.cpp": "b315f465d8ee41b9e802202cf2c5021b7871827cc390440fe7f542f09086d5a1",
+  "src/fiber_tracer/FiberTrace.cpp": "44e645edc98ef98d0d036acf0027a1dafeb9549745f356876ef21df329feee42",
+  "test/test_fiber_prediction_channels.cpp": "d90a30cc4d0f89be9247e5e5684c62fbc702f730489b4e9701d222528960ce57"
+ },
+ "object": "5045b63fa564724a6a7a1ba2c528c1c1b5aca12163cc96989404d4399f95b83e",
+ "patch": "be7803d93eda5a93d17b51a8e3abfc44002e099a9582d7fd1b6340069b745fb2",
+ "pin": "521da2e0150349d3cbff46c549b5cec9ed479a37",
+ "tests": [
+  {
+   "binary": "0c0abfcb811a6b6548a82e0b7b8f504ffe5246eafc6cb33d59f910b25a2556a2",
+   "build": "upstream",
+   "log": "17 test case(s) passed\n",
+   "seconds": 1.6805039269997906,
+   "suite": "prediction_channels"
+  },
+  {
+   "binary": "41bcf4e0ceee927e579dacc940a01f87360cbb1d4e9e5977eb130a4e8c5e79c5",
+   "build": "candidate",
+   "log": "17 test case(s) passed\n",
+   "seconds": 1.0683990179995817,
+   "suite": "prediction_channels"
+  },
+  {
+   "binary": "bfdf287a13cf9c9b93eb7f7d5fd333b0bfd295fefdaae97ba40d1849a0889566",
+   "build": "upstream",
+   "log": "51 test case(s) passed\n",
+   "seconds": 0.1097529100002248,
+   "suite": "trace3d"
+  },
+  {
+   "binary": "38e45c34634114807f09dbca25801e37cb74034b7ed7c226ad401b686fcd0832",
+   "build": "candidate",
+   "log": "51 test case(s) passed\n",
+   "seconds": 0.09936586100002387,
+   "suite": "trace3d"
+  }
+ ]
+}
