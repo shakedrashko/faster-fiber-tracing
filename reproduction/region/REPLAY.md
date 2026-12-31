@@ -50,3 +50,27 @@ For offline replay, replace `--fetch` with `--cache "$ADDITIONAL_INPUTS"` contai
 The original input held 4,411 objects. The first fast-search probe tried to open [four missing objects](excluded-limited-05b91b195ad8.json). The comparison was restarted with 729 additional objects in and around the paths that reached the edges. An initial full-search probe requested [another four objects](excluded-base-eb770ddd462a.json) on the opposite side. Its restart added 892 objects. Neither probe enters a timing. In the recorded sequence, the base search inherits all the fast-search inputs. Replay the searches in the order shown or stage each one separately.
 
 The raw report for each search gives the same effective configuration and input identity for all four launches. The importer replaces only the local CT locator in a temporary copy so that the pinned wgraph reader can identify the public volume. It reads every imported polyline back and checks coordinates and attributes against the decoded pages. Geometry uses [the existing oriented distance procedure](../block/geometry.py) in both directions at spacings of one and half a voxel. The [crossing test](../block/CROSSINGS.md) here uses only the three central planes, clipped to the larger cube. It compares crossings one to one, allowing reversed traversal. These checks compare paths against other runs, without a ground truth label for individual fibers.
+
+## Compare two scorers at the same decision
+
+Follow the [replay protocol](REPLAY-PLAN.md) only after the timings. Use the [capped audit build](../capped/REPLAY.md) through `python -B capped/paired.py build "$VILLA"`. These are separate instrumented extensions. The pinned source scorer runs alongside the extended one. A mismatch in retained values or winner order aborts the corresponding test.
+
+```sh
+cd "$LAB"
+mkdir -p live-decisions
+cp "$PACKAGE/live-decisions/validate.inc" live-decisions/
+cp "$PACKAGE/region/"{shadow.py,REPLAY-PLAN.md} region/
+python -B region/shadow.py build "$VILLA"
+for mode in limited base; do
+  python -B region/shadow.py run "$mode"
+  python -B region/shadow.py check "$mode"
+done
+```
+
+The saved records can be checked without compiling using the two `check` commands from the extracted package. They report the counter totals and verify the recorded build and input identities. Rerunning the comparison of the individual decisions requires both native builds.
+
+## Does changing the search preserve the full-search paths?
+
+The [additional comparison](SEARCH.md) uses the two original full runs as a common point of reference. All eight commands required for it have already run by the end of the main timing experiment. Copy `searches.py` and `SEARCH.md` into the lab's region directory after producing both quality reports. Run `python -B region/searches.py run` to compute the extra path comparisons. In the extracted package use `python -B region/searches.py check` to verify the saved aggregates. The two configurations differ in both lazy lookahead and sampling window. No effect is attributed to either option in isolation.
+
+To regenerate the images from those traces, copy `figure.py` and `disagreements.py` to the lab's region directory with `block/plot.py` in the lab's block directory. Install Pillow and a font listed in `block/plot.py`, for example DejaVu Sans. From the lab root, run `python -B region/figure.py` and `python -B region/disagreements.py`. The latter rechecks the directional distance totals for all displayed pairs before drawing their XY projections. The orange layer uses length-weighted samples, a common Gaussian display kernel and a shared intensity scale. The fractions are computed on the original 3D paths before projection or smoothing.

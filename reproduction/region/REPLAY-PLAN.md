@@ -1,0 +1,5 @@
+# Do the search decisions change when multiple threads are active?
+
+Use a separate, slower validation build for each configuration on the 64-tile cube. At every final expansion that successfully uses the optimization, call the pinned original scoring routine again using the very same search states, candidate points, directions and loaded sampling window. Reuse the previously checked instrumentation for a full generation or a single capped batch respectively. Verify retained values and compare winner identities and order after distance suppression. Stop on any discrepancy. Count ordinary batches separately. Require the completed upstream command to produce all 64 pages, with no absent input blocks and with the timing comparison's configuration and seed population. Report these findings separately from the timed launches.
+
+This is a test of search decisions on a specific trajectory for each search. It does not test whether a different worker schedule would admit the same seeds or whether a 32-parent cap would select the same winners as the full search. An ordinary batch goes through the existing fallback and is outside this check.

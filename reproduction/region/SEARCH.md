@@ -1,0 +1,7 @@
+# Is switching to the fast configuration a substitute for accelerating the full one?
+
+The unmodified capped search already ran at about the cost of the patched full search. For an operator who wants to reproduce existing full-search paths, the important question is whether switching configurations changes those paths more than applying the patch.
+
+This is an additional analysis of the completed 64-tile traces. We know the within-setting results before this comparison. Use both upstream full runs as references. Measure the changes to the original paths from using the patched full search, the unmodified capped setting, or the patched capped setting. Include all four possible run pairings per alternative. Check that the same data sources and search options apply except for lazy lookahead and the sampling window. Use the existing pooled length gap at four voxels and unmatched crossings at eight voxels. Report all other tolerances and every pairing. Keep the comparison against upstream repeats visible.
+
+We will describe the full patch as better preserving these particular upstream paths only if its pooled gap and crossing mismatch are both smaller than when switching to the unmodified capped search. Report paired ranges even then. The runs use concurrent scheduling. There is no independent ground truth, so this cannot establish that full search is more accurate, that a particular setting alone causes the difference, or that a change affects text recovery.

@@ -83,6 +83,10 @@ def main():
         seven.launch('region/run_region.py','check',mode)
         seven.launch('region/report.py','check',mode)
     print('Verified the recorded 64-tile results.')
+    for mode in ('limited','base'):
+        seven.launch('region/shadow.py','check',mode)
+    seven.launch('region/searches.py','check')
+    print('Verified both decision replays and the between-search comparisons.')
     corrupted()
     print('Checked the saved records and their arithmetic. Use a new launch to test new traces.')
 if __name__=='__main__':

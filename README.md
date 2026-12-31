@@ -8,7 +8,11 @@ The [winding pipeline](https://github.com/ScrollPrize/villa/blob/521da2e0150349d
 
 ## What changes for a tracing run?
 
-The patch lets a researcher rerun the full search on this region in about 8 minutes, compared with 8m 52s for the existing capped search on this machine. The full search can consider continuations that the cap excludes. This gives researchers a choice of searches at a similar observed cost. The experiment does not establish that either one produces better paths. Both builds read local CT data and precomputed fiber predictions through the same Python launcher and write the same compressed tile format.
+To save time, a researcher could already switch to a capped search. Here, the full search with the patch averaged 8m 21s, compared with 8m 52s for the existing capped search. The full search can consider continuations the cap excludes. Both builds use the same Python launcher, local CT and precomputed fiber predictions, and produce the same compressed tile format.
+
+Compared with the original full search, the patch left **0.592%** of path length without an aligned match within four voxels. Switching to the existing capped setting left **1.577%** unmatched. Repeating the original full search gave 0.490%. In this region the full patch kept the paths closer to the originals at a similar observed cost to the existing capped search. This measures agreement with a known output. The accuracy of that output remains an open question.
+
+![Unmatched paths in orange for an upstream repeat, the patched full search and a switch to capped search](reproduction/region/disagreements.png)
 
 The tracer tests many possible continuations of each fiber. On its last lookahead step, a cheap bound on the best possible score lets it skip expensive direction and normal calculations. The subtle part is that one new point can displace two existing winners. The patch keeps deferred candidates available until the final ordering is settled. [See the five-point example](METHOD.md).
 
@@ -21,13 +25,15 @@ The tracer tests many possible continuations of each fiber. On its last lookahea
 
 **Full search** ran faster with the patch in both orders (8.39x and 9.08x). **Fast search** saved 42.8% in one pair and took 5.8% longer in the other. These are complete command times on a shared machine with local inputs. The Linux monotonic clock excluded a host sleep interval during the first full upstream run. See [individual times and CPU use](reproduction/README.md#elapsed-and-cpu-time).
 
-![Fiber traces in the same slab of PHercParis4, means for both configurations and timing changes by pair](reproduction/region/comparison.png)
+[Compare traces side by side in a central slice](reproduction/region/comparison.png)
 
 ## Does it change the traces?
 
-With one tracing worker, **all 96 output pages matched byte for byte** in the capped tests across 12 smaller sites in PHerc0139, PHerc0332, PHerc0814, PHerc1451, PHerc1667 and PHercMANB. The sum of mean native tracing times fell by 37.4%. One site had no retained fibers. A separate single-worker test in Paris 4 produced the same page in all four runs.
+With one tracing worker, **all 96 output pages matched byte for byte with the existing capped search** across 12 smaller sites in PHerc0139, PHerc0332, PHerc0814, PHerc1451, PHerc1667 and PHercMANB. The sum of mean native tracing times fell by 37.4% in this comparison. One site had no retained fibers. A separate single-worker test in Paris 4 produced the same page in all four runs.
 
-With four workers, even repeated upstream commands can produce different paths. In the full search, **0.592%** of traced length lacked an aligned match within four voxels across builds, compared with **0.490%** between upstream repeats. At one voxel those figures were 10.364% and 7.304%. The [path comparisons](reproduction/README.md#comparing-the-paths) measure repeatability without ground-truth labels. The upstream wgraph importer read all 15,915 pieces across the eight timed commands, after a temporary update to the local CT locator.
+With four workers, even repeated upstream commands can produce different paths. At a stricter tolerance of **one voxel**, the full-search gap was 10.364% across builds and 7.304% between upstream repeats. The [path comparisons](reproduction/README.md#comparing-the-paths) measure repeatability without ground-truth labels. The upstream wgraph importer read all 15,915 pieces across the eight timed commands, after a temporary update to the local CT locator.
+
+A separate test ran both scorers on the **same live search states**. All 6,876,335 selected continuations agreed in identity and order across the two searches. This tests the scoring shortcut independently of the scheduling differences. See the [decision checks](reproduction/README.md#checking-the-search-decisions).
 
 ## Use and verify
 

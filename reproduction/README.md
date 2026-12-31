@@ -50,6 +50,36 @@ A gap is the fraction of path length without an aligned match at that distance, 
 Across the eight runs, the [wgraph reader](region/reader64.py) imported and reread 15,915 pieces with 1,508,666 vertices, including repetitions. For import only, a temporary copy used the public CT locator so that the reader recognized the correct coordinate frame.
 
 [Full geometry](region/quality-base.json) | [Fast geometry](region/quality-limited.json) | [Full import](region/import-base.json) | [Fast import](region/import-limited.json)
+## Checking the search decisions
+
+A different seed schedule could obscure a change inside the scorer. In a separate instrumented run for each search, the original routine scored the same candidate tasks and used the same data window whenever the shortcut succeeded. The audit compared the retained values, then checked identities and order after distance suppression. **All 6,876,335 selected continuations matched** in the batches tested.
+
+| Search | Batches checked | Candidate tasks scored by the original | Retained for exact comparison | Selected in order | Ordinary batches |
+|:--|--:|--:|--:|--:|--:|
+| [Full](region/replay-base.json) | 438,306 | 14,324,642,478 | 231,684,396 | 3,459,630 | 27,496 |
+| [Fast](region/replay-limited.json) | 434,808 | 1,119,177,972 | 199,006,783 | 3,416,705 | 26,669 |
+
+The original scorer received 14,324,642,478 candidate tasks in the full-search batches checked. The shortcut sent 237,280,656 points to expensive direction and normal sampling, even counting shortcut attempts that fell back. That is at most 1.66% of the original point count for the checked batches. For capped search the corresponding upper bound is 18.02%. These counts describe the work inside the shortcut. They exclude earlier search steps and ordinary scoring, and are separate from the timing measurements.
+
+Ordinary batches used the original path. These [checks](region/REPLAY-PLAN.md) cover one trajectory per configuration and are separate from timing. The counts include repeated decisions along a path. They are neither independent samples nor distinct fibers.
+
+
+## Keeping the full search or switching settings
+
+Someone who wants a shorter run could switch to the upstream capped setting. How closely would that reproduce the paths from the original full search? We used the two full upstream runs as a common reference, then compared each alternative against both. This is an [additional analysis](region/SEARCH.md) of the same eight timed runs.
+
+| Comparison with original full | Gap at 1 voxel | Gap at 4 voxels | Range at 4 voxels | Gap at 8 voxels | Unmatched crossings at 8 voxels |
+|:--|--:|--:|--:|--:|--:|
+| Upstream full repeat | 7.304% | 0.490% | One pair | 0.415% | 1.262% |
+| Patched full | 10.364% | 0.592% | 0.474% to 0.722% | 0.493% | 1.777% |
+| Upstream capped | 16.440% | 1.577% | 1.521% to 1.627% | 1.336% | 2.452% |
+| Patched capped | 16.483% | 1.598% | 1.523% to 1.666% | 1.367% | 2.599% |
+
+Each alternative has four pairings from two runs of each build. Each run appears in multiple pairings. All four path gaps at four voxels for the patched full search were smaller than any of the four for switching to upstream capped search. The pooled crossing mismatch was lower too, with overlap between individual pairs. The capped option changes both the sampling window and lazy lookahead. [All comparisons](region/searches.json) and [calculation](region/searches.py).
+
+![Three projections of length without a four-voxel match to the original full search](region/disagreements.png)
+
+The maps average unmatched path length in both directions, with a common color scale. Matching is done in 3D. The brightness in the image is for display only.
 
 ## Smaller tests and earlier versions
 
