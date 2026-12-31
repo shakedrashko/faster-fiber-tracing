@@ -27,7 +27,9 @@ The tracer tests many possible continuations of each fiber. On its last lookahea
 
 In a [separate follow-up](reproduction/README.md#follow-up-on-the-fast-setting), the two fast-search builds ran concurrently on separate pairs of logical CPUs. The patch saved 27.5% and 33.3% after swapping the CPU assignments between pairs. These runs used a smaller cache and shared memory bandwidth.
 
-[Compare traces side by side in a central slice](reproduction/region/comparison.png)
+[Open the 3D comparison guide](viewer/README.md) · [Downloadable offline viewer](viewer/review.html) · [Central slice](reproduction/region/comparison.png)
+
+The viewer uses synchronized cameras for Paris 4 and all 12 smaller regions. Download the HTML file and open it locally. For Paris 4, compare two upstream runs to see the effect of parallel scheduling.
 
 ## Does it change the traces?
 
@@ -36,6 +38,12 @@ With one tracing worker, **all 96 output pages matched the corresponding upstrea
 With four workers, even repeated upstream commands can produce different paths. At a stricter tolerance of **one voxel**, the full-search gap was 10.364% across builds and 7.304% between upstream repeats. The [path comparisons](reproduction/README.md#comparing-the-paths) measure repeatability without ground-truth labels. The upstream wgraph importer read all 15,915 pieces across the eight timed commands, after a temporary update to the local CT locator.
 
 A separate test ran both scorers on the **same live search states**. All 6,876,335 selected continuations agreed in identity and order across the two searches. This tests the scoring shortcut independently of the scheduling differences. See the [decision checks](reproduction/README.md#checking-the-search-decisions).
+
+### Two examples where changing the search matters
+
+The two sites with the largest differences between the upstream full and capped searches are shown below. Each full-search patch result matches its full upstream output byte for byte. Orange highlights capped segments with at least one unmatched sample. Times are for the first timed run. [All sites, controls and measurement details](viewer/README.md)
+
+![Side-by-side XZ projections for PHercMANB and PHerc1667](viewer/examples.svg)
 
 ## Use and verify
 
