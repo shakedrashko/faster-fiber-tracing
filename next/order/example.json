@@ -1,0 +1,305 @@
+{
+ "driver": "75a4f3c530bbfc0b7177ebf5266804f131987214292142beb523195e23644912",
+ "reads": [
+  25,
+  25,
+  25,
+  25
+ ],
+ "rejected_unmodified_stream": true,
+ "report": {
+  "comparison": [
+   {
+    "cpu_seconds": 1.668298,
+    "different_counts": [],
+    "different_pages": [],
+    "seconds": 7.285858475001078,
+    "workers": 4
+   },
+   {
+    "cpu_seconds": 1.542048,
+    "different_counts": [],
+    "different_pages": [],
+    "seconds": 6.455386485999043,
+    "workers": 2
+   },
+   {
+    "cpu_seconds": 2.047508,
+    "different_counts": [],
+    "different_pages": [],
+    "seconds": 6.8564480540007935,
+    "workers": 4
+   }
+  ],
+  "launcher": "d39157257397045e2b345958e2f9cc171f7adf11213b0d0caee91f821dd94dd9",
+  "modules": {
+   "baseline": {
+    "fiber_trace": "6d7b147df9d97804a6013fba40752de231cb778bd30e5a28a7170ca27adba65c",
+    "volume": "583dffa8e62e016c4201969e3d4ec623b0d2ea995bc773483773af1c21f24eb3"
+   },
+   "ordered": {
+    "fiber_trace": "c78cc3cb5448217ef9c760c403151f297b667f0efc6a02afdc8e41c750cde4ac",
+    "volume": "583dffa8e62e016c4201969e3d4ec623b0d2ea995bc773483773af1c21f24eb3"
+   }
+  },
+  "runs": [
+   {
+    "build": "baseline",
+    "counts": {
+     "active_fiber_limit": 8,
+     "active_fibers": 0,
+     "busy_workers": 0,
+     "collision_checks": 95,
+     "complete": true,
+     "covered_seeds": 20,
+     "finished_pairs": 14,
+     "finished_tiles": 1,
+     "kept_base": 3727.983339333416,
+     "next_fiber_id": 8,
+     "open_tiles": 0,
+     "peak_active_fibers": 5,
+     "pieces": 8,
+     "queued_jobs": 0,
+     "reverse_checks": 27,
+     "reverse_converged": 0,
+     "reverse_failed": 0,
+     "reverse_history_only": 1,
+     "reverse_policy": {
+      "convergence_angle_degrees": 10.0,
+      "convergence_distance_base": 8.0,
+      "convergence_min_base": 1024.0,
+      "convergence_steps": 1,
+      "delay_steps": 4,
+      "enabled": true,
+      "interval_base": 512.0,
+      "normal_radius_base": 20.0,
+      "tangential_radius_base": 40.0,
+      "version": 1
+     },
+     "reverse_tail_checks": 11,
+     "reverse_travel_base": 4783.988612564941,
+     "seed_candidates": 34,
+     "started_pairs": 14,
+     "stop_presence_cutoff": 6,
+     "stop_trace_distance": 16,
+     "stop_width_cutoff": 6,
+     "total_tiles": 1,
+     "worker_tier_jobs": [
+      95,
+      43,
+      237,
+      0
+     ]
+    },
+    "cpu_seconds": 3.388617,
+    "finished_pairs": 14,
+    "kept_base": 3727.983339333416,
+    "pages": {
+     "167_128_156.msgpack.zst": "0fc2dffadd26cfef75330d636a802cc73fe753c5fe7c546a515ae57fccffdeca"
+    },
+    "parameters": "284aae88cdb2c69df2a652498bd31186f256a5d2e17f194ce48581a3b587c4d7",
+    "peak_active_fibers": 5,
+    "pieces": 8,
+    "policy": "neural-volume+width+reverse-v1",
+    "run_id": "9bf1d5483067f4c43dc12692f901e31af908bb21c15b984ca430fb27b4d9b41b",
+    "seconds": 8.512927163999848,
+    "seed_candidates": 34,
+    "wall_seconds": 2.904677177,
+    "workers": 1
+   },
+   {
+    "build": "ordered",
+    "counts": {
+     "active_fiber_limit": 8,
+     "active_fibers": 0,
+     "busy_workers": 0,
+     "collision_checks": 95,
+     "complete": true,
+     "covered_seeds": 20,
+     "finished_pairs": 14,
+     "finished_tiles": 1,
+     "kept_base": 3727.983339333416,
+     "next_fiber_id": 8,
+     "open_tiles": 0,
+     "peak_active_fibers": 5,
+     "pieces": 8,
+     "queued_jobs": 0,
+     "reverse_checks": 27,
+     "reverse_converged": 0,
+     "reverse_failed": 0,
+     "reverse_history_only": 1,
+     "reverse_policy": {
+      "convergence_angle_degrees": 10.0,
+      "convergence_distance_base": 8.0,
+      "convergence_min_base": 1024.0,
+      "convergence_steps": 1,
+      "delay_steps": 4,
+      "enabled": true,
+      "interval_base": 512.0,
+      "normal_radius_base": 20.0,
+      "tangential_radius_base": 40.0,
+      "version": 1
+     },
+     "reverse_tail_checks": 11,
+     "reverse_travel_base": 4783.988612564941,
+     "seed_candidates": 34,
+     "started_pairs": 14,
+     "stop_presence_cutoff": 6,
+     "stop_trace_distance": 16,
+     "stop_width_cutoff": 6,
+     "total_tiles": 1,
+     "worker_tier_jobs": [
+      95,
+      43,
+      237,
+      0
+     ]
+    },
+    "cpu_seconds": 1.668298,
+    "finished_pairs": 14,
+    "kept_base": 3727.983339333416,
+    "pages": {
+     "167_128_156.msgpack.zst": "0fc2dffadd26cfef75330d636a802cc73fe753c5fe7c546a515ae57fccffdeca"
+    },
+    "parameters": "7a4c3b2f5cf6216403dd646cf6b99cbe5e95db32dfb9c46bac612a7f7a14553d",
+    "peak_active_fibers": 5,
+    "pieces": 8,
+    "policy": "neural-volume+width+reverse-v1",
+    "run_id": "5c50b9a51527021a857105de3260ff46f79d4f99f8064585bb8b78b1fddfd514",
+    "seconds": 7.285858475001078,
+    "seed_candidates": 34,
+    "wall_seconds": 1.034923046,
+    "workers": 4
+   },
+   {
+    "build": "ordered",
+    "counts": {
+     "active_fiber_limit": 8,
+     "active_fibers": 0,
+     "busy_workers": 0,
+     "collision_checks": 95,
+     "complete": true,
+     "covered_seeds": 20,
+     "finished_pairs": 14,
+     "finished_tiles": 1,
+     "kept_base": 3727.983339333416,
+     "next_fiber_id": 8,
+     "open_tiles": 0,
+     "peak_active_fibers": 5,
+     "pieces": 8,
+     "queued_jobs": 0,
+     "reverse_checks": 27,
+     "reverse_converged": 0,
+     "reverse_failed": 0,
+     "reverse_history_only": 1,
+     "reverse_policy": {
+      "convergence_angle_degrees": 10.0,
+      "convergence_distance_base": 8.0,
+      "convergence_min_base": 1024.0,
+      "convergence_steps": 1,
+      "delay_steps": 4,
+      "enabled": true,
+      "interval_base": 512.0,
+      "normal_radius_base": 20.0,
+      "tangential_radius_base": 40.0,
+      "version": 1
+     },
+     "reverse_tail_checks": 11,
+     "reverse_travel_base": 4783.988612564941,
+     "seed_candidates": 34,
+     "started_pairs": 14,
+     "stop_presence_cutoff": 6,
+     "stop_trace_distance": 16,
+     "stop_width_cutoff": 6,
+     "total_tiles": 1,
+     "worker_tier_jobs": [
+      95,
+      43,
+      237,
+      0
+     ]
+    },
+    "cpu_seconds": 1.542048,
+    "finished_pairs": 14,
+    "kept_base": 3727.983339333416,
+    "pages": {
+     "167_128_156.msgpack.zst": "0fc2dffadd26cfef75330d636a802cc73fe753c5fe7c546a515ae57fccffdeca"
+    },
+    "parameters": "ea7e6b86e940e08846c99fe65c5001763bc472ce9d21f30201d680af7c0ab53c",
+    "peak_active_fibers": 5,
+    "pieces": 8,
+    "policy": "neural-volume+width+reverse-v1",
+    "run_id": "5c50b9a51527021a857105de3260ff46f79d4f99f8064585bb8b78b1fddfd514",
+    "seconds": 6.455386485999043,
+    "seed_candidates": 34,
+    "wall_seconds": 0.919974945,
+    "workers": 2
+   },
+   {
+    "build": "ordered",
+    "counts": {
+     "active_fiber_limit": 8,
+     "active_fibers": 0,
+     "busy_workers": 0,
+     "collision_checks": 95,
+     "complete": true,
+     "covered_seeds": 20,
+     "finished_pairs": 14,
+     "finished_tiles": 1,
+     "kept_base": 3727.983339333416,
+     "next_fiber_id": 8,
+     "open_tiles": 0,
+     "peak_active_fibers": 5,
+     "pieces": 8,
+     "queued_jobs": 0,
+     "reverse_checks": 27,
+     "reverse_converged": 0,
+     "reverse_failed": 0,
+     "reverse_history_only": 1,
+     "reverse_policy": {
+      "convergence_angle_degrees": 10.0,
+      "convergence_distance_base": 8.0,
+      "convergence_min_base": 1024.0,
+      "convergence_steps": 1,
+      "delay_steps": 4,
+      "enabled": true,
+      "interval_base": 512.0,
+      "normal_radius_base": 20.0,
+      "tangential_radius_base": 40.0,
+      "version": 1
+     },
+     "reverse_tail_checks": 11,
+     "reverse_travel_base": 4783.988612564941,
+     "seed_candidates": 34,
+     "started_pairs": 14,
+     "stop_presence_cutoff": 6,
+     "stop_trace_distance": 16,
+     "stop_width_cutoff": 6,
+     "total_tiles": 1,
+     "worker_tier_jobs": [
+      95,
+      43,
+      237,
+      0
+     ]
+    },
+    "cpu_seconds": 2.047508,
+    "finished_pairs": 14,
+    "kept_base": 3727.983339333416,
+    "pages": {
+     "167_128_156.msgpack.zst": "0fc2dffadd26cfef75330d636a802cc73fe753c5fe7c546a515ae57fccffdeca"
+    },
+    "parameters": "7a4c3b2f5cf6216403dd646cf6b99cbe5e95db32dfb9c46bac612a7f7a14553d",
+    "peak_active_fibers": 5,
+    "pieces": 8,
+    "policy": "neural-volume+width+reverse-v1",
+    "run_id": "5c50b9a51527021a857105de3260ff46f79d4f99f8064585bb8b78b1fddfd514",
+    "seconds": 6.8564480540007935,
+    "seed_candidates": 34,
+    "wall_seconds": 1.125459525,
+    "workers": 4
+   }
+  ],
+  "source": "e4758996900b6cc7d4bce191e996e9d867ac9f0339d100b6b6465c022b852658"
+ }
+}

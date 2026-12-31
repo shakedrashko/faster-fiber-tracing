@@ -4,9 +4,15 @@ The [updated C++ patch](search.patch) cut mean command time from **10m 40s to 2m
 
 [Try it on 25 MB](REPLAY.md) · [How the search works](METHOD.md) · [Check the numbers](check.py) · [Compare your own traces](REPLAY.md#compare-your-own-runs)
 
+**Need the exact one-worker output?** An [optional scheduling change](order/README.md) reproduced every one of the 64 upstream tile files with two and four tracing workers. With the cap, the one-worker upstream command took 33m 33s. The updated search took 13m 19s with one worker. Ordered runs with four workers averaged 5m 21s. The faster 2m 30s result above uses ordinary parallel scheduling and can produce different paths on repeats.
+
 The fast search tries many directions from each point but only extends the best 32 first steps. The update identifies which first steps can still qualify before paying for a full direction and sheet-normal estimate. It also recognizes when nearby candidates cannot displace earlier winners. Both shortcuts keep ties in play.
 
 This is a follow-up to the [original December patch](../reproduction/capped/with-tests.patch). Use **one** patch on [unmodified villa at 521da2e0](https://github.com/ScrollPrize/villa/tree/521da2e0150349d3cbff46c549b5cec9ed479a37). The updated patch includes the earlier changes. In the records below, U is unmodified upstream, D is the initial December patch and E is the update.
+
+![Two upstream runs and the updated search in a central XZ slab of Paris 4](capped.svg)
+
+The center and right panels show the second timing pair. Orange marks segments with at least one sample lacking a match in the left run. The display is a projection of a central slab. Matching uses 3D coordinates and the entire opposite run. [Recreate this view](REPLAY.md#recreate-the-figure).
 
 ## How much time did it save?
 
@@ -38,6 +44,8 @@ At all three tolerances the between-build gap fell between the two repeat gaps. 
 **At annotated starts.** In a [separate directed test](controls/README.md), E reproduced the upstream traces and step records at 32 starts in each search. Both settings reached the same 21 of 32 marked targets within 16 base voxels. This test checks replication and also exposes existing misses. It does not measure legibility.
 
 ## What does this add to the first patch?
+
+On the same 64 tiles of Paris 4, [full search](second_full.json) took **7m 09s with D and 5m 47s with E** on average, saving an additional 19.1%. Each used four tracing workers. The individual command times were 311.31 s (E), 415.84 s (D), 442.84 s (D) and 383.51 s (E). CPU seconds per millimeter fell from 0.477 to 0.385. The gap at four voxels was 0.587% between builds, 0.567% for D alone and 0.653% for E alone. The importer read all 8,055 pieces and 758,579 points.
 
 On 12 smaller sites in six other scrolls we timed both D and E with one tracing worker. Each row sums the two-run mean for each site. Every run matched the corresponding upstream pages and nontiming counters. One site had no retained paths.
 

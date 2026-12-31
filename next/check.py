@@ -114,7 +114,13 @@ def main():
     binary = small(extras)
     print('Directed controls', report())
     large('first_fast.json', 'limited', 'EUUE', source, binary, modules['patched'])
+    large('second_full.json', 'base', 'EDDE', source, binary, modules['patched'])
     large('audit_fast.json', 'limited', 'A', extras['replay']['output'], extras['replay']['binary'], audit)
+    from order import verify_order as schedule
+    records = HERE / 'order'
+    builds = schedule.region(read(records / 'policy8.json'), ['U1', 'E1', 'O4', 'O2', 'O4', 'N1'], 'limited', 8)
+    schedule.check_example(builds)
+    schedule.region(read(records / 'policy64.json'), ['U1', 'E1', 'O4', 'O2', 'O4'], 'limited', 64)
     print(len(inventory), 'file digests matched. Changed pages, counters, seeds, point totals and lengths rejected.')
 
 

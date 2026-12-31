@@ -27,6 +27,17 @@ The second command requires NumPy, SciPy, numcodecs and msgpack. It checks the f
 
 For byte equality, choose one tracing worker, one seeding worker, identical capacity and configuration and pass `--require-equal` to the first command. With several workers, seed order can change, so compare the cross-build gap with both repeat gaps.
 
+## Recreate the figure
+
+With the recorded, SHA-checked pages available locally under `job-00` through `job-03`, run the following command. The page files should be directly inside each job folder. This script verifies the file hashes against the measured runs. Use `paths.py` for a new experiment.
+
+```bash
+python -B next/figure.py --record next/first_fast.json \
+  --pages "$RECORDED_PAGES" --out "$NEW_SVG"
+```
+
+The center is the midpoint of the travel box. The slab is 1,024 by 1,024 base voxels in XZ and 160 voxels deep in Y. The left image shows job 1, the fixed reference for both comparisons. The center and right images show jobs 2 and 3. A segment is orange if any of its samples lacks an aligned match within four base voxels in job 1. The marks are one-way comparisons on a crop. The tables measure length in both directions across whole runs.
+
 ## Audit the pruning decisions
 
 Only in a **third** checkout already patched with `search.patch`, apply [replay-after.patch](replay-after.patch) and rebuild the native tracer. This is a slow diagnostic. The pinned upstream scoring body uses the same dense field as the optimized branch. It reconstructs deferred groups and scores the complete batch to check retained values, original task indices, selected order and the failure reason when no point survives. A mismatch aborts the run. The counters cover the cases where the shortcut returned a result. This does not independently verify how the sampler loads the window or how workers choose the next seed.
@@ -43,7 +54,7 @@ On the [example](demo_a.json), this checked 11,630 selected parents, 2,824 final
 
 ## Reuse the experiment fixtures
 
-The [large-region instructions](../reproduction/region/REPLAY.md) give the exact 64-tile input, including all extensions used in the original full experiment. The new capped trial used that same 6,032-object cache. Each new large record also lists any additional objects under `more_blocks`, relative to the same two roots. Match every listed size and digest before comparing. Both the prediction and CT readers logged the keys they opened in the recorded tests. Treat any missing input as a failed attempt. The quick command above does not add native read logging to your build.
+The [large-region instructions](../reproduction/region/REPLAY.md) give the exact 64-tile input, including all extensions used in the original full experiment. The first capped trial used that same 6,032-object cache. An initial full trial tried to read two prediction keys outside that cache. We discarded the timing, fetched 67 nearby objects including both keys, and started the full comparison again. Each new large record also lists any additional objects under `more_blocks`, relative to the same two roots. Match every listed size and digest before comparing. Both the prediction and CT readers logged the keys they opened in the recorded tests. Treat any missing input as a failed attempt. The quick command above does not add native read logging to your build.
 
 To replicate the published order using the quick command, pass the new build as `--reference` and the comparison build as `--patched`. This gives new, comparison, comparison, new. The quick report will then label the builds in reverse and its ratio will be inverted. For a comparison in the conventional direction, keep the example command as written. The records here always report comparison time divided by new time.
 
