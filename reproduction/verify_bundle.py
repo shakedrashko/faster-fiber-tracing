@@ -82,11 +82,13 @@ def main():
     for mode in ('limited','base'):
         seven.launch('region/run_region.py','check',mode)
         seven.launch('region/report.py','check',mode)
-    print('Verified the recorded 64-tile results.')
-    for mode in ('limited','base'):
         seven.launch('region/shadow.py','check',mode)
+    seven.launch('region/overlap.py','check')
     seven.launch('region/searches.py','check')
-    print('Verified both decision replays and the between-search comparisons.')
+    seven.launch('region/controls.py')
+    seven.launch('capped/full.py','check','sources','sources/reports/transfer-6bee5412c136-640b9cef7c-measure.json')
+    print('Verified the integrated full search across the six other scrolls.')
+    print('Verified the recorded 64-tile results and both same-state checks.')
     corrupted()
     print('Checked the saved records and their arithmetic. Use a new launch to test new traces.')
 if __name__=='__main__':

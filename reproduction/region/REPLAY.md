@@ -69,8 +69,25 @@ done
 
 The saved records can be checked without compiling using the two `check` commands from the extracted package. They report the counter totals and verify the recorded build and input identities. Rerunning the comparison of the individual decisions requires both native builds.
 
+## Follow-up on shared-host timing
+
+The [follow-up protocol](OVERLAP.md) is restricted to the public fast search. Use the same data and builds with at least four available Linux CPUs and run `python -B region/overlap.py run` after copying `overlap.py` and `OVERLAP.md` into the lab's region folder. The two commands run concurrently with separate output directories, two different pairs of logical CPUs and a smaller cache per command. Both run with four worker threads. Each physical core may be shared by multiple logical CPUs. The second pair swaps affinity and command order. Check the recorded comparison with `python -B region/overlap.py check`. Interpret this result separately from the original sequential commands.
+
 ## Does changing the search preserve the full-search paths?
 
 The [additional comparison](SEARCH.md) uses the two original full runs as a common point of reference. All eight commands required for it have already run by the end of the main timing experiment. Copy `searches.py` and `SEARCH.md` into the lab's region directory after producing both quality reports. Run `python -B region/searches.py run` to compute the extra path comparisons. In the extracted package use `python -B region/searches.py check` to verify the saved aggregates. The two configurations differ in both lazy lookahead and sampling window. No effect is attributed to either option in isolation.
 
 To regenerate the images from those traces, copy `figure.py` and `disagreements.py` to the lab's region directory with `block/plot.py` in the lab's block directory. Install Pillow and a font listed in `block/plot.py`, for example DejaVu Sans. From the lab root, run `python -B region/figure.py` and `python -B region/disagreements.py`. The latter rechecks the directional distance totals for all displayed pairs before drawing their XY projections. The orange layer uses length-weighted samples, a common Gaussian display kernel and a shared intensity scale. The fractions are computed on the original 3D paths before projection or smoothing.
+
+## Full search with the same integrated patch on the six other scrolls
+
+Start from the [six-scroll capped experiment](../capped/REPLAY.md) through the creation of `capped/results.json`. It creates the two native binaries that this [follow-up](../capped/FULL.md) reuses. From that lab, copy `full.py` and `FULL.md` from the package's capped folder to the lab's capped folder, then run the following commands using Bash.
+
+```bash
+cd "$LAB"
+PRIOR="$PACKAGE/sources/reports/transfer-6bee5412c136-640b9cef7c-measure.json"
+python -B -u capped/full.py run sources "$PRIOR"
+python -B capped/full.py check sources "$PRIOR"
+```
+
+From the package root, verify the saved report offline with `python -B capped/full.py check sources sources/reports/transfer-6bee5412c136-640b9cef7c-measure.json`. Exact checks against the earlier reference signatures may detect compiler or library differences. Investigate such changes before interpreting new times.

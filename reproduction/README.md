@@ -63,6 +63,9 @@ The original scorer received 14,324,642,478 candidate tasks in the full-search b
 
 Ordinary batches used the original path. These [checks](region/REPLAY-PLAN.md) cover one trajectory per configuration and are separate from timing. The counts include repeated decisions along a path. They are neither independent samples nor distinct fibers.
 
+## Follow-up on the fast setting
+
+One initial pair reversed direction. In a [separate test](region/OVERLAP.md) the two builds ran at the same time, each confined to two different logical CPUs, with a smaller cache of 512 MiB per command and four tracing workers each. The second pair swapped CPU assignments and starting order. The patch changed elapsed time by -27.5% and -33.3% relative to the corresponding upstream runs. The patch finished first on both CPU allocations. See [all runs](region/overlap.json). Both commands shared memory bandwidth. This measures behavior under contention, and cannot explain the earlier variation. These times are excluded from the original comparison.
 
 ## Keeping the full search or switching settings
 
@@ -80,6 +83,24 @@ Each alternative has four pairings from two runs of each build. Each run appears
 ![Three projections of length without a four-voxel match to the original full search](region/disagreements.png)
 
 The maps average unmatched path length in both directions, with a common color scale. Matching is done in 3D. The brightness in the image is for display only.
+
+## One patch on six other scrolls
+
+These are separate **single-worker native tests** with two known sites per scroll. For each search we used the same integrated patch against its own upstream setting. Both studies used the same binaries. Each method ran twice per site in opposite orders after separate input audits. The entries sum the two site means for each scan. Each group of three columns compares its own pair of builds.
+
+| Scroll | Full upstream s | Full patched s | Full ratio | Capped upstream s | Capped patched s | Capped ratio |
+|:--|--:|--:|--:|--:|--:|--:|
+| PHerc0139 | 74.447 | 11.475 | 6.49x | 7.812 | 5.209 | 1.50x |
+| PHerc0332 | 41.592 | 5.666 | 7.34x | 3.857 | 2.305 | 1.67x |
+| PHerc0814 | 42.653 | 5.358 | 7.96x | 6.009 | 3.656 | 1.64x |
+| PHerc1451 | 56.026 | 7.061 | 7.94x | 6.862 | 4.108 | 1.67x |
+| PHerc1667 | 28.442 | 5.483 | 5.19x | 3.958 | 2.455 | 1.61x |
+| PHercMANB | 15.572 | 2.205 | 7.06x | 2.656 | 1.754 | 1.51x |
+| Total | 258.732 | 37.247 | 6.95x | 31.153 | 19.488 | 1.60x |
+
+For each search the integrated patch matched all 96 upstream pages including empty pages. Switching from the upstream full search to its capped setting changed 36 of the 96 page hashes. That comparison identifies a change in output, without attributing it to either parameter individually. The full test covered 110 retained pieces and 6,558 vertices per pass. The two full-search order ratios were 7.04x and 6.85x. Native CPU time in full search fell by 84.7% overall.
+
+[Full protocol](capped/FULL.md) | [Full results](capped/full.json) | [Capped protocol](capped/PLAN.md) | [Capped results](capped/results.json) | [Rerun](region/REPLAY.md)
 
 ## Smaller tests and earlier versions
 

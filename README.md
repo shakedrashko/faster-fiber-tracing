@@ -25,11 +25,13 @@ The tracer tests many possible continuations of each fiber. On its last lookahea
 
 **Full search** ran faster with the patch in both orders (8.39x and 9.08x). **Fast search** saved 42.8% in one pair and took 5.8% longer in the other. These are complete command times on a shared machine with local inputs. The Linux monotonic clock excluded a host sleep interval during the first full upstream run. See [individual times and CPU use](reproduction/README.md#elapsed-and-cpu-time).
 
+In a [separate follow-up](reproduction/README.md#follow-up-on-the-fast-setting), the two fast-search builds ran concurrently on separate pairs of logical CPUs. The patch saved 27.5% and 33.3% after swapping the CPU assignments between pairs. These runs used a smaller cache and shared memory bandwidth.
+
 [Compare traces side by side in a central slice](reproduction/region/comparison.png)
 
 ## Does it change the traces?
 
-With one tracing worker, **all 96 output pages matched byte for byte with the existing capped search** across 12 smaller sites in PHerc0139, PHerc0332, PHerc0814, PHerc1451, PHerc1667 and PHercMANB. The sum of mean native tracing times fell by 37.4% in this comparison. One site had no retained fibers. A separate single-worker test in Paris 4 produced the same page in all four runs.
+With one tracing worker, **all 96 output pages matched the corresponding upstream pages byte for byte in each search** across 12 smaller sites in PHerc0139, PHerc0332, PHerc0814, PHerc1451, PHerc1667 and PHercMANB. Across these sites, the [sum of mean native tracing times](reproduction/README.md#one-patch-on-six-other-scrolls) fell from 258.73 to 37.25 seconds for full search (6.95x) and from 31.15 to 19.49 seconds for capped search (37.4% less time). One site had no retained fibers. A separate single-worker test in Paris 4 produced the same page in all four runs.
 
 With four workers, even repeated upstream commands can produce different paths. At a stricter tolerance of **one voxel**, the full-search gap was 10.364% across builds and 7.304% between upstream repeats. The [path comparisons](reproduction/README.md#comparing-the-paths) measure repeatability without ground-truth labels. The upstream wgraph importer read all 15,915 pieces across the eight timed commands, after a temporary update to the local CT locator.
 
