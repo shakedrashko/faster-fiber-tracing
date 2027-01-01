@@ -6,6 +6,8 @@ The [updated C++ patch](search.patch) cut mean command time from **10m 40s to 2m
 
 **Need the exact one-worker output?** An [optional scheduling change](order/README.md) reproduced every one of the 64 upstream tile files with two and four tracing workers. With the cap, the one-worker upstream command took 33m 33s. The updated search took 13m 19s with one worker. Ordered runs with four workers averaged 5m 21s. The faster 2m 30s result above uses ordinary parallel scheduling and can produce different paths on repeats.
 
+[Inspect 139 pieces on six scans](order/README.md#inspect-the-paths-on-ct) · [Test one build against a saved upstream run](order/README.md#replay-one-site-with-one-build)
+
 The fast search tries many directions from each point but only extends the best 32 first steps. The update identifies which first steps can still qualify before paying for a full direction and sheet-normal estimate. It also recognizes when nearby candidates cannot displace earlier winners. Both shortcuts keep ties in play.
 
 This is a follow-up to the [original December patch](../reproduction/capped/with-tests.patch). Use **one** patch on [unmodified villa at 521da2e0](https://github.com/ScrollPrize/villa/tree/521da2e0150349d3cbff46c549b5cec9ed479a37). The updated patch includes the earlier changes. In the records below, U is unmodified upstream, D is the initial December patch and E is the update.

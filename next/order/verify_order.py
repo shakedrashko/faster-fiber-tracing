@@ -122,12 +122,37 @@ def region(doc, order, mode, size):
     return builds
 
 
-def portable(doc, mode):
+def portable(doc, mode, supplement):
     builds = setup(doc)
     path = ARCHIVE / 'sources/inputs-scan1.json'
     assert doc['inputs'] == sha(path) and doc['mode'] == mode
     scans = read(path)['scrolls']
-    assert len(doc['rows']) == 3 * len(scans) == 18
+    assert doc['extended'] == sha(ORDER / supplement)
+    extension = read(ORDER / supplement)
+    assert set(scans) == set(extension)
+    for name, extra in extension.items():
+        item = scans[name]
+        c = item['sites']['low']['center_xyz'][::-1]
+        for key, spec in extra.items():
+            prefix, *parts = key.split('/')
+            assert (key.startswith('original/sd2/2/0/') and len(parts) == 6) or (
+                key.startswith('ct.zarr/2/') and len(parts) == 4)
+            assert all(k.isdigit() for k in parts[-3:])
+            side = 256 if prefix == 'original' else 512
+            assert all(abs((int(z) + .5) * side - x) < 4096 for z, x in zip(parts[-3:], c))
+            assert key not in item['files'] and spec['status'] == 200
+            assert rr.m.hs(spec['sha256']) and 0 < spec['bytes'] <= 2**21
+        item['files'].update(extra)
+    if 'recovery' in doc:
+        retry = doc['recovery']
+        assert rr.m.hs(retry['original']) and rr.m.hs(retry['original_extension'])
+        assert all(rr.m.hs(v) for v in retry['reruns'].values())
+        retried = set(retry['reruns'])
+        assert retried == set(retry['excluded']) == set(scans) - set(retry['retained'])
+        assert all(retry['excluded'][k]['missing'] for k in retried)
+        assert set(doc['omitted']) <= retried
+    assert set(doc['omitted']) <= set(scans) and len(scans) == 6
+    assert len(doc['rows']) == 3 * (6 - len(doc['omitted'])) > 0
     for j, (name, item) in enumerate(sorted(scans.items())):
         c = item['sites']['low']['center_xyz']
         cfg = rr.m.frame(4, mode)
@@ -136,8 +161,64 @@ def portable(doc, mode):
         cfg['keys_xyz'] = [list(k) for k in product(*(range(x // 256 - 1, x // 256 + 1) for x in c))]
         cfg['stream']['box_base_xyz'] = [[x + v for x in c] for v in (-256, 256)]
         order = list(permutations(('U1', 'E1', 'O4')))[j if mode == 'limited' else 5 - j]
-        rows = doc['rows'][j * 3:j * 3 + 3]
+        if name in doc['omitted']:
+            skipped = doc['omitted'][name]
+            assert skipped['part'] == 'job-%02d' % (3 * j + order.index(skipped['version']))
+            assert skipped['missing'] and not any(r['site'] == name for r in doc['rows'])
+            print(mode, name, 'omitted for', len(skipped['missing']), 'unverified keys')
+            continue
+        rows = [r for r in doc['rows'] if r['site'] == name]
         assert all(r['site'] == name and r['part'] == 'job-%02d' % (3 * j + i) for i, r in enumerate(rows))
         compare(rows, order, cfg, item['files'], builds)
         print(mode, name, '8 matching pages', rows[0]['pieces'], 'pieces')
     print('Total pieces per build', sum(r['pieces'] for r in doc['rows'][::3]))
+
+
+def check_sections(record):
+    from base64 import b64decode
+    from struct import unpack
+    import zlib
+
+    def png(data, size, kind):
+        assert data[:8] == b'\x89PNG\r\n\x1a\n'
+        pos = 8
+        names, parts = [], []
+        while pos < len(data):
+            length, = unpack('>I', data[pos:pos + 4])
+            item = data[pos + 4:pos + 8 + length]
+            crc, = unpack('>I', data[pos + 8 + length:pos + 12 + length])
+            pos += 12 + length
+            assert zlib.crc32(item) == crc
+            names.append(item[:4])
+            if item[:4] == b'IHDR':
+                assert unpack('>IIBBBBB', item[4:]) == (*size, 8, kind, 0, 0, 0)
+            if item[:4] == b'IDAT':
+                parts.append(item[4:])
+            if item[:4] == b'IEND':
+                assert len(item) == 4
+        assert names == [b'IHDR'] + [b'IDAT'] * len(parts) + [b'IEND']
+        assert len(zlib.decompress(b''.join(parts))) == size[1] * (1 + size[0] * (3 if kind else 1))
+
+    png((ORDER / 'sections.png').read_bytes(), (1092, 1226), 2)
+    html = (ORDER / 'explore.html').read_text(encoding='utf-8')
+    before, after = (ORDER / 'explore.tpl').read_text(encoding='utf-8').split('_SECTIONS_')
+    assert html.startswith(before) and html.endswith(after)
+    payload = html[len(before):-len(after)]
+    assert '<' not in payload
+    import json
+    data = json.loads(payload)
+    ref = {r['site']: r for r in record['rows'] if r['build'] == 'U1'}
+    assert set(data) == set(ref) and len(ref) == 6
+    for key, cases in data.items():
+        row = ref[key]
+        assert len(cases) == row['pieces']
+        assert sum(q['points'] for q in cases) == row['points']
+        lo, hi = row['effective']['stream']['box_base_xyz']
+        for q in cases:
+            assert set(q) == {'xyz', 'lines', 'png', 'points'} and q['points'] >= 48
+            png(b64decode(q['png'], validate=True), (209, 81), 0)
+            assert len(q['xyz']) == 3 and all(a <= v <= b for v, a, b in zip(q['xyz'], lo, hi))
+            assert 0 < len(q['lines']) < q['points']
+            assert all(len(p) == 4 and all(math.isfinite(x) for x in p) for p in q['lines'])
+            assert any([208., 80.] in (p[:2], p[2:]) for p in q['lines'])
+    print('Checked CT thumbnails and projected lines for', sum(map(len, data.values())), 'pieces')

@@ -168,6 +168,8 @@ def main():
     schedule.check_example(builds)
     schedule.region(read(records / 'policy64.json'), ['U1', 'E1', 'O4', 'O2', 'O4'], 'limited', 64)
     schedule.region(read(records / 'policyfull.json'), ['E1', 'O4', 'O2', 'O4'], 'base', 64)
+    schedule.portable(read(records / 'six_cap.json'), 'limited', 'outer.json')
+    schedule.check_sections(read(records / 'six_cap.json'))
     print(len(inventory), 'file digests matched. Changed pages, counters, seeds, point totals and lengths rejected.')
 
 

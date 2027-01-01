@@ -22,7 +22,13 @@ In [two diagnostic runs](next/README.md#did-it-select-the-same-fibers), the upda
 
 For an exact replay of single-worker output, the [optional ordered mode](next/order/README.md) matched **all 64 compressed tile files** with two and four tracing workers in the capped test. The four-worker replay averaged 5m 21s. In a [full-search test](next/order/README.md#can-i-reproduce-full-search-too), the ordered output matched all 64 tiles from the updated single-worker build.
 
-On [12 smaller sites across six other scrolls](next/README.md#does-the-speedup-carry-over-to-other-scrolls), the update matched all output tiles in one-worker comparisons. Summed native tracing times fell by 88.7% in full search and 58.7% in capped search.
+**[Inspect all 139 pieces on CT](next/order/README.md#inspect-the-paths-on-ct)** · [Replay a region with one build](next/order/README.md#replay-one-site-with-one-build)
+
+In a [separate six-scroll test](next/order/README.md#does-ordered-tracing-match-upstream-on-six-other-scrolls), ordered tracing with four workers reproduced all 48 capped tiles from the one-worker upstream search. The same CT section appears twice in each row, with the shared path on the right. We chose the piece whose middle sample was closest to the center of each region. These images show where the paths run. They cannot establish whether a fiber stays on the correct sheet.
+
+![Capped traces from six real scans, shown on oblique sections through the paths](next/order/sections.png)
+
+On [12 smaller sites across the same six scrolls](next/README.md#does-the-speedup-carry-over-to-other-scrolls), the update matched all output tiles in one-worker comparisons. Summed native tracing times fell by 88.7% in full search and 58.7% in capped search.
 
 ![Measured native times and verified path examples at all twelve test sites](next/sites.svg)
 
