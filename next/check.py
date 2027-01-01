@@ -125,10 +125,21 @@ def main():
                 times = {r['build']: r['times']['wall_seconds'] for r in pairs if r['cycle'] == cycle}
                 counts += times['E'] < times['U']
         print(counts, 'of 24 pairs faster')
+        scans = sorted({s.rsplit('-', 1)[0] for s in control['sites']})
+        assert len(scans) == 6
+        savings = []
+        for omit in scans:
+            rows = [r for r in control['rows'] if r['method'] == mode and r['site'].rsplit('-', 1)[0] != omit]
+            assert len(rows) == 40
+            u, e = [sum(r['times']['wall_seconds'] for r in rows if r['build'] == b) for b in ('U', 'E')]
+            savings.append(1 - e / u)
+        print('Omit one scroll at a time', f'{min(savings):.1%}', 'to', f'{max(savings):.1%}')
     large('first_fast.json', 'limited', 'EUUE', source, binary, modules['patched'])
     large('second_full.json', 'base', 'EDDE', source, binary, modules['patched'])
     large('swap_cap.json', 'limited', 'EDDE', source, binary, modules['patched'], together=True)
-    large('audit_fast.json', 'limited', 'A', extras['replay']['output'], extras['replay']['binary'], audit)
+    limited = large('audit_fast.json', 'limited', 'A', extras['replay']['output'], extras['replay']['binary'], audit)
+    full = large('audit_full.json', 'base', 'A', extras['replay']['output'], extras['replay']['binary'], audit)
+    print('Verified continuations', limited['replay']['winners'] + full['replay']['winners'])
     from order import verify_order as schedule
     records = HERE / 'order'
     builds = schedule.region(read(records / 'policy8.json'), ['U1', 'E1', 'O4', 'O2', 'O4', 'N1'], 'limited', 8)

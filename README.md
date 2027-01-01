@@ -1,10 +1,30 @@
 # Faster CPU fiber tracing for Volume Cartographer
 
-**[Updated search and tests](next/README.md)** · On 64 adjacent tiles of PHercParis4, the search with a 32-parent cap averaged **10m 40s upstream and 2m 30s with the update** in a separate four-run comparison. [Use the cumulative patch](next/search.patch) on a fresh checkout. [Reproduce the comparison](next/REPLAY.md).
+Volume Cartographer follows papyrus fibers to help reconstruct the windings of a scroll. This C++ patch skips expensive direction estimates when a cheaper test can already rule out a candidate. Researchers can keep their search settings, input predictions, Python launcher and output format.
+
+**[Try the updated patch on 25 MB](next/REPLAY.md)** · [C++ patch](next/search.patch) · [How it works](next/METHOD.md) · [Measurements](next/README.md) · [Compare your own runs](next/REPLAY.md#compare-your-own-runs)
+
+## Which search do you use?
+
+On a 4.92 mm cube of PHercParis4, we timed the entire tracing command with 64 adjacent tiles, 78,680 candidate seeds and four tracing workers. Each row below comes from a separate comparison with two runs per build. The updated patch includes the original December changes. Apply it once to a fresh [villa checkout](https://github.com/ScrollPrize/villa/tree/521da2e0150349d3cbff46c549b5cec9ed479a37).
+
+| Search | Builds compared | Mean command time | Time saved |
+|:--|:--|:--|--:|
+| [Full](reproduction/region/base.json) | Upstream to original patch | 72m 50s to 8m 21s | 88.5% |
+| [Full](next/second_full.json) | Original patch to update | 7m 09s to 5m 47s | 19.1% |
+| [Capped at 32 parents](next/first_fast.json) | Upstream to update | 10m 40s to 2m 30s | 76.6% |
+
+Timings varied with host load. Read each row independently. The full-search experiments do not give a direct upstream-to-update timing on this cube. The tests below include a direct comparison on six other scans.
+
+## Does it choose the same paths?
+
+In [two diagnostic runs](next/README.md#did-it-select-the-same-fibers), the updated selection agreed with the upstream scorer on 6,917,530 continuations at the same search states. Parallel runs can still start different fibers because workers can claim a location in different orders.
 
 For an exact replay of single-worker output, the [optional ordered mode](next/order/README.md) matched **all 64 compressed tile files** with two and four tracing workers in the capped test. The four-worker replay averaged 5m 21s.
 
 On [12 smaller sites across six other scrolls](next/README.md#does-the-speedup-carry-over-to-other-scrolls), the update matched all output tiles in one-worker comparisons. Summed native tracing times fell by 88.7% in full search and 58.7% in capped search.
+
+![Measured native times and verified path examples at all twelve test sites](next/sites.svg)
 
 ## Results with the original December patch
 
@@ -62,8 +82,10 @@ With Python 3.11 or newer, check the standalone selection rule and the archived 
 ```bash
 python -B selection.py
 python -B reproduction/verify_bundle.py
+python -B next/bounds.py
+python -B next/check.py
 ```
 
-The second command checks the file inventory, recomputes summaries and exercises negative controls. Fresh traces require native builds and data. See the [64-tile replay](reproduction/region/REPLAY.md) for the exact inputs, commands and checks.
+The second command checks the original archive. The last two check the updated search bounds, recompute the new comparisons and exercise negative controls. Fresh traces require native builds and data. See the [64-tile replay](reproduction/region/REPLAY.md) for the exact inputs, commands and checks.
 
 **Credits.** Shaked Rashkovits used OpenAI Codex extensively for design, implementation, experiments, analysis and writing. The original contributions are [MIT licensed](LICENSE). Volume Cartographer remains under GPL v3 or later. The scans and predictions come from the Vesuvius Challenge. See [data attribution and licenses](NOTICE.md).

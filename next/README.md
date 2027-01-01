@@ -29,7 +29,14 @@ The ratio of the means was 4.27x, or **76.6% less elapsed time**. CPU time per m
 
 ## Did it select the same fibers?
 
-**At the same search state.** A separate [instrumented run](audit_fast.json) compared the shortcut with the upstream scoring body on the same dense field. Across the batches using the shortcut, 14,674,119 selected first-step parents, 3,446,174 final continuations and 51,511 terminal decisions matched. Selection checks include the original index and ordering. These counts include many dependent steps within the same paths.
+**At the same search state.** Two instrumented runs compared the shortcut with the upstream scorer on the same dense field. All **6,917,530 selected continuations** matched in identity and order in the batches using the shortcut. At a stop we checked the failure reason. The full search has no intermediate cap.
+
+| Replay on 64 tiles | First-step selections under the cap | Final continuations | Stop decisions |
+|:--|--:|--:|--:|
+| [Full](audit_full.json) | Not applicable | 3,471,356 | 24,348 |
+| [Capped](audit_fast.json) | 14,674,119 | 3,446,174 | 51,511 |
+
+These counts include many dependent steps within the same paths. The replay checks choices at a given state. Separate runs can reach different states.
 
 **In separate four-worker runs.** The order in which workers claim seeds and publish paths can vary. To measure that effect, compare each build with itself as well as with the other build. Values below are the fraction of path length lacking an aligned match within the stated distance. Smaller gaps mean closer agreement.
 
@@ -53,6 +60,8 @@ We [ran upstream and the update directly](control.json) at 12 sites on six other
 | Capped | 70.99 s | 29.34 s | 58.7% | 24 of 24 |
 
 Times sum the mean native tracing time at each site. E was faster on average at every site in both settings. The only slower pair was on the empty site. On the 11 nonempty sites, full-search speedups ranged from 6.81x to 10.86x and capped speedups from 1.93x to 3.05x.
+
+To check whether one scroll drove the savings, we removed both sites from each scroll in turn and recomputed the totals for the other five. Savings ranged from 88.2% to 89.2% in full search and 56.9% to 59.4% in capped search. These ranges describe the six exclusions. They do not estimate uncertainty on unseen scrolls.
 
 ![Mean timing and shared path geometry at each of 12 sites](sites.svg)
 
@@ -79,7 +88,7 @@ These are native tracing times. Each site ran the builds in both directions. The
 
 [Atventigo's cell selection](https://github.com/Atventigo/herculaneum-fiber-speedup) for spiral fitting suggested eliminating redundant candidates early. Choosing one point per fixed cell would be unsafe here. An exclusion ball can straddle several cells, so the patch waits for a winner that no unscored point can displace. [Spatial bounds](https://github.com/ScrollPrize/villa/pull/2868) and [skipping redundant voxel samples](https://github.com/ScrollPrize/villa/pull/3183) were useful related examples. Experiments with [grouping nearby reads](https://github.com/ScrollPrize/villa/pull/3246) gave too little benefit here to include. The implementation builds directly on the pinned villa source. None of these other projects' timings are counted in the results.
 
-[TAUIL-Abd-Elilah's fiber evaluation](https://github.com/TAUIL-Abd-Elilah/fibre-fit) motivates testing against marked points as well as measuring speed. The directed control set here predates the update. It tests a different stage from spiral fitting. [Quaverflow's thinning comparison](https://github.com/Quaverflow/vesuvius-cpu-thinning) and Atventigo's visual examples also helped shape the [offline viewer for the original comparison](../viewer/README.md).
+[TAUIL-Abd-Elilah's fiber evaluation](https://github.com/TAUIL-Abd-Elilah/fibre-fit) motivates testing against marked points as well as measuring speed. The [site comparisons in Cinderleaf](https://github.com/jwendyr/cinderleaf-progress) prompted the additional check for sensitivity to individual scrolls. The directed control set here predates the update. It tests a different stage from spiral fitting. [Quaverflow's thinning comparison](https://github.com/Quaverflow/vesuvius-cpu-thinning) and Atventigo's visual examples also helped shape the [offline viewer for the original comparison](../viewer/README.md).
 
 ## Verify offline
 
