@@ -113,8 +113,21 @@ def main():
     print('Both native suites and the one-tile example verified.')
     binary = small(extras)
     print('Directed controls', report())
+    control = read(HERE / 'control.json')
+    assert control['builds']['E'] == binary
+    for mode, info in verify(control, ['U', 'E'], 2).items():
+        print(mode, 'vs upstream, summed site means', info['wall_seconds'])
+        assert info['pages_per_pass'] == 96 and info['empty_sites'] == ['PHercMANB-middle']
+        counts = 0
+        for site in control['sites']:
+            pairs = [r for r in control['rows'] if r['method'] == mode and r['site'] == site]
+            for cycle in range(2):
+                times = {r['build']: r['times']['wall_seconds'] for r in pairs if r['cycle'] == cycle}
+                counts += times['E'] < times['U']
+        print(counts, 'of 24 pairs faster')
     large('first_fast.json', 'limited', 'EUUE', source, binary, modules['patched'])
     large('second_full.json', 'base', 'EDDE', source, binary, modules['patched'])
+    large('swap_cap.json', 'limited', 'EDDE', source, binary, modules['patched'], together=True)
     large('audit_fast.json', 'limited', 'A', extras['replay']['output'], extras['replay']['binary'], audit)
     from order import verify_order as schedule
     records = HERE / 'order'

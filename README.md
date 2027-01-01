@@ -4,6 +4,8 @@
 
 For an exact replay of single-worker output, the [optional ordered mode](next/order/README.md) matched **all 64 compressed tile files** with two and four tracing workers in the capped test. The four-worker replay averaged 5m 21s.
 
+On [12 smaller sites across six other scrolls](next/README.md#does-the-speedup-carry-over-to-other-scrolls), the update matched all output tiles in one-worker comparisons. Summed native tracing times fell by 88.7% in full search and 58.7% in capped search.
+
 ## Results with the original December patch
 
 On a **64-tile region of PHercParis4**, the published full search took **72m 50s upstream and 8m 21s with the patch** on average. The two runs of each build used the same search settings, four tracing workers and 78,680 candidate seeds. The patch also supports an already faster, capped search. Its results were more variable.

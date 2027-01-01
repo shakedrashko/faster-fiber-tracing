@@ -43,11 +43,30 @@ At all three tolerances the between-build gap fell between the two repeat gaps. 
 
 **At annotated starts.** In a [separate directed test](controls/README.md), E reproduced the upstream traces and step records at 32 starts in each search. Both settings reached the same 21 of 32 marked targets within 16 base voxels. This test checks replication and also exposes existing misses. It does not measure legibility.
 
+## Does the speedup carry over to other scrolls?
+
+We [ran upstream and the update directly](control.json) at 12 sites on six other scrolls. Each site ran in both orders with one tracing worker. All eight compressed tiles per site matched byte for byte in every comparison. The recorded counts and decoded trace summaries matched too. These were short runs on sites used during development.
+
+| Search | Upstream | Updated | Time saved | Faster in individual pairs |
+|:--|--:|--:|--:|--:|
+| Full | 556.97 s | 62.67 s | 88.7% | 23 of 24 |
+| Capped | 70.99 s | 29.34 s | 58.7% | 24 of 24 |
+
+Times sum the mean native tracing time at each site. E was faster on average at every site in both settings. The only slower pair was on the empty site. On the 11 nonempty sites, full-search speedups ranged from 6.81x to 10.86x and capped speedups from 1.93x to 3.05x.
+
+![Mean timing and shared path geometry at each of 12 sites](sites.svg)
+
+Each thumbnail depicts one set of byte-identical tiles. The two columns test different searches. [Recreate these views](REPLAY.md#recreate-the-figure).
+
 ## What does this add to the first patch?
 
 On the same 64 tiles of Paris 4, [full search](second_full.json) took **7m 09s with D and 5m 47s with E** on average, saving an additional 19.1%. Each used four tracing workers. The individual command times were 311.31 s (E), 415.84 s (D), 442.84 s (D) and 383.51 s (E). CPU seconds per millimeter fell from 0.477 to 0.385. The gap at four voxels was 0.587% between builds, 0.567% for D alone and 0.653% for E alone. The importer read all 8,055 pieces and 758,579 points.
 
-On 12 smaller sites in six other scrolls we timed both D and E with one tracing worker. Each row sums the two-run mean for each site. Every run matched the corresponding upstream pages and nontiming counters. One site had no retained paths.
+On the capped search, we also [ran D and E side by side](swap_cap.json) on the same region. This gives both commands a chance to experience the same host load. Each process had two logical CPUs, four tracing workers and a 512 MiB cache. We swapped CPU assignments for the second pair. E finished first both times, taking 572.79 s against 895.06 s and 543.07 s against 812.12 s. The mean reduction was 34.6% in command time and 35.3% in CPU time per millimeter. These are different resource limits from the four-core tests above.
+
+The gap at four voxels was 0.755% between builds, 0.797% for D alone and 0.694% for E alone. All 7,836 pieces and 750,470 points passed the import check.
+
+In a separate experiment at those 12 sites we timed both D and E with one tracing worker. Each row sums the two-run mean for each site. Every run matched the corresponding upstream pages and nontiming counters. One site had no retained paths.
 
 | Search | D | E | Time saved | Sites faster with E |
 |:--|--:|--:|--:|--:|
