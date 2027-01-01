@@ -1,10 +1,33 @@
 # Try the updated search
 
-Use a fresh [villa checkout](https://github.com/ScrollPrize/villa/tree/521da2e0150349d3cbff46c549b5cec9ed479a37) and two Linux build directories configured with the Python bindings. The [updated patch](search.patch) contains the entire search change and the regression test. Apply it once to the pinned upstream tree. It replaces the patch in the original instructions.
+For a quick check, you only need **one build**. For a speed comparison, keep a second unmodified build. The [updated patch](search.patch) contains the entire search change and the regression test.
+
+## Try one build
+
+Use a fresh [villa checkout](https://github.com/ScrollPrize/villa/tree/521da2e0150349d3cbff46c549b5cec9ed479a37) in a Linux development environment with the [upstream launcher's dependencies](https://github.com/ScrollPrize/villa/blob/521da2e0150349d3cbff46c549b5cec9ed479a37/volume-cartographer/scripts/run_fiber_stream_volume.py). Set `VILLA` to that dedicated checkout and `PATCHED_BUILD` to a build directory configured from it with `VC_BUILD_PYTHON=ON`. Use absolute paths. The commands below modify the checkout and build the two required Python extensions.
+
+Run `python -B example.py` in this repository first to see the expected output, download size and [data terms](https://scrollprize.org/data#licenses). The example uses 35 public objects totaling 25,077,832 bytes. To work offline replace `--fetch` with `--cache /path/to/data`, where that folder contains `original/` and `ct.zarr/`.
+
+```bash
+(
+  set -eu
+  test "$(git -C "$VILLA" rev-parse HEAD)" = 521da2e0150349d3cbff46c549b5cec9ed479a37
+  test -z "$(git -C "$VILLA" status --porcelain --untracked-files=no)"
+  git -C "$VILLA" apply --check "$PWD/next/search.patch"
+  git -C "$VILLA" apply "$PWD/next/search.patch"
+  cmake --build "$PATCHED_BUILD" --target vc_volume vc_fiber_trace
+  python -B next/single.py --villa "$VILLA" --build "$PATCHED_BUILD" \
+    --out "$(mktemp -d)/example" --fetch
+)
+```
+
+Expected output is one matching compressed tile, 34 candidate seeds, 14 traced pairs and eight pieces. The [helper](single.py) checks source digests, invokes the pinned CLI and writes a local report. With the [additional ordering patch](order/README.md) already applied and rebuilt, pass `--ordered` to run this example with four workers.
+
+We [tested both options](single.json) using the cached inputs and existing isolated Linux builds. We also tried unpatched sources and the wrong library for ordered mode. Both attempts stopped before tracing. Source checks cannot prove which sources produced a local binary. Use a fresh build. A match on this tiny input tests installation and output compatibility. For timing, use the larger workload below.
 
 ## Check a known output first
 
-Follow [the 25 MB example](../get-started.md). Use the same command sequence with one substitution in the build section.
+For a **two-build** comparison, start from a fresh checkout and two separate configured build directories. Follow [the 25 MB example](../get-started.md). Use the same command sequence with one substitution in the build section.
 
 ```bash
 PATCH="$PWD/next/search.patch"

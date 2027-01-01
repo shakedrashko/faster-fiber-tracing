@@ -1,0 +1,79 @@
+{
+ "driver": "fe50b72e2125c6de7b299d0eabc98bdad846d681a961b20411ac1ab0b937acc0",
+ "normal": {
+  "reads": 25,
+  "report": {
+   "differing_fields": [],
+   "launcher": "d39157257397045e2b345958e2f9cc171f7adf11213b0d0caee91f821dd94dd9",
+   "modules": {
+    "fiber_trace": "f4b95f5abc3a0742df47f9c5ce213a99f60bce010654e3f3663f79ca880f4ba0",
+    "volume": "583dffa8e62e016c4201969e3d4ec623b0d2ea995bc773483773af1c21f24eb3"
+   },
+   "observed": {
+    "cpu_seconds": 2.298251,
+    "finished_pairs": 14,
+    "kept_base": 3727.983339333416,
+    "pages": {
+     "167_128_156.msgpack.zst": "0fc2dffadd26cfef75330d636a802cc73fe753c5fe7c546a515ae57fccffdeca"
+    },
+    "parameters": "47237dfe2e04c58e11e22dd7251bca6fde08e535a88b8d5d04d013127f8771b9",
+    "peak_active_fibers": 5,
+    "pieces": 8,
+    "policy": "neural-volume+width+reverse-v1",
+    "run_id": "251223a2b33c2a0ffcea24a544c7bb904130052604ebe0fd9bf85519e1c591ab",
+    "seconds": 15.319622638999135,
+    "seed_candidates": 34,
+    "wall_seconds": 1.903242941,
+    "workers": 1
+   },
+   "ordered": false,
+   "sources": {
+    "include/vc/fiber_tracer/detail/FiberChunkTensor.hpp": "a2682eddbd23bb89f89756b9b59395ba85a309993cc27b9df6eef672f8586077",
+    "src/fiber_tracer/FiberChunkTensor.cpp": "b315f465d8ee41b9e802202cf2c5021b7871827cc390440fe7f542f09086d5a1",
+    "src/fiber_tracer/FiberStreamVolume.cpp": "c1870c5c533c27a500c1842b6a6ee5c7d56b4dd574b9143efc6724b5d0f71072",
+    "src/fiber_tracer/FiberTrace.cpp": "44e645edc98ef98d0d036acf0027a1dafeb9549745f356876ef21df329feee42",
+    "test/test_fiber_prediction_channels.cpp": "d90a30cc4d0f89be9247e5e5684c62fbc702f730489b4e9701d222528960ce57"
+   }
+  }
+ },
+ "ordered": {
+  "reads": 25,
+  "report": {
+   "differing_fields": [],
+   "launcher": "d39157257397045e2b345958e2f9cc171f7adf11213b0d0caee91f821dd94dd9",
+   "modules": {
+    "fiber_trace": "c78cc3cb5448217ef9c760c403151f297b667f0efc6a02afdc8e41c750cde4ac",
+    "volume": "583dffa8e62e016c4201969e3d4ec623b0d2ea995bc773483773af1c21f24eb3"
+   },
+   "observed": {
+    "cpu_seconds": 1.718237,
+    "finished_pairs": 14,
+    "kept_base": 3727.983339333416,
+    "pages": {
+     "167_128_156.msgpack.zst": "0fc2dffadd26cfef75330d636a802cc73fe753c5fe7c546a515ae57fccffdeca"
+    },
+    "parameters": "3b8feb6e4e44220e5aec752eae1cc6b3d831a2f5a29adf94ca97d5613221ae21",
+    "peak_active_fibers": 5,
+    "pieces": 8,
+    "policy": "neural-volume+width+reverse-v1",
+    "run_id": "069ee28189bd840b2eaf9f2ba577089bee35bdf14f10792292fe0893655ac3fd",
+    "seconds": 7.6855334019965085,
+    "seed_candidates": 34,
+    "wall_seconds": 1.003734899,
+    "workers": 4
+   },
+   "ordered": true,
+   "sources": {
+    "include/vc/fiber_tracer/detail/FiberChunkTensor.hpp": "a2682eddbd23bb89f89756b9b59395ba85a309993cc27b9df6eef672f8586077",
+    "src/fiber_tracer/FiberChunkTensor.cpp": "b315f465d8ee41b9e802202cf2c5021b7871827cc390440fe7f542f09086d5a1",
+    "src/fiber_tracer/FiberStreamVolume.cpp": "a41e6b2e4c83ec1c4a0c70c8fc7383eedc122526576b260853028498752aaafc",
+    "src/fiber_tracer/FiberTrace.cpp": "44e645edc98ef98d0d036acf0027a1dafeb9549745f356876ef21df329feee42",
+    "test/test_fiber_prediction_channels.cpp": "d90a30cc4d0f89be9247e5e5684c62fbc702f730489b4e9701d222528960ce57"
+   }
+  }
+ },
+ "rejected": [
+  "unpatched_sources",
+  "ordered_option_missing"
+ ]
+}

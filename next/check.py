@@ -103,11 +103,33 @@ def large(name, mode, order, source, binary, modules, together=False):
     return stats
 
 
+def one_build():
+    doc = read(HERE / 'single.json')
+    assert doc['driver'] == sha(HERE / 'single.py')
+    assert doc['rejected'] == ['unpatched_sources', 'ordered_option_missing']
+    ref = read(HERE.parent / 'example.json')['expected']
+    demo = read(HERE / 'demo_e.json')['report']
+    extra = read(HERE / 'order/policy64.json')['ordered']
+    for name, ordered in [('normal', False), ('ordered', True)]:
+        test = doc[name]
+        report = test['report']
+        assert report['launcher'] == demo['launcher'] and test['reads'] > 0
+        assert report['ordered'] == ordered and report['differing_fields'] == []
+        assert report['modules'] == (extra['ordered'] if ordered else demo['modules']['patched'])
+        sources = read(HERE / 'tests.json')['files']
+        sources['src/fiber_tracer/FiberStreamVolume.cpp'] = extra['source' if ordered else 'original']
+        assert report['sources'] == sources
+        obs = report['observed']
+        assert obs['workers'] == (4 if ordered else 1) and all(obs[k] == v for k, v in ref.items())
+    print('Single-build starter matched both recorded configurations.')
+
+
 def main():
     if not __debug__:
         raise RuntimeError('run without -O')
     inventory = read(HERE / 'inventory.json')
     assert all((HERE / k).resolve().is_relative_to(HERE) and sha(HERE / k) == v for k, v in inventory.items())
+    one_build()
     source, extras = tests()
     modules, audit = demo()
     print('Both native suites and the one-tile example verified.')
@@ -145,6 +167,7 @@ def main():
     builds = schedule.region(read(records / 'policy8.json'), ['U1', 'E1', 'O4', 'O2', 'O4', 'N1'], 'limited', 8)
     schedule.check_example(builds)
     schedule.region(read(records / 'policy64.json'), ['U1', 'E1', 'O4', 'O2', 'O4'], 'limited', 64)
+    schedule.region(read(records / 'policyfull.json'), ['E1', 'O4', 'O2', 'O4'], 'base', 64)
     print(len(inventory), 'file digests matched. Changed pages, counters, seeds, point totals and lengths rejected.')
 
 

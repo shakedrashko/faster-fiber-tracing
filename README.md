@@ -2,7 +2,7 @@
 
 Volume Cartographer follows papyrus fibers to help reconstruct the windings of a scroll. This C++ patch skips expensive direction estimates when a cheaper test can already rule out a candidate. Researchers can keep their search settings, input predictions, Python launcher and output format.
 
-**[Try the updated patch on 25 MB](next/REPLAY.md)** · [C++ patch](next/search.patch) · [How it works](next/METHOD.md) · [Measurements](next/README.md) · [Compare your own runs](next/REPLAY.md#compare-your-own-runs)
+**[Try one build on 25 MB](next/REPLAY.md#try-one-build)** · [C++ patch](next/search.patch) · [How it works](next/METHOD.md) · [Measurements](next/README.md) · [Compare your own runs](next/REPLAY.md#compare-your-own-runs)
 
 ## Which search do you use?
 
@@ -20,7 +20,7 @@ Timings varied with host load. Read each row independently. The full-search expe
 
 In [two diagnostic runs](next/README.md#did-it-select-the-same-fibers), the updated selection agreed with the upstream scorer on 6,917,530 continuations at the same search states. Parallel runs can still start different fibers because workers can claim a location in different orders.
 
-For an exact replay of single-worker output, the [optional ordered mode](next/order/README.md) matched **all 64 compressed tile files** with two and four tracing workers in the capped test. The four-worker replay averaged 5m 21s.
+For an exact replay of single-worker output, the [optional ordered mode](next/order/README.md) matched **all 64 compressed tile files** with two and four tracing workers in the capped test. The four-worker replay averaged 5m 21s. In a [full-search test](next/order/README.md#can-i-reproduce-full-search-too), the ordered output matched all 64 tiles from the updated single-worker build.
 
 On [12 smaller sites across six other scrolls](next/README.md#does-the-speedup-carry-over-to-other-scrolls), the update matched all output tiles in one-worker comparisons. Summed native tracing times fell by 88.7% in full search and 58.7% in capped search.
 

@@ -16,6 +16,19 @@ All five runs used the same 78,680 candidate seeds, eight seed workers, a limit 
 
 **Tradeoff.** Reproducing a single worker's decisions costs some throughput. In a [separate test with ordinary scheduling](../first_fast.json), four workers on the updated search averaged 2m 30s and produced slightly different paths between runs. Parallel ordered runs also use extra processor time in some cases. Only the first two rows above isolate the search change at one worker. The other rows change the worker count. These timings are on a shared host, with one observation per setting except the ordered four-worker repeat.
 
+## Can I reproduce full search too?
+
+In a [separate full-search run](policyfull.json) on the same region, we used the updated search with one tracing worker as the baseline to isolate the scheduling change. A single worker took 45m 34s. The two ordered four-worker runs averaged **17m 14s**. The 64 compressed pages were identical across all four runs, with 2,032 pieces and 189,968 points apiece. All passed the import check.
+
+| Updated full search, in execution order | Command seconds | Process CPU seconds |
+|:--|--:|--:|
+| One tracing worker | 2,734.00 | 3,061.66 |
+| Four, ordered | 1,029.91 | 3,060.73 |
+| Two, ordered | 1,686.90 | 3,372.35 |
+| Four, ordered | 1,038.63 | 3,019.61 |
+
+This compares policies with the same updated search on a shared host. The one-worker run here used E. Only the capped table above includes a one-worker unmodified upstream run on all 64 tiles.
+
 ## How it works
 
 Each active seed has a forward and a backward direction. Between collision checks a direction needs only its own cursor, fixed input fields and the seed's original settings. A helper can advance that cursor and prepare a reverse check. There is at most one pending advance per direction.
