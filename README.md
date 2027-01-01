@@ -24,7 +24,7 @@ For an exact replay of single-worker output, the [optional ordered mode](next/or
 
 **[Inspect all 139 pieces on CT](next/order/README.md#inspect-the-paths-on-ct)** · [Replay a region with one build](next/order/README.md#replay-one-site-with-one-build)
 
-In a [separate six-scroll test](next/order/README.md#does-ordered-tracing-match-upstream-on-six-other-scrolls), ordered tracing with four workers reproduced all 48 capped tiles from the one-worker upstream search. The same CT section appears twice in each row, with the shared path on the right. We chose the piece whose middle sample was closest to the center of each region. These images show where the paths run. They cannot establish whether a fiber stays on the correct sheet.
+In [six regions on six other scrolls](next/order/README.md#does-ordered-tracing-match-upstream-on-six-other-scrolls), four ordered workers reproduced all 48 capped tiles from the one-worker upstream search. In full search the builds matched on all 48 tiles at the same six sites. The illustration below uses capped search. The same CT section appears twice in each row, with the shared path on the right. We chose the piece whose middle sample was closest to the center of each region. These images show where the paths run. They cannot establish whether a fiber stays on the correct sheet.
 
 ![Capped traces from six real scans, shown on oblique sections through the paths](next/order/sections.png)
 
@@ -81,7 +81,9 @@ The two sites with the largest differences between the upstream full and capped 
 
 ## Use and verify
 
-Use [one patch with tests](reproduction/capped/with-tests.patch) on [villa at 521da2e0](https://github.com/ScrollPrize/villa/tree/521da2e0150349d3cbff46c549b5cec9ed479a37). The [25 MB example](get-started.md) fetches both CT and prediction inputs and compares two existing builds. For your own configuration see the [integration guide](reproduction/INTEGRATION.md). The four affected source files, launcher and example recipe also have [identical Git blobs](upstream.json) at [9ee16ebe](https://github.com/ScrollPrize/villa/tree/9ee16ebed686ee367225fb700c64758f603a9459). Measurements use the first revision.
+For a new installation, use the [updated patch](next/search.patch) on [villa at 521da2e0](https://github.com/ScrollPrize/villa/tree/521da2e0150349d3cbff46c549b5cec9ed479a37) and start with the [25 MB example](next/REPLAY.md#try-one-build). You can then [compare builds on your own region](next/REPLAY.md#compare-your-own-runs) or add the [optional ordering patch](next/order/README.md#replay-one-site-with-one-build) for repeatable output on the tested cases.
+
+For the initial December measurements, use the [original patch](reproduction/capped/with-tests.patch) on a separate clean checkout and follow the [original comparison](get-started.md). Both search patches change the same files. Choose one per checkout. The four affected source files, launcher and example recipe also have [identical Git blobs](upstream.json) at [9ee16ebe](https://github.com/ScrollPrize/villa/tree/9ee16ebed686ee367225fb700c64758f603a9459). Measurements use the first revision.
 
 With Python 3.11 or newer, check the standalone selection rule and the archived records offline from the root of this repository.
 

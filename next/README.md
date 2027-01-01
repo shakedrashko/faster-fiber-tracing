@@ -92,6 +92,8 @@ These are native tracing times. Each site ran the builds in both directions. The
 
 [TAUIL-Abd-Elilah's fiber evaluation](https://github.com/TAUIL-Abd-Elilah/fibre-fit) motivates testing against marked points as well as measuring speed. The [site comparisons in Cinderleaf](https://github.com/jwendyr/cinderleaf-progress) prompted the additional check for sensitivity to individual scrolls. The directed control set here predates the update. It tests a different stage from spiral fitting. [Quaverflow's thinning comparison](https://github.com/Quaverflow/vesuvius-cpu-thinning) and Atventigo's visual examples also helped shape the [offline viewer for the original comparison](../viewer/README.md).
 
+[AfterVesuvius](https://github.com/maestrosatyam/AfterVesuvius) highlights how much data a replay can take. The [compact option](order/README.md#replay-one-site-with-one-build) uses our own read logs to select only the data blocks opened in the three capped runs, plus metadata. At PHerc0332 that reduced the input from 275 MB to 74 MB with the same output.
+
 ## Verify offline
 
 Use Python 3.11 or newer in the repository root.

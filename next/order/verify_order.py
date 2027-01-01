@@ -143,6 +143,25 @@ def portable(doc, mode, supplement):
             assert key not in item['files'] and spec['status'] == 200
             assert rr.m.hs(spec['sha256']) and 0 < spec['bytes'] <= 2**21
         item['files'].update(extra)
+    if 'attempts' in doc:
+        assert mode == 'base' and set(doc['attempts']) == set(scans)
+        for name, attempts in doc['attempts'].items():
+            assert attempts
+            for i, trial in enumerate(attempts):
+                if trial.get('pending'):
+                    assert i == len(attempts) - 1 and name in doc['omitted'] and i
+                    assert doc['omitted'][name] == attempts[i - 1]['failed']
+                    continue
+                assert all(rr.m.hs(trial[k]) for k in ('source', 'extension', 'launcher'))
+                if 'failed' in trial:
+                    failed = trial['failed']
+                    assert failed['missing'] and failed['version'] in ('U1', 'E1', 'O4')
+                    if i == len(attempts) - 1:
+                        assert doc['omitted'][name] == failed
+                    elif name not in doc['omitted']:
+                        assert set(failed['missing']) <= set(scans[name]['files'])
+                else:
+                    assert i == len(attempts) - 1 and name not in doc['omitted']
     if 'recovery' in doc:
         retry = doc['recovery']
         assert rr.m.hs(retry['original']) and rr.m.hs(retry['original_extension'])
@@ -174,7 +193,44 @@ def portable(doc, mode, supplement):
     print('Total pieces per build', sum(r['pieces'] for r in doc['rows'][::3]))
 
 
+def check_replays(record):
+    from order.prepare import plan, compact
+    site = 'PHerc0332'
+    jobs, _ = plan(record, site)
+    small = compact(record, site, jobs)
+    proofs = read(ORDER / 'compact.json')
+    assert len(proofs) == len({(p['compact'], p['record']['ordered']) for p in proofs}) == 4
+    baseline, = [r for r in record['rows'] if r['site'] == site and r['build'] == 'U1']
+    target = dict(pages=baseline['pages'], counts=policy_counts(baseline['summary']))
+    for p in proofs:
+        r = p['record']
+        expected = small if p['compact'] else jobs
+        assert len(expected) == p['staged_files']
+        assert sum(v[1] for v in expected.values()) == p['staged_bytes']
+        assert rr.m.hs(p['driver'])
+        if p['compact']:
+            assert p['driver'] == sha(ORDER / 'prepare.py')
+        assert r['site'] == site and r['record'] == sha(ORDER / 'six_cap.json')
+        assert r['mode'] == 'limited' and r['launcher'] == record['script']
+        label = 'O4' if r['ordered'] else 'E1'
+        row, = [v for v in record['rows'] if v['site'] == site and v['build'] == label]
+        assert sorted(row['opened']) == p['opened'] and set(p['opened']) <= set(expected)
+        assert p['reads'] == len(p['opened']) == 105
+        assert r['modules'] == row['modules']
+        sources = dict(read(HERE / 'tests.json')['files'])
+        sources['src/fiber_tracer/FiberStreamVolume.cpp'] = record['ordered']['source' if r['ordered'] else 'original']
+        assert r['sources'] == sources
+        obs = r['observed']
+        assert obs['workers'] == int(label[-1]) and obs['seconds'] >= obs['wall_seconds'] > 0
+        assert obs['counts'] == target['counts'] and obs['pages'] == target['pages']
+        for key in ('pieces', 'finished_pairs', 'seed_candidates', 'kept_base'):
+            assert obs[key] == target['counts'][key]
+        assert matching([target, obs]) == [r['comparison']]
+    print('Replayed capped PHerc0332 with two builds and both cache sizes, 105 checked reads per run.')
+
+
 def check_sections(record):
+    from order.prepare import plan, compact
     from base64 import b64decode
     from struct import unpack
     import zlib
@@ -211,6 +267,12 @@ def check_sections(record):
     assert set(data) == set(ref) and len(ref) == 6
     for key, cases in data.items():
         row = ref[key]
+        jobs, cfg = plan(record, key)
+        smaller = compact(record, key, jobs)
+        assert set(smaller) < set(jobs)
+        assert all(set(r['opened']) <= set(smaller) for r in record['rows'] if r['site'] == key)
+        if key == 'PHerc0332':
+            assert len(smaller) == 115 and sum(v[1] for v in smaller.values()) == 74092850
         assert len(cases) == row['pieces']
         assert sum(q['points'] for q in cases) == row['points']
         lo, hi = row['effective']['stream']['box_base_xyz']

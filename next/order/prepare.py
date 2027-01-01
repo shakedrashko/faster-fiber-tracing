@@ -58,6 +58,22 @@ def plan(record, site):
     return jobs, cfg
 
 
+def compact(record, site, jobs):
+    # Include all keys read by any of the three builds and all Zarr metadata.
+    # Check CT coverage as the section viewer also reads the local 2x2x2 cube.
+    from itertools import product
+    require(record['mode'] == 'limited', 'use the capped six-site record for compact mode')
+    rows = [r for r in record['rows'] if r['site'] == site]
+    require({r['build'] for r in rows} == {'U1', 'E1', 'O4'}, 'missing trace log')
+    keys = {k for r in rows for k in r['opened']}
+    keys.update(k for k in jobs if k.split('/')[-1].startswith('.'))
+    center = load(INDEX)['scrolls'][site]['sites']['low']['center_xyz'][::-1]
+    axes = (range(x // 512 - 1, x // 512 + 1) for x in center)
+    cube = {'ct.zarr/2/' + '/'.join(map(str, p)) for p in product(*axes)}
+    require(cube <= keys <= set(jobs), 'incomplete compact plan')
+    return {k: jobs[k] for k in sorted(keys)}
+
+
 def stage(jobs, cfg, out, cache):
     require(not out.is_relative_to(ROOT) and not out.exists(), 'use a fresh path outside the repository')
     require(cache is None or cache.is_dir(), 'missing local data cache')
@@ -146,6 +162,8 @@ def main():
     parser.add_argument('--villa', type=Path)
     parser.add_argument('--build', type=Path)
     parser.add_argument('--ordered', action='store_true')
+    parser.add_argument('--compact', action='store_true',
+                        help='only the objects used by the three capped runs plus metadata')
     args = parser.parse_args()
     if bool(args.villa) != bool(args.build) or (args.ordered and not args.build):
         parser.error('supply --villa and --build together for a local trial')
@@ -156,6 +174,8 @@ def main():
     require(digest(args.record) == inventory['order/' + args.record.name], 'record changed')
     record = load(args.record)
     jobs, cfg = plan(record, args.site)
+    if args.compact:
+        jobs = compact(record, args.site, jobs)
     print(args.site, record['mode'], len(jobs), 'objects,', sum(v[1] for v in jobs.values()), 'bytes')
     print('Data terms https://scrollprize.org/data#licenses')
     if args.fetch or args.cache:

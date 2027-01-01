@@ -33,18 +33,20 @@ This compares policies with the same updated search on a shared host. The one-wo
 
 The [capped comparison](six_cap.json) covers eight adjacent seed tiles on each of six scrolls, with at most 32 parents per search step. The upstream build with one tracing worker, the updated search with one worker and the ordered build with four produced the same **48 compressed files, 139 pieces and 8,845 points**. We compared the SHA-256 digest of every compressed file. All summary fields matched except worker counts and timers. That includes reverse travel and stop reasons. Several runs shared a CPU quota. Use this experiment for output agreement only.
 
-| Scan | Candidate seeds | Capped pieces | Capped points |
-|:--|--:|--:|--:|
-| PHerc0139 | 1,373 | 33 | 2,009 |
-| PHerc0332 | 837 | 23 | 1,459 |
-| PHerc0814 | 1,094 | 22 | 1,432 |
-| PHerc1451 | 993 | 23 | 1,469 |
-| PHerc1667 | 718 | 15 | 1,020 |
-| PHercMANB | 994 | 23 | 1,456 |
+In [full search](fixed_full.json), the three builds also matched on **all 48 compressed files** at the same six sites, with 144 pieces and 9,147 points per build. We compare each build to upstream within the same search setting. Switching the cap on can change the paths.
+
+| Scan | Seeds | Capped pieces | Capped points | Full pieces | Full points |
+|:--|--:|--:|--:|--:|--:|
+| PHerc0139 | 1,373 | 33 | 2,009 | 33 | 2,051 |
+| PHerc0332 | 837 | 23 | 1,459 | 24 | 1,531 |
+| PHerc0814 | 1,094 | 22 | 1,432 | 22 | 1,417 |
+| PHerc1451 | 993 | 23 | 1,469 | 25 | 1,568 |
+| PHerc1667 | 718 | 15 | 1,020 | 16 | 1,067 |
+| PHercMANB | 994 | 23 | 1,456 | 24 | 1,513 |
 
 These are the six low centers from the [earlier 12-site test](../README.md#does-the-speedup-carry-over-to-other-scrolls). They are development data. Each seed tile is now 256 voxels per side instead of 128. The travel box shrank from 768 to 512 per side and the per-direction travel limit rose from 240 to 64,000 base voxels. The box still limits the paths. We used the pinned Python launcher, eight seed workers and a limit of 40 active fibers. Run order varied across sites.
 
-We logged data reads. Some initial caches lacked neighboring blocks. Whenever a requested block was missing, we discarded the comparison for that whole site. The last capped retry reran all three builds for PHerc0332 after extending the cache. The record includes the omissions from the preceding attempt, run digests and the full list of keys opened in each retained run. Every requested input in these comparisons was available and checked.
+We logged data reads. The local cache initially lacked some neighboring blocks. Whenever a requested block was missing, we discarded the comparison for the whole site. We expanded the cache and reran all three builds at the affected sites. The capped record documents the last retry at PHerc0332. The full record lists attempts by site starting with the first full pass, including the earlier missing keys and an extra retry for PHerc1667. All input keys opened by the retained runs were verified.
 
 ### Inspect the paths on CT
 
@@ -70,17 +72,19 @@ Start with the Linux environment and paths in [Try one build](../REPLAY.md#try-o
 )
 ```
 
-The first command after setting `RECORD` reports the download size. The PHerc0332 replay needs about 275 MB of data. For a local scan cache, replace `--fetch` with `--cache "$SCAN"` where the directory contains `original/` and `ct.zarr/`.
+The first command after setting `RECORD` reports the download size. For PHerc0332, `--compact` reduces the capped input set from 451 objects (275 MB) to **115 objects (74 MB)**. The smaller set contains every object read in any of the three recorded runs, plus the Zarr metadata. It is specific to the exact capped configuration. For full search or different settings, omit `--compact` and check the inputs needed for that run. For a local scan cache, replace `--fetch` with `--cache "$SCAN"` where the directory contains `original/` and `ct.zarr/`.
 
 ```bash
 RECORD=next/order/six_cap.json
-python -B next/order/prepare.py --record "$RECORD" --site PHerc0332
+python -B next/order/prepare.py --record "$RECORD" --site PHerc0332 --compact
 RUN="$(mktemp -d)/trial"
 python -B next/order/prepare.py --record "$RECORD" --site PHerc0332 \
-  --out "$RUN" --fetch --villa "$VILLA" --build "$ORDERED_BUILD" --ordered
+  --out "$RUN" --fetch --compact --villa "$VILLA" --build "$ORDERED_BUILD" --ordered
 ```
 
-With the search patch alone, replace `--build "$ORDERED_BUILD" --ordered` with `--build "$PATCHED_BUILD"` on the corresponding checkout. We tried both configurations on PHerc0332 using local inputs. Each matched the eight upstream files and all nontiming counters for 837 seeds and 23 pieces. The [helper](prepare.py) writes `report.json` and exits with status 2 on a comparison mismatch. The stored hashes describe the measured builds. Library or platform differences may affect byte equality.
+You can choose any site in the table. For full search, set `RECORD=next/order/fixed_full.json`, omit `--compact` in both commands and choose a fresh output directory. That record includes the extra blocks needed at PHerc1667. The CT viewer below uses the capped record.
+
+With the search patch alone, replace `--build "$ORDERED_BUILD" --ordered` with `--build "$PATCHED_BUILD"` on the corresponding checkout. We tried both configurations on PHerc0332 with the larger local cache and again with just the 115 compact objects. In [all four trials](compact.json), the output matched the eight upstream files and all nontiming counters for 837 seeds and 23 pieces. The [helper](prepare.py) writes `report.json` and exits with status 2 on a comparison mismatch. The stored hashes describe the measured builds. Library or platform differences may affect byte equality.
 
 To inspect your matched capped run, use NumPy, SciPy, Pillow, numcodecs and msgpack. Open the resulting HTML locally.
 
